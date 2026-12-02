@@ -1,53 +1,382 @@
 {
  "checked": "2 December 2026",
  "councils": {
-  "horsham": {"name": "Horsham District Council", "area": "Horsham District", "url": "https://www.horsham.gov.uk/licensing/animal-licences/register-of-licensed-animal-businesses", "stars_published": false},
-  "mid-sussex": {"name": "Mid Sussex District Council", "area": "Mid Sussex", "url": "https://www.midsussex.gov.uk/business-licensing/animal-licensing-and-welfare", "stars_published": false},
-  "brighton-hove": {"name": "Brighton & Hove City Council", "area": "Brighton & Hove", "url": "https://www.brighton-hove.gov.uk/environment/owning-animal-and-animal-licences/animal-activity-licence-holders", "stars_published": true}
+  "horsham": {
+   "name": "Horsham District Council",
+   "area": "Horsham District",
+   "url": "https://www.horsham.gov.uk/licensing/animal-licences/register-of-licensed-animal-businesses",
+   "stars_published": false
+  },
+  "mid-sussex": {
+   "name": "Mid Sussex District Council",
+   "area": "Mid Sussex",
+   "url": "https://www.midsussex.gov.uk/business-licensing/animal-licensing-and-welfare",
+   "stars_published": false
+  },
+  "brighton-hove": {
+   "name": "Brighton & Hove City Council",
+   "area": "Brighton & Hove",
+   "url": "https://www.brighton-hove.gov.uk/environment/owning-animal-and-animal-licences/animal-activity-licence-holders",
+   "stars_published": true
+  }
  },
  "places": [
-  ["Drycots Cattery","cats","horsham","Billingshurst",null],
-  ["Downlands Cattery","cats","horsham","Henfield",null],
-  ["Eastmead Cattery","cats","horsham","Small Dole",null],
-  ["Winterpick Cattery","cats","horsham","Plummers Plain",null],
-  ["Nutwood Cattery","cats","horsham","Clemsfold",null],
-  ["Acorn Cattery","cats","horsham","West Chiltington",null],
-  ["Copsale Cattery","cats","horsham","Copsale",null],
-  ["Beggars Bush Kennels & Cattery","both","horsham","Wiston",null],
-  ["Hammerpond Kennels and Cattery","both","horsham","Plummers Plain",null],
-  ["Keepers Mount Kennels","both","horsham","Rusper",null],
-  ["Old Clayton Boarding Kennels","both","horsham","Storrington",null],
-  ["Keepers Kennels","dogs","horsham","Lower Beeding",null],
-  ["Springfield Kennels","dogs","horsham","Colgate",null],
-  ["Bulldog Holidays Ltd","dogs","horsham","Ifield",null],
-  ["Penny Paws Kennels","dogs","horsham","Small Dole",null],
-  ["Bluebell Countryside Kennels","dogs","horsham","Maplehurst",null],
-  ["Groot and Friends","dogs","horsham","Ifield, Crawley",null],
-  ["Glenwood Cattery","cats","mid-sussex",null,null],
-  ["Hickstead Lodge Cattery","cats","mid-sussex",null,null],
-  ["The Alpine Hotel for Cats","cats","mid-sussex",null,null],
-  ["Rooks Acre Cat Hotel","cats","mid-sussex",null,null],
-  ["Leander International Kennels","dogs","mid-sussex",null,null],
-  ["Cherry Tree Kennels & Cattery","both","mid-sussex",null,null],
-  ["The Willows Cattery","cats","mid-sussex",null,null],
-  ["Cuckfield Cattery","cats","mid-sussex",null,null],
-  ["The Poynings Cat Boarding Hotel","cats","mid-sussex",null,null],
-  ["Leylands Cattery","cats","mid-sussex",null,null],
-  ["Comfy Paws Cat Lodge","cats","brighton-hove",null,5],
-  ["Beach Barkers Pet Services","dogs","brighton-hove",null,5],
-  ["Brighton Barkers","dogs","brighton-hove",null,5],
-  ["Dog Star","dogs","brighton-hove",null,5],
-  ["FURB&B","dogs","brighton-hove",null,5],
-  ["Growlers Pet Services","dogs","brighton-hove",null,3],
-  ["Nordic Paws","dogs","brighton-hove",null,5],
-  ["Paws at Home","dogs","brighton-hove",null,4],
-  ["Pet Professionals","dogs","brighton-hove",null,4],
-  ["Pixel's Paradise","dogs","brighton-hove",null,4],
-  ["Positive Paws","dogs","brighton-hove",null,4],
-  ["Smarty Dog Care","dogs","brighton-hove",null,5],
-  ["Snobby Doggy","dogs","brighton-hove",null,5],
-  ["The Old Doggie","dogs","brighton-hove",null,5],
-  ["The Pet Concierge","dogs","brighton-hove",null,5],
-  ["Wendy's Walk & Board","dogs","brighton-hove",null,5]
- ]
+  [
+   "Drycots Cattery",
+   "cats",
+   "horsham",
+   "Billingshurst",
+   null
+  ],
+  [
+   "Downlands Cattery",
+   "cats",
+   "horsham",
+   "Henfield",
+   null
+  ],
+  [
+   "Eastmead Cattery",
+   "cats",
+   "horsham",
+   "Small Dole",
+   null
+  ],
+  [
+   "Winterpick Cattery",
+   "cats",
+   "horsham",
+   "Plummers Plain",
+   null
+  ],
+  [
+   "Nutwood Cattery",
+   "cats",
+   "horsham",
+   "Clemsfold",
+   null
+  ],
+  [
+   "Acorn Cattery",
+   "cats",
+   "horsham",
+   "West Chiltington",
+   null
+  ],
+  [
+   "Copsale Cattery",
+   "cats",
+   "horsham",
+   "Copsale",
+   null
+  ],
+  [
+   "Beggars Bush Kennels & Cattery",
+   "both",
+   "horsham",
+   "Wiston",
+   null
+  ],
+  [
+   "Hammerpond Kennels and Cattery",
+   "both",
+   "horsham",
+   "Plummers Plain",
+   null
+  ],
+  [
+   "Keepers Mount Kennels",
+   "both",
+   "horsham",
+   "Rusper",
+   null
+  ],
+  [
+   "Old Clayton Boarding Kennels",
+   "both",
+   "horsham",
+   "Storrington",
+   null
+  ],
+  [
+   "Keepers Kennels",
+   "dogs",
+   "horsham",
+   "Lower Beeding",
+   null
+  ],
+  [
+   "Springfield Kennels",
+   "dogs",
+   "horsham",
+   "Colgate",
+   null
+  ],
+  [
+   "Bulldog Holidays Ltd",
+   "dogs",
+   "horsham",
+   "Ifield",
+   null
+  ],
+  [
+   "Penny Paws Kennels",
+   "dogs",
+   "horsham",
+   "Small Dole",
+   null
+  ],
+  [
+   "Bluebell Countryside Kennels",
+   "dogs",
+   "horsham",
+   "Maplehurst",
+   null
+  ],
+  [
+   "Groot and Friends",
+   "dogs",
+   "horsham",
+   "Ifield, Crawley",
+   null
+  ],
+  [
+   "Glenwood Cattery",
+   "cats",
+   "mid-sussex",
+   null,
+   null
+  ],
+  [
+   "Hickstead Lodge Cattery",
+   "cats",
+   "mid-sussex",
+   null,
+   null
+  ],
+  [
+   "The Alpine Hotel for Cats",
+   "cats",
+   "mid-sussex",
+   null,
+   null
+  ],
+  [
+   "Rooks Acre Cat Hotel",
+   "cats",
+   "mid-sussex",
+   null,
+   null
+  ],
+  [
+   "Leander International Kennels",
+   "dogs",
+   "mid-sussex",
+   null,
+   null
+  ],
+  [
+   "Cherry Tree Kennels & Cattery",
+   "both",
+   "mid-sussex",
+   null,
+   null
+  ],
+  [
+   "The Willows Cattery",
+   "cats",
+   "mid-sussex",
+   null,
+   null
+  ],
+  [
+   "Cuckfield Cattery",
+   "cats",
+   "mid-sussex",
+   null,
+   null
+  ],
+  [
+   "The Poynings Cat Boarding Hotel",
+   "cats",
+   "mid-sussex",
+   null,
+   null
+  ],
+  [
+   "Leylands Cattery",
+   "cats",
+   "mid-sussex",
+   null,
+   null
+  ],
+  [
+   "Comfy Paws Cat Lodge",
+   "cats",
+   "brighton-hove",
+   null,
+   5
+  ],
+  [
+   "Beach Barkers Pet Services",
+   "dogs",
+   "brighton-hove",
+   null,
+   5
+  ],
+  [
+   "Brighton Barkers",
+   "dogs",
+   "brighton-hove",
+   null,
+   5
+  ],
+  [
+   "Dog Star",
+   "dogs",
+   "brighton-hove",
+   null,
+   5
+  ],
+  [
+   "FURB&B",
+   "dogs",
+   "brighton-hove",
+   null,
+   5
+  ],
+  [
+   "Growlers Pet Services",
+   "dogs",
+   "brighton-hove",
+   null,
+   3
+  ],
+  [
+   "Nordic Paws",
+   "dogs",
+   "brighton-hove",
+   null,
+   5
+  ],
+  [
+   "Paws at Home",
+   "dogs",
+   "brighton-hove",
+   null,
+   4
+  ],
+  [
+   "Pet Professionals",
+   "dogs",
+   "brighton-hove",
+   null,
+   4
+  ],
+  [
+   "Pixel's Paradise",
+   "dogs",
+   "brighton-hove",
+   null,
+   4
+  ],
+  [
+   "Positive Paws",
+   "dogs",
+   "brighton-hove",
+   null,
+   4
+  ],
+  [
+   "Smarty Dog Care",
+   "dogs",
+   "brighton-hove",
+   null,
+   5
+  ],
+  [
+   "Snobby Doggy",
+   "dogs",
+   "brighton-hove",
+   null,
+   5
+  ],
+  [
+   "The Old Doggie",
+   "dogs",
+   "brighton-hove",
+   null,
+   5
+  ],
+  [
+   "The Pet Concierge",
+   "dogs",
+   "brighton-hove",
+   null,
+   5
+  ],
+  [
+   "Wendy's Walk & Board",
+   "dogs",
+   "brighton-hove",
+   null,
+   5
+  ]
+ ],
+ "enrich": {
+  "hammerpond-kennels-and-cattery": {
+   "website": "https://www.hammerpondkennels.co.uk/",
+   "says": [
+    "Dog boarding, a cattery in a separate building away from the dogs, and grooming",
+    "Kennels double glazed and insulated, each with its own heat lamp",
+    "In the countryside on the outskirts of Horsham",
+    "Each pet checked daily for eating, drinking and any change in character"
+   ]
+  },
+  "nutwood-cattery": {
+   "website": "https://www.nutwoodcattery.co.uk/",
+   "says": [
+    "25 heated, full-height chalets in three sizes",
+    "Opened in July 2009, in a quiet country location",
+    "Drop-off and collection Mon to Sat 10am to 12 noon and 4pm to 5pm, Sun 10am to 12 noon; closed bank holidays",
+    "Tours by arrangement; Christmas bookings are a minimum of 7 days"
+   ]
+  },
+  "copsale-cattery": {
+   "website": "https://www.copsalecattery.co.uk/",
+   "stated_stars": 5,
+   "says": [
+    "Family run since 1999, about a mile from the A24",
+    "Pens with an indoor sleeping area and their own outdoor run",
+    "Up to five cats from the same home can share",
+    "You can bring their blankets, toys and favourite food"
+   ]
+  },
+  "winterpick-cattery": {
+   "website": "https://www.winterpickcattery.co.uk/",
+   "stated_stars": 5,
+   "says": [
+    "Cat boarding and small animal boarding",
+    "Says Horsham District Council awarded it five stars, its highest rating"
+   ]
+  },
+  "acorn-cattery": {
+   "website": "https://www.acorncatterywestsussex.co.uk/",
+   "says": [
+    "Heated chalets with views over fields and gardens",
+    "Medication given at no extra charge; special diets catered for",
+    "Open all year; visits welcome before you book",
+    "Drop-off and collection Mon to Sat 9am to 10am and 4pm to 5pm",
+    "From 1 December 2026: £18 a day for one cat, £27 for two sharing"
+   ]
+  },
+  "leander-international-kennels": {
+   "website": "https://www.leanderkennels.com/",
+   "stated_stars": 5,
+   "says": [
+    "Dog boarding and day care at the foot of the South Downs",
+    "Says it is licensed by Mid Sussex District Council with a five-star rating"
+   ]
+  }
+ }
 }
