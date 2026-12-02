@@ -132,26 +132,30 @@ counts = Counter(p["council"] for p in P)
 areas = "".join(f'<a class="area" href="{AREA_PAGE[k]}"><b>{e(C[k]["area"])}</b><span>{counts[k]} licensed</span></a>' for k in AREA_PAGE)
 home = f"""<section class="hero"><div class="wrap hero-in">
 <div class="hero-copy">
-<h1>Kennels and catteries in Sussex, checked against the council's licence.</h1>
-<p class="lede">Every kennel, cattery and dog boarder in England needs a licence from its council, with a star rating from one to five. Pawsfold lists only licensed businesses, shows the rating wherever the council publishes it, and tells you what to ask before you hand over the lead.</p>
-<div class="hero-ctas"><a class="btn primary" href="catteries-sussex.html">Find a cattery</a><a class="btn" href="dog-kennels-sussex.html">Find dog kennels</a></div>
-<p class="small">{len(P)} licensed businesses across {len(C)} council areas so far, more added every week.</p>
+<h1>Going away? Find somewhere lovely for them to stay.</h1>
+<p class="lede">Leaving a pet is the hardest part of any trip. Every kennel, cattery and dog boarder on Pawsfold holds a licence from its council, and we tell you exactly what we checked, when, and what to ask before you book.</p>
+<div class="picker" role="group" aria-label="Who needs looking after?"><a class="pick" href="catteries-sussex.html"><b>A cat</b><small>{len(cats)} licensed catteries</small></a><a class="pick" href="dog-kennels-sussex.html"><b>A dog</b><small>{len(dogs)} licensed kennels and boarders</small></a></div>
+<p class="near">Or look near you: {", ".join(f'<a href="{AREA_PAGE[k]}">{e(C[k]["area"])}</a>' for k in AREA_PAGE)}</p>
 </div>
-<figure class="licence" aria-label="What a boarding licence shows">
-<p class="licence-head">Animal activity licence <em>example</em></p>
+<div class="hero-art">
+<figure class="hero-pic">{uimg("dog2", 760, 900, False, "(max-width: 900px) 100vw, 40vw")}<small>{ucredit("dog2")}</small></figure>
+<figure class="licence float" aria-label="What a boarding licence shows">
+<p class="licence-head">The licence to look for</p>
 <dl>
-<div><dt>Activity</dt><dd>Providing boarding for cats</dd></div>
-<div><dt>Issued by</dt><dd>The local council</dd></div>
+<div><dt>Activity</dt><dd>Boarding for dogs</dd></div>
 <div><dt>Star rating</dt><dd>{stars(4)}</dd></div>
-<div><dt>Licence length</dt><dd>2 years, then a new inspection</dd></div>
+<div><dt>Lasts</dt><dd>2 years, then a new inspection</dd></div>
 </dl>
-<figcaption>Every licensed kennel and cattery should have one on display. Ask to see it.</figcaption>
+<figcaption>An example. Every licensed business should have one on display.</figcaption>
 </figure>
+</div>
 </div></section>
+
+<section class="wrap note-block"><p>We're a small, independent guide. Nobody can pay to be listed higher or to change what we say. If a business tells us something about itself, we say it came from them.</p></section>
 
 <section class="wrap duo" aria-label="Cats and dogs"><figure>{uimg("cat", 900, 600)}<figcaption><a href="catteries-sussex.html">Catteries</a><span>{len(cats)} licensed in Sussex so far</span></figcaption><small>{ucredit("cat")}</small></figure><figure>{uimg("dog", 900, 600)}<figcaption><a href="dog-kennels-sussex.html">Dog kennels and boarding</a><span>{len(dogs)} licensed in Sussex so far</span></figcaption><small>{ucredit("dog")}</small></figure></section>
 
-<section class="wrap block"><h2>Where are you looking?</h2><div class="areas">{areas}</div>
+<section class="wrap block"><h2>Near you</h2><div class="areas">{areas}</div>
 <p class="more">Covering all of Sussex next: Arun, Chichester, Crawley, Adur and Worthing, Wealden, Lewes, Eastbourne, Rother and Hastings. Then Surrey and Kent.</p></section>
 
 <section class="wrap block split"><div><h2>What the stars mean</h2>
@@ -159,7 +163,7 @@ home = f"""<section class="hero"><div class="wrap hero-in">
 <p><a class="textlink" href="guides/kennel-and-cattery-star-ratings.html">How star ratings work</a></p></div>
 <div>{STARS_TABLE}</div></section>
 
-<section class="wrap block"><h2>Six questions to ask before you book</h2><div class="qs">{"".join(f'<div class="q"><h3>{e(q)}</h3><p>{e(a)}</p></div>' for q, a in QUESTIONS)}</div>
+<section class="wrap block"><h2>The six questions we'd ask first</h2><div class="qs">{"".join(f'<div class="q"><h3>{e(q)}</h3><p>{e(a)}</p></div>' for q, a in QUESTIONS)}</div>
 <p><a class="textlink" href="guides/questions-to-ask-before-booking-kennels.html">The full checklist</a></p></section>
 
 <section class="wrap block"><div class="cta"><div><h2>Run a kennel or cattery in Sussex?</h2><p>Your listing is free. Tell us your website, what you offer and your star rating, and we'll add it to your page.</p></div><a class="btn light" href="list-your-business.html">List your business</a></div></section>"""
