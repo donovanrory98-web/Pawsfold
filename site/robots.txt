@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://pawsfold.co.uk/sitemap.xml
