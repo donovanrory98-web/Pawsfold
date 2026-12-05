@@ -269,3 +269,97 @@ h1{font-size:clamp(2.4rem,5.4vw,4.2rem);line-height:1.04}
 @media (max-width:900px){.hero-pic img{aspect-ratio:16/10;max-height:none}.hero-art .licence.float{position:relative;margin:-48px 0 0 auto;width:min(88%,340px);transform:rotate(1.5deg)}}
 .hero-pic img{height:auto}
 .reg-intro{align-items:start}#register{padding-top:24px}
+
+/* v5 (5 Dec 2026): Christmas. Everything below applies only while <html class="xmas"> is set (XMAS in build.py). */
+@font-face{font-family:'Kalam';src:url(fonts/kalam-700.woff2) format('woff2');font-weight:700;font-display:swap}
+.xmas{--paper:#FAF4EA;--night:#173B2D;--night-2:#0F2A1F;--berry:#B5352B;--cream:#FFF6E4;--glow:#F6C451;--stitch:#DCCBAE;--hand:'Kalam','Bradley Hand','Segoe Print',cursive;--knit:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='22' shape-rendering='crispEdges'%3E%3Crect width='28' height='22' fill='%23B5352B'/%3E%3Cg fill='%23F7EBD6'%3E%3Crect x='0' y='0' width='2' height='2'/%3E%3Crect x='4' y='0' width='2' height='2'/%3E%3Crect x='8' y='0' width='2' height='2'/%3E%3Crect x='12' y='0' width='2' height='2'/%3E%3Crect x='16' y='0' width='2' height='2'/%3E%3Crect x='20' y='0' width='2' height='2'/%3E%3Crect x='24' y='0' width='2' height='2'/%3E%3Crect x='12' y='4' width='2' height='2'/%3E%3Crect x='10' y='6' width='2' height='2'/%3E%3Crect x='14' y='6' width='2' height='2'/%3E%3Crect x='8' y='8' width='2' height='2'/%3E%3Crect x='12' y='8' width='2' height='2'/%3E%3Crect x='16' y='8' width='2' height='2'/%3E%3Crect x='0' y='10' width='2' height='2'/%3E%3Crect x='6' y='10' width='2' height='2'/%3E%3Crect x='10' y='10' width='2' height='2'/%3E%3Crect x='12' y='10' width='2' height='2'/%3E%3Crect x='14' y='10' width='2' height='2'/%3E%3Crect x='18' y='10' width='2' height='2'/%3E%3Crect x='24' y='10' width='2' height='2'/%3E%3Crect x='8' y='12' width='2' height='2'/%3E%3Crect x='12' y='12' width='2' height='2'/%3E%3Crect x='16' y='12' width='2' height='2'/%3E%3Crect x='10' y='14' width='2' height='2'/%3E%3Crect x='14' y='14' width='2' height='2'/%3E%3Crect x='12' y='16' width='2' height='2'/%3E%3Crect x='0' y='20' width='2' height='2'/%3E%3Crect x='4' y='20' width='2' height='2'/%3E%3Crect x='8' y='20' width='2' height='2'/%3E%3Crect x='12' y='20' width='2' height='2'/%3E%3Crect x='16' y='20' width='2' height='2'/%3E%3Crect x='20' y='20' width='2' height='2'/%3E%3Crect x='24' y='20' width='2' height='2'/%3E%3C/g%3E%3C/svg%3E")}
+.xmas .head{background:var(--night);box-shadow:none;backdrop-filter:none}
+.xmas .head .logo{color:var(--cream)}
+.xmas .head .logo svg{fill:var(--glow)}
+.xmas .head nav a{color:#D5E3D9}
+.xmas .head nav a:hover,.xmas .head nav a[aria-current]{color:#fff;border-color:var(--glow)}
+.xmas .hero.night{position:relative;isolation:isolate;overflow:hidden;color:var(--cream);padding-block:96px 150px;
+  background:radial-gradient(ellipse 60% 70% at 78% 45%,#2C5C46 0%,rgba(44,92,70,0) 70%),linear-gradient(180deg,var(--night-2) 0%,var(--night) 60%,#1E4A38 100%)}
+.xmas .night h1{color:#FFF8EA}
+.xmas .night .lede{color:#CBDCD1}
+.xmas .night .textlink{color:var(--glow)}
+.xmas .night .btn.primary{background:var(--cream);border-color:var(--cream);color:var(--night)}
+.xmas .night .btn.primary:hover{background:#fff;border-color:#fff}
+.lights{position:absolute;top:0;left:0;width:100%;height:70px;z-index:1;pointer-events:none}
+.lights .wire{fill:none;stroke:#0B1F17;stroke-width:2}
+.lights .bulb{filter:drop-shadow(0 0 5px rgba(255,214,120,.75))}
+.snow{position:absolute;inset:0;z-index:-1;pointer-events:none;overflow:hidden}
+.snow i{position:absolute;top:-12px;left:var(--x);width:var(--s);height:var(--s);border-radius:50%;background:#fff;opacity:.8;animation:fall var(--d) linear infinite}
+@keyframes fall{to{transform:translate(var(--w),900px)}}
+@keyframes tw{50%{opacity:.35}}
+@media (prefers-reduced-motion:no-preference){.lights .b1{animation:tw 3.4s ease-in-out infinite}.lights .b3{animation:tw 4.1s ease-in-out 1.2s infinite}}
+@media (prefers-reduced-motion:reduce){.snow{display:none}}
+.xmas .season{display:flex;align-items:center;gap:10px;border:0;padding:0;margin-top:22px;font:700 1.22rem/1.35 var(--hand);color:var(--glow);max-width:34ch}
+.xmas .season .holly{flex:none;width:52px;height:36px}
+.hero-drift{position:absolute;left:0;bottom:-1px;width:100%;height:84px;display:block;z-index:1}
+/* the lit window */
+.xmas .hero-art{padding:0 0 30px;display:grid;justify-items:center}
+.xmas .hero-pic.window{width:min(100%,400px);position:relative}
+.xmas .hero-pic.window img{aspect-ratio:760/900;height:auto;border-radius:999px 999px 14px 14px;
+  box-shadow:0 0 0 10px #EFE2CA,0 0 0 12px #CDB892,0 0 80px 24px rgba(246,196,81,.28)}
+.xmas .hero-pic.window::after{content:"";position:absolute;left:0;right:0;top:38%;height:8px;background:#EFE2CA;box-shadow:0 1px 0 #CDB892}
+.xmas .hero-pic.window::before{content:"";position:absolute;z-index:2;left:-34px;right:-34px;bottom:-26px;height:22px;border-radius:12px 12px 4px 4px;
+  background:linear-gradient(#fff 0 8px,#E3D0AC 8px);box-shadow:0 10px 20px -10px rgba(0,0,0,.5)}
+.xmas .hero-pic.window small{top:auto;bottom:10px;right:14px;z-index:1}
+/* the licence, as a gift tag */
+.xmas .licence.tag{left:-70px;bottom:70px;width:300px;transform:rotate(-5deg);border:0;border-radius:4px 12px 12px 4px;background:#FFFBF2;color:var(--ink);
+  padding:18px 18px 16px 48px;clip-path:polygon(30px 0,100% 0,100% 100%,30px 100%,0 50%);box-shadow:none}
+.xmas .licence.tag::before{inset:7px 7px 7px 36px;border-color:var(--stitch)}
+.xmas .licence.tag::after{content:"";position:absolute;left:14px;top:calc(50% - 6px);width:12px;height:12px;border-radius:50%;background:#1E4A38;box-shadow:0 0 0 2px #D7C29C}
+.xmas .licence.tag dl div{grid-template-columns:5rem 1fr}
+@media (max-width:900px){
+ .xmas .hero.night{padding-block:72px 120px}
+ .xmas .hero-pic.window{width:min(100%,330px)}
+ .xmas .hero-pic.window img{aspect-ratio:760/820}
+ .xmas .hero-art .licence.float.tag{position:relative;left:auto;bottom:auto;margin:-30px 0 0 auto;width:min(92%,320px);transform:rotate(2deg)}
+}
+/* the register, as an open list stitched together */
+.xmas .register{background:transparent;border:0;border-radius:0;overflow:visible}
+.xmas .reg-head{background:none;border-bottom:2px solid var(--green);padding-inline:6px}
+.xmas .reg-row{border-top:1.5px dashed var(--stitch);padding-inline:6px}
+.xmas .reg-row:first-child{border-top:0}
+.xmas .reg-row:hover{background:#FFF9EE}
+.xmas .filter button{border-color:var(--stitch);background:transparent}
+.xmas .filter button[aria-pressed="true"]{background:var(--berry);border-color:var(--berry);color:#fff}
+.xmas .area-pick select{background:#FFFDF8;border-color:var(--stitch)}
+.xmas .stars-table{background:#FFFDF8;box-shadow:none;border:0}
+.xmas .stars-table thead th{background:#F2E6D2}
+/* the visit list, on a notepad */
+.xmas .visit-in{position:relative;background:#FFFDF6;border-radius:6px;box-shadow:0 1px 2px rgba(60,40,20,.08),0 24px 40px -30px rgba(60,40,20,.45);
+  background-image:linear-gradient(90deg,transparent 0 22px,rgba(181,53,43,.35) 22px 23.5px,transparent 23.5px)}
+.xmas .visit-in::before{content:"";position:absolute;top:-12px;left:50%;width:120px;height:26px;margin-left:-60px;transform:rotate(-3deg);background:rgba(181,53,43,.55);
+  background-image:var(--knit);background-size:28px 22px;opacity:.85;border-radius:2px}
+.xmas .ticks li{border-bottom:1px solid #EFE4D1}
+.xmas .ticks input{accent-color:var(--berry)}
+.xmas .ticks input:checked + span b{text-decoration-color:var(--berry)}
+.scribble{font:700 1.15rem/1.3 var(--hand);color:var(--berry);transform:rotate(-2deg);transform-origin:left;margin-top:6px}
+/* the free-listing band, with a knitted trim */
+.xmas .cta{position:relative;overflow:hidden;background:var(--night);border-radius:26px;padding-top:58px}
+.xmas .cta::before{content:"";position:absolute;left:0;right:0;top:0;height:22px;background:var(--knit) repeat-x;background-size:28px 22px}
+.xmas .cta .btn.light{background:var(--cream);border-color:var(--cream)}
+/* soften the rest */
+.xmas .says{background:#FFFDF8;box-shadow:none;border:0;border-left:3px solid var(--stitch);border-radius:0 14px 14px 0}
+.xmas .says.pending{background:#FFF6E2;border-left-color:#E9C978}
+.xmas .aside{background:#FFFDF8;border:0;border-radius:18px;box-shadow:inset 0 0 0 1.5px var(--stitch)}
+.xmas .lic-side{background:#FFFBF2}
+.drift{margin-top:96px;line-height:0}
+.drift svg{display:block;width:100%;height:70px}
+.drift .d-snow{fill:#fff}
+.drift .d-ground{fill:var(--green-2)}
+.xmas .drift + .foot{margin-top:0;border-radius:0}
+.xmas .hero.night h1{font-size:clamp(2.3rem,4.4vw,3.6rem);max-width:15ch}
+.xmas .hero.night{padding-bottom:130px}
+.xmas .season .holly{width:60px;height:42px}
+.xmas .licence.tag{z-index:3;left:-96px;bottom:-6px;width:288px}
+@media (max-width:900px){
+ .xmas .hero-pic.window{width:min(78%,300px)}
+ .xmas .hero-pic.window::before{left:-18px;right:-18px}
+ .xmas .hero-art .licence.float.tag{margin-top:6px;z-index:3}
+ .xmas .hero-art{padding-bottom:10px}
+}
+@media (min-width:901px){.xmas .licence.tag{left:-30px;bottom:-14px;width:270px}}

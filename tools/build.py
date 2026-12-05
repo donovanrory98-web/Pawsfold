@@ -42,13 +42,21 @@ NAV = [("catteries-sussex.html", "Catteries"), ("dog-kennels-sussex.html", "Dog 
        ("guides/kennel-and-cattery-star-ratings.html", "Star ratings"), ("guides/index.html", "Guides"),
        ("list-your-business.html", "For businesses")]
 
+# Christmas dressing: set XMAS = False in January and rebuild to take it all down.
+XMAS = True
+DRIFT_SVG = ('<div class="drift" aria-hidden="true"><svg viewBox="0 0 1440 70" preserveAspectRatio="none">'
+             '<path class="d-snow" d="M0 38 C120 14 240 16 360 30 S600 52 720 34 960 8 1080 24 1320 50 1440 30 V70 H0Z"/>'
+             '<path class="d-ground" d="M0 52 C160 36 300 40 420 48 S660 62 800 50 1040 32 1180 44 1380 62 1440 52 V70 H0Z"/></svg></div>')
 def page(path, title, desc, body, ld=None, h1_crumbs=None):
     up = "../" * path.count("/")
+    XMAS_CLASS = ' class="xmas"' if XMAS else ""
+    XMAS_FONT = f'<link rel="preload" href="{up}assets/fonts/kalam-700.woff2" as="font" type="font/woff2" crossorigin>' if XMAS else ""
+    DRIFT = DRIFT_SVG if XMAS else ""
     nav = "".join(f'<li><a href="{up}{h}"{" aria-current=\"page\"" if h == path else ""}>{t}</a></li>' for h, t in NAV)
     lds = "".join(f'<script type="application/ld+json">{json.dumps(x, ensure_ascii=False)}</script>' for x in (ld or []))
     canon = BASE + "/" + ("" if path == "index.html" else path.replace("guides/index.html", "guides/"))
     return f"""<!doctype html>
-<html lang="en-GB">
+<html lang="en-GB"{XMAS_CLASS}>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -57,9 +65,9 @@ def page(path, title, desc, body, ld=None, h1_crumbs=None):
 <link rel="canonical" href="{canon}">
 <meta property="og:type" content="website"><meta property="og:site_name" content="Pawsfold">
 <meta property="og:title" content="{e(title)}"><meta property="og:description" content="{e(desc)}"><meta property="og:url" content="{canon}">
-<meta property="og:locale" content="en_GB"><meta name="theme-color" content="#1F5240">
+<meta property="og:locale" content="en_GB"><meta name="theme-color" content="#173B2D">
 <link rel="icon" href="{up}favicon.svg" type="image/svg+xml">
-<link rel="preload" href="{up}assets/fonts/young-serif.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="{up}assets/fonts/young-serif.woff2" as="font" type="font/woff2" crossorigin>{XMAS_FONT}
 <link rel="stylesheet" href="{up}assets/site.css">
 {lds}
 </head>
@@ -72,7 +80,7 @@ def page(path, title, desc, body, ld=None, h1_crumbs=None):
 <main id="main">
 {body}
 </main>
-<footer class="foot"><div class="wrap foot-in">
+{DRIFT}<footer class="foot"><div class="wrap foot-in">
 <div><a class="logo" href="{up or './'}">Pawsfold</a><p>An independent guide to licensed kennels and catteries in Sussex. Every business here is on its council's licence register, and every entry carries the date we checked it.</p></div>
 <div><h2>Find</h2><ul><li><a href="{up}catteries-sussex.html">Catteries in Sussex</a></li><li><a href="{up}dog-kennels-sussex.html">Dog kennels and boarding in Sussex</a></li>{"".join(f'<li><a href="{up}{AREA_PAGE[k]}">{e(C[k]["area"])}</a></li>' for k in AREA_PAGE)}</ul></div>
 <div><h2>Guides</h2><ul><li><a href="{up}guides/kennel-and-cattery-star-ratings.html">What the star ratings mean</a></li><li><a href="{up}guides/questions-to-ask-before-booking-kennels.html">Questions to ask before you book</a></li></ul></div>
@@ -163,26 +171,50 @@ CHECK = [("The licence", "Ask to see it. It should be on display and it names wh
          ("A bit of home", "Can you bring their own food, bed or a blanket that smells of you? It helps, especially for cats."),
          ("Drop-off times", "Many close on bank holidays or Sunday afternoons. Plan the journey round them."),
          ("Insurance", "Are animals in their care covered?")]
-home = f"""<section class="hero"><div class="wrap hero-in">
+import math, random
+def _lights():
+    rnd = random.Random(7); out = ['<svg class="lights" viewBox="0 0 1200 70" preserveAspectRatio="xMidYMin slice" aria-hidden="true"><path class="wire" d="M-10 8']
+    for k in range(7): out.append(f' Q{k*180+80} 52 {k*180+170} 8')
+    out.append('"/>')
+    cols = ["#F6C451", "#E0533F", "#FFF0C7", "#7CC48A", "#F29A3A"]; n = 0
+    for k in range(7):
+        x0, x1, cx = k*180-10, k*180+170, k*180+80
+        for t in (.2, .42, .62, .82):
+            x = (1-t)**2*x0 + 2*(1-t)*t*cx + t*t*x1; y = (1-t)**2*8 + 2*(1-t)*t*52 + t*t*8
+            ang = math.degrees(math.atan2(2*(1-t)*(52-8) + 2*t*(8-52), 2*(1-t)*(cx-x0) + 2*t*(x1-cx)))
+            out.append(f'<g transform="translate({x:.1f} {y:.1f}) rotate({ang:.0f})"><rect x="-3" y="0" width="6" height="5" rx="1" fill="#2B3B33"/>'
+                       f'<ellipse class="bulb b{n%4}" cx="0" cy="12" rx="5" ry="8" fill="{cols[n % 5]}"/></g>'); n += 1
+    return "".join(out) + "</svg>"
+def _snow():
+    rnd = random.Random(3)
+    return '<div class="snow" aria-hidden="true">' + "".join(
+        f'<i style="--x:{rnd.uniform(0,100):.1f}%;--s:{rnd.choice([3,4,4,5,6])}px;--d:{rnd.uniform(9,18):.1f}s;--w:{rnd.uniform(-30,30):.0f}px;animation-delay:-{rnd.uniform(0,18):.1f}s"></i>' for _ in range(34)) + "</div>"
+HOLLY = ('<svg class="holly" viewBox="0 0 48 32" aria-hidden="true"><path fill="#2F6B4F" d="M24 18C19 17 16 13 15 8c-2 2-4 2-6 1 1 3 0 5-3 6 3 1 4 3 3 6 2-1 5-1 6 1 2-3 5-4 9-4z"/>'
+         '<path fill="#22553E" d="M24 18c5-1 8-5 9-10 2 2 4 2 6 1-1 3 0 5 3 6-3 1-4 3-3 6-2-1-5-1-6 1-2-3-5-4-9-4z"/>'
+         '<circle cx="21" cy="20" r="3.4" fill="#C2392F"/><circle cx="27" cy="20" r="3.4" fill="#C2392F"/><circle cx="24" cy="24.5" r="3.4" fill="#A92E25"/></svg>')
+HERO_DRIFT = ('<svg class="hero-drift" viewBox="0 0 1440 80" preserveAspectRatio="none" aria-hidden="true">'
+              '<path fill="#FFFFFF" d="M0 40 C140 18 260 26 380 40 S640 60 780 42 1000 14 1140 30 1360 56 1440 38 V80 H0Z"/>'
+              '<path fill="var(--paper)" d="M0 58 C180 44 320 48 460 56 S720 70 860 60 1100 44 1240 54 1400 68 1440 62 V80 H0Z"/></svg>')
+home = f"""<section class="hero{' night' if XMAS else ''}">{_lights() + _snow() if XMAS else ''}<div class="wrap hero-in">
 <div class="hero-copy">
-<h1>Going away? Find somewhere lovely for them to stay.</h1>
+<h1>{"Going away this Christmas? Find somewhere cosy for them to stay." if XMAS else "Going away? Find somewhere lovely for them to stay."}</h1>
 <p class="lede">Every kennel, cattery and dog boarder here holds a licence from its council. We've checked each one against the council's own register, and we show you the star rating the inspector gave, wherever the council publishes it.</p>
 <p class="hero-jump"><a class="btn primary" href="#register">See all {len(P)} licensed in Sussex</a><a class="textlink" href="guides/questions-to-ask-before-booking-kennels.html">What to ask on a visit</a></p>
-<p class="season">Booking for Christmas, Easter or the summer holidays? The best places fill first, so visit early.</p>
+<p class="season">{HOLLY if XMAS else ''}<span>{"Away over Christmas or New Year? The nicest places fill up first, so book a visit soon." if XMAS else "Booking for Easter or the summer holidays? The best places fill first, so visit early."}</span></p>
 </div>
 <div class="hero-art">
-<figure class="hero-pic">{uimg("dog2", 760, 620, False, "(max-width: 900px) 100vw, 40vw")}<small>{ucredit("dog2")}</small></figure>
-<figure class="licence float" aria-label="What a boarding licence shows">
+<figure class="hero-pic window">{uimg("cat", 760, 900, False, "(max-width: 900px) 100vw, 40vw")}<small>{ucredit("cat")}</small></figure>
+<figure class="licence float tag" aria-label="What a boarding licence shows">
 <p class="licence-head">The licence to look for</p>
 <dl>
-<div><dt>Activity</dt><dd>Boarding for dogs</dd></div>
+<div><dt>Activity</dt><dd>Boarding for cats</dd></div>
 <div><dt>Star rating</dt><dd>{stars(4)}</dd></div>
 <div><dt>Lasts</dt><dd>2 years, then a new inspection</dd></div>
 </dl>
 <figcaption>An example. Every licensed business should have one on display.</figcaption>
 </figure>
 </div>
-</div></section>
+</div>{HERO_DRIFT if XMAS else ''}</section>
 
 <section class="wrap block" id="register" aria-labelledby="reg-h">
 <div class="reg-intro"><h2 id="reg-h">The register, made readable</h2>
@@ -198,7 +230,7 @@ home = f"""<section class="hero"><div class="wrap hero-in">
 <div>{STARS_TABLE}</div></section>
 
 <section class="wrap block visit" aria-labelledby="visit-h"><div class="visit-in">
-<div><h2 id="visit-h">Take this on your visit</h2><p>Ten minutes looking round tells you more than any review. Tick them off as you go.</p>
+<div><h2 id="visit-h">Take this on your visit</h2><p>Ten minutes looking round tells you more than any review. Tick them off as you go.</p>{"<p class=\"scribble\">Print it, or just tick it off on your phone.</p>" if XMAS else ""}
 <p><a class="textlink" href="guides/questions-to-ask-before-booking-kennels.html">Why each one matters</a></p></div>
 <ul class="ticks">{"".join(f'<li><label><input type="checkbox"><span><b>{e(t)}</b> {e(x)}</span></label></li>' for t, x in CHECK)}</ul>
 </div></section>
