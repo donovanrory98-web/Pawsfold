@@ -1,10 +1,26 @@
-// Listing filter: All / Cats / Dogs ("both" shows under either)
-document.querySelectorAll('.filter').forEach(function (f) {
-  var cards = document.querySelectorAll('.card[data-kind]');
-  f.addEventListener('click', function (ev) {
+// Register filter: species buttons ("both" shows under either) and area select
+document.querySelectorAll('.reg-tools').forEach(function (tools) {
+  var wrap = tools.parentElement, rows = wrap.querySelectorAll('.reg-row'), count = tools.querySelector('.reg-count');
+  var kind = '', area = '', open = false, more = wrap.querySelector('.reg-more'), LIMIT = 12;
+  if (more) { more.hidden = false; more.querySelector('button').addEventListener('click', function () { open = true; apply(); }); }
+  function apply() {
+    var n = 0;
+    rows.forEach(function (r) {
+      var k = r.getAttribute('data-kind'), a = r.getAttribute('data-area');
+      var show = (!kind || k === kind || k === 'both') && (!area || a === area);
+      if (show) n++;
+      r.hidden = !show || (!open && !kind && !area && more && n > LIMIT);
+    });
+    if (more) { more.hidden = open || !!kind || !!area || n <= LIMIT; more.querySelector('button').textContent = 'Show all ' + n; }
+    if (count) count.textContent = n + (n === 1 ? ' licensed business' : ' licensed businesses');
+  }
+  var f = tools.querySelector('.filter');
+  if (f) f.addEventListener('click', function (ev) {
     var b = ev.target.closest('button'); if (!b) return;
     f.querySelectorAll('button').forEach(function (x) { x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); });
-    var want = b.getAttribute('data-f');
-    cards.forEach(function (c) { var k = c.getAttribute('data-kind'); c.hidden = !!want && k !== want && k !== 'both'; });
+    kind = b.getAttribute('data-f'); apply();
   });
+  var s = tools.querySelector('[data-area-filter]');
+  if (s) s.addEventListener('change', function () { area = s.value; apply(); });
+  apply();
 });

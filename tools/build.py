@@ -94,10 +94,35 @@ def card(p, up=""):
             f'<p class="where">{e(where)}</p>{rating}'
             f'<p class="src">On the <a href="{e(c["url"])}" rel="noopener">{e(c["name"])} licence register</a>, checked {CHECKED}.</p></article>')
 
-def listing(items, up="", show_filter=True):
-    filt = "" if not show_filter else ('<div class="filter" role="group" aria-label="Show"><button type="button" data-f="" aria-pressed="true">All</button>'
-            '<button type="button" data-f="cats" aria-pressed="false">Cats</button><button type="button" data-f="dogs" aria-pressed="false">Dogs</button></div>')
-    return filt + '<div class="cards">' + "".join(card(p, up) for p in sorted(items, key=lambda p: (-(p["stars"] or 0), p["name"]))) + "</div>"
+def row(p, up=""):
+    c = C[p["council"]]
+    if p["stars"]:
+        r = f'{stars(p["stars"], " sm")}<span class="r-note">{p["stars"]} of 5, council</span>'
+    elif p.get("stated_stars"):
+        r = f'{stars(p["stated_stars"], " sm")}<span class="r-note">{p["stated_stars"]} of 5, says the business</span>'
+    else:
+        r = '<span class="r-note r-none">Not published. Ask to see the licence.</span>'
+    return (f'<li class="reg-row" data-kind="{p["kind"]}" data-area="{p["council"]}">'
+            f'<a class="reg-name" href="{up}kennels/{p["slug"]}.html">{e(p["name"])}</a>'
+            + (f'<span class="reg-where">{e(p["place"])}<small>{e(c["area"])}</small></span>' if p["place"] else f'<span class="reg-where">{e(c["area"])}</span>') +
+            f'<span class="kind kind-{p["kind"]}">{KIND[p["kind"]]}</span>'
+            f'<span class="reg-rating">{r}</span></li>')
+
+def listing(items, up="", show_filter=True, areas=False):
+    filt = ""
+    if show_filter or areas:
+        filt = '<div class="reg-tools">'
+        if show_filter:
+            filt += ('<div class="filter" role="group" aria-label="Who is it for?"><button type="button" data-f="" aria-pressed="true">Everyone</button>'
+                     '<button type="button" data-f="cats" aria-pressed="false">Cats</button><button type="button" data-f="dogs" aria-pressed="false">Dogs</button></div>')
+        if areas:
+            filt += ('<label class="area-pick">Area <select data-area-filter><option value="">All of Sussex we cover</option>' +
+                     "".join(f'<option value="{k}">{e(C[k]["area"])}</option>' for k in AREA_PAGE) + '</select></label>')
+        filt += '<p class="reg-count" aria-live="polite"></p></div>'
+    head = ('<div class="reg-head" aria-hidden="true"><span>Business</span><span>Town</span><span>Licensed for</span><span>Council star rating</span></div>')
+    return (filt + '<div class="register">' + head + '<ol class="reg-list">' +
+            "".join(row(p, up) for p in sorted(items, key=lambda p: (-(p["stars"] or p.get("stated_stars") or 0), p["name"]))) + "</ol></div>"
+            + ('<p class="reg-more" hidden><button type="button" class="btn ghost-dark">Show all</button></p>' if len(items) > 12 and show_filter else ""))
 
 def itemlist(items, name):
     return {"@context": "https://schema.org", "@type": "ItemList", "name": name, "numberOfItems": len(items),
@@ -129,16 +154,24 @@ def write(path, s):
 
 # ---------- homepage ----------
 counts = Counter(p["council"] for p in P)
-areas = "".join(f'<a class="area" href="{AREA_PAGE[k]}"><b>{e(C[k]["area"])}</b><span>{counts[k]} licensed</span></a>' for k in AREA_PAGE)
+rated = sum(1 for p in P if p["stars"] or p.get("stated_stars"))
+CHECK = [("The licence", "Ask to see it. It should be on display and it names what they're licensed for, the star rating and when it runs out."),
+         ("Where they'll sleep", "Look at the actual pen or kennel, not just the reception. Is it warm, dry and clean, and does it smell like it?"),
+         ("Exercise and company", "How often do dogs go out, and with whom? Do cats get a run with a view?"),
+         ("Vaccinations", "What do they need to see, and how long before the stay? Some jabs need a couple of weeks to take effect."),
+         ("If they're poorly", "Which vet do they use, how will they reach you, and who pays?"),
+         ("A bit of home", "Can you bring their own food, bed or a blanket that smells of you? It helps, especially for cats."),
+         ("Drop-off times", "Many close on bank holidays or Sunday afternoons. Plan the journey round them."),
+         ("Insurance", "Are animals in their care covered?")]
 home = f"""<section class="hero"><div class="wrap hero-in">
 <div class="hero-copy">
 <h1>Going away? Find somewhere lovely for them to stay.</h1>
-<p class="lede">Leaving a pet is the hardest part of any trip. Every kennel, cattery and dog boarder on Pawsfold holds a licence from its council, and we tell you exactly what we checked, when, and what to ask before you book.</p>
-<div class="picker" role="group" aria-label="Who needs looking after?"><a class="pick" href="catteries-sussex.html"><b>A cat</b><small>{len(cats)} licensed catteries</small></a><a class="pick" href="dog-kennels-sussex.html"><b>A dog</b><small>{len(dogs)} licensed kennels and boarders</small></a></div>
-<p class="near">Or look near you: {", ".join(f'<a href="{AREA_PAGE[k]}">{e(C[k]["area"])}</a>' for k in AREA_PAGE)}</p>
+<p class="lede">Every kennel, cattery and dog boarder here holds a licence from its council. We've checked each one against the council's own register, and we show you the star rating the inspector gave, wherever the council publishes it.</p>
+<p class="hero-jump"><a class="btn primary" href="#register">See all {len(P)} licensed in Sussex</a><a class="textlink" href="guides/questions-to-ask-before-booking-kennels.html">What to ask on a visit</a></p>
+<p class="season">Booking for Christmas, Easter or the summer holidays? The best places fill first, so visit early.</p>
 </div>
 <div class="hero-art">
-<figure class="hero-pic">{uimg("dog2", 760, 900, False, "(max-width: 900px) 100vw, 40vw")}<small>{ucredit("dog2")}</small></figure>
+<figure class="hero-pic">{uimg("dog2", 760, 620, False, "(max-width: 900px) 100vw, 40vw")}<small>{ucredit("dog2")}</small></figure>
 <figure class="licence float" aria-label="What a boarding licence shows">
 <p class="licence-head">The licence to look for</p>
 <dl>
@@ -151,22 +184,26 @@ home = f"""<section class="hero"><div class="wrap hero-in">
 </div>
 </div></section>
 
-<section class="wrap note-block"><p>We're a small, independent guide. Nobody can pay to be listed higher or to change what we say. If a business tells us something about itself, we say it came from them.</p></section>
-
-<section class="wrap duo" aria-label="Cats and dogs"><figure>{uimg("cat", 900, 600)}<figcaption><a href="catteries-sussex.html">Catteries</a><span>{len(cats)} licensed in Sussex so far</span></figcaption><small>{ucredit("cat")}</small></figure><figure>{uimg("dog", 900, 600)}<figcaption><a href="dog-kennels-sussex.html">Dog kennels and boarding</a><span>{len(dogs)} licensed in Sussex so far</span></figcaption><small>{ucredit("dog")}</small></figure></section>
-
-<section class="wrap block"><h2>Near you</h2><div class="areas">{areas}</div>
-<p class="more">Covering all of Sussex next: Arun, Chichester, Crawley, Adur and Worthing, Wealden, Lewes, Eastbourne, Rother and Hastings. Then Surrey and Kent.</p></section>
+<section class="wrap block" id="register" aria-labelledby="reg-h">
+<div class="reg-intro"><h2 id="reg-h">The register, made readable</h2>
+<p>Councils publish their licence lists as PDFs and spreadsheets. Here are the same businesses in one place, highest rated first. So far we've covered {", ".join(e(C[k]["area"]) for k in AREA_PAGE)}, and the rest of Sussex comes next.</p></div>
+{listing(P, "", True, True)}
+<p class="note">Checked against each council's register on {CHECKED}. Horsham and Mid Sussex don't publish star ratings, so for those we show a rating only when the business tells us its own.</p>
+</section>
 
 <section class="wrap block split"><div><h2>What the stars mean</h2>
-<p>The council inspects every kennel and cattery before it licenses it. The rating depends on two things: how well it meets the welfare standards, and its track record. Only businesses that go beyond the minimum standards can get four or five stars.</p>
+<p>An inspector visits before the council grants a licence. The rating comes from two things: how well the place meets the welfare standards, and its track record. Four or five stars means it goes beyond the minimum.</p>
+<p>A newer business often starts lower simply because it has no track record yet, so a three-star newcomer can be a lovely place. Ask them.</p>
 <p><a class="textlink" href="guides/kennel-and-cattery-star-ratings.html">How star ratings work</a></p></div>
 <div>{STARS_TABLE}</div></section>
 
-<section class="wrap block"><h2>The six questions we'd ask first</h2><div class="qs">{"".join(f'<div class="q"><h3>{e(q)}</h3><p>{e(a)}</p></div>' for q, a in QUESTIONS)}</div>
-<p><a class="textlink" href="guides/questions-to-ask-before-booking-kennels.html">The full checklist</a></p></section>
+<section class="wrap block visit" aria-labelledby="visit-h"><div class="visit-in">
+<div><h2 id="visit-h">Take this on your visit</h2><p>Ten minutes looking round tells you more than any review. Tick them off as you go.</p>
+<p><a class="textlink" href="guides/questions-to-ask-before-booking-kennels.html">Why each one matters</a></p></div>
+<ul class="ticks">{"".join(f'<li><label><input type="checkbox"><span><b>{e(t)}</b> {e(x)}</span></label></li>' for t, x in CHECK)}</ul>
+</div></section>
 
-<section class="wrap block"><div class="cta"><div><h2>Run a kennel or cattery in Sussex?</h2><p>Your listing is free. Tell us your website, what you offer and your star rating, and we'll add it to your page.</p></div><a class="btn light" href="list-your-business.html">List your business</a></div></section>"""
+<section class="wrap block"><div class="cta"><div><h2>Run a kennel or cattery in Sussex?</h2><p>Your listing is free. Send us your website, what you offer and your star rating, and we'll add it to your page.</p></div><a class="btn light" href="list-your-business.html">List your business</a></div></section>"""
 write("index.html", page("index.html", "Licensed Kennels & Catteries in Sussex | Pawsfold",
       f"Find a licensed kennel or cattery in Sussex. {len(P)} businesses checked against council licence registers, with star ratings and what to ask before you book.",
       home, [{"@context": "https://schema.org", "@type": "WebSite", "name": "Pawsfold", "url": BASE + "/"}, faq_ld(QUESTIONS)]))
@@ -273,7 +310,7 @@ for p in P:
             f'<div class="biz"><div class="biz-main"><span class="kind kind-{p["kind"]}">{KIND[p["kind"]]}</span><h1>{e(p["name"])}</h1><p class="lede">{e(where)}</p>{says}'
             f'<section><h2>Before you book {e(p["name"])}</h2><ol class="qlist">' + "".join(f"<li><b>{e(q)}</b> {e(x)}</li>" for q, x in QUESTIONS[:4]) + '</ol></section></div>'
             f'<aside class="licence lic-side"><p class="licence-head">Council licence</p><dl><div><dt>Licensed by</dt><dd>{e(c["name"])}</dd></div><div><dt>Activity</dt><dd>{acts}</dd></div>{lic_rating}<div><dt>Checked</dt><dd>{CHECKED}, on the <a href="{e(c["url"])}" rel="noopener">council\'s register</a></dd></div></dl></aside></div>'
-            + (f'<section class="block"><h2>Other licensed options in {e(a)}</h2><div class="cards">' + "".join(card(q, "../") for q in near) + '</div></section>' if near else "") + '</div>')
+            + (f'<section class="block"><h2>Other licensed options in {e(a)}</h2>' + listing(near, "../", False) + '</section>' if near else "") + '</div>')
     write(f"kennels/{p['slug']}.html", page(f"kennels/{p['slug']}.html", next(t for t in ([f"{p['name']}, {p['place'] or a}: Licence & Star Rating | Pawsfold"] if (p['place'] or a).split(",")[0] not in p['name'] else []) + [f"{p['name']}: Licence & Star Rating | Pawsfold", f"{p['name']}, {(p['place'] or a).split(',')[0]} | Pawsfold", f"{p['name']} | Pawsfold"] if len(t) <= 65),
           f"{p['name']} in {where}: council licence for {acts.lower()}, star rating, what it offers and what to ask before you book. Checked {CHECKED}.", body,
           [{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
