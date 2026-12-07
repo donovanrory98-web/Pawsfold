@@ -197,7 +197,7 @@ HERO_DRIFT = ('<svg class="hero-drift" viewBox="0 0 1440 80" preserveAspectRatio
               '<path fill="var(--paper)" d="M0 58 C180 44 320 48 460 56 S720 70 860 60 1100 44 1240 54 1400 68 1440 62 V80 H0Z"/></svg>')
 home = f"""<section class="hero{' night' if XMAS else ''}">{_lights() + _snow() if XMAS else ''}<div class="wrap hero-in">
 <div class="hero-copy">
-<h1>{"Going away this Christmas? Find somewhere cosy for them to stay." if XMAS else "Going away? Find somewhere lovely for them to stay."}</h1>
+<h1>Find licensed kennels, catteries and dog boarding in Sussex</h1>
 <p class="lede">Every kennel, cattery and dog boarder here holds a licence from its council. We've checked each one against the council's own register, and we show you the star rating the inspector gave, wherever the council publishes it.</p>
 <p class="hero-jump"><a class="btn primary" href="#register">See all {len(P)} licensed in Sussex</a><a class="textlink" href="guides/questions-to-ask-before-booking-kennels.html">What to ask on a visit</a></p>
 <p class="season">{HOLLY if XMAS else ''}<span>{"Away over Christmas or New Year? The nicest places fill up first, so book a visit soon." if XMAS else "Booking for Easter or the summer holidays? The best places fill first, so visit early."}</span></p>
