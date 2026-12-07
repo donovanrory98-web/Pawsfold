@@ -223,6 +223,7 @@ home = f"""<section class="hero{' night' if XMAS else ''}">{_lights() + _snow() 
 <p class="note">Checked against each council's register on {CHECKED}. Horsham and Mid Sussex don't publish star ratings, so for those we show a rating only when the business tells us its own.</p>
 </section>
 
+<section class="wrap block" id="boarding-prices"><h2>How much does pet boarding cost in Sussex?</h2><p>Two published price examples from businesses already in our register. These are not county averages or guaranteed quotes.</p><ul><li>Hammerpond Kennels &amp; Cattery, Plummers Plain: £32.95 per day for one dog, £20.95 for one cat. <a href="https://hammerpondkennels.co.uk/prices/">Published rates and booking terms</a>.</li><li>Acorn Cattery, West Chiltington: £18 per day for one cat from 1 December 2026, according to the business information already in our guide.</li></ul><p>Ask about minimum stays, peak dates, food, medication and deposits; check current prices and availability directly before booking.</p></section>
 <section class="wrap block split"><div><h2>What the stars mean</h2>
 <p>An inspector visits before the council grants a licence. The rating comes from two things: how well the place meets the welfare standards, and its track record. Four or five stars means it goes beyond the minimum.</p>
 <p>A newer business often starts lower simply because it has no track record yet, so a three-star newcomer can be a lovely place. Ask them.</p>
