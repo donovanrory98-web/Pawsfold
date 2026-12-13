@@ -1,0 +1,4 @@
+{
+ "_note": "Puppy yoga, puppy therapy and workplace dog-day providers that run sessions in Sussex. Add a provider ONLY if (1) its own website says it runs sessions in Sussex (public classes or at workplaces), and (2) it holds a council animal activity licence for keeping or training animals for exhibition (found on a council register, or stated on its own site with the licensing council). Fields: name, slug, website, kind (puppy-yoga | puppy-therapy | both), workplace (true if it says it comes to offices), towns (where it runs public sessions, from its site), licence ({council, how: 'register' or 'stated'}), says (up to 4 short facts in its own words, no prices), checked (YYYY-MM-DD). Never publish an address.",
+ "providers": []
+}
