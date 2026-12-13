@@ -1,4 +1,49 @@
 {
- "_note": "Puppy yoga, puppy therapy and workplace dog-day providers that run sessions in Sussex. Add a provider ONLY if (1) its own website says it runs sessions in Sussex (public classes or at workplaces), and (2) it holds a council animal activity licence for keeping or training animals for exhibition (found on a council register, or stated on its own site with the licensing council). Fields: name, slug, website, kind (puppy-yoga | puppy-therapy | both), workplace (true if it says it comes to offices), towns (where it runs public sessions, from its site), licence ({council, how: 'register' or 'stated'}), says (up to 4 short facts in its own words, no prices), checked (YYYY-MM-DD). Never publish an address.",
- "providers": []
+ "_note": "Puppy yoga, puppy therapy and workplace dog-day providers that run sessions in Sussex. Add a provider ONLY if (1) its own website says it runs sessions in the UK (public classes or at workplaces), and (2) it holds, or its own site says it holds, a council animal activity licence for keeping or training animals for exhibition (found on a council register, or stated on its own site with the licensing council). Fields: name, slug, website, kind (puppy-yoga | puppy-therapy | both), workplace (true if it says it comes to offices), towns (where it runs public sessions, from its site), licence ({council (or \"\"), number (or \"\"), how: 'register' (found on the council's public register) or 'stated' (the business's own site says it is licensed; show it as 'says it is licensed')}), says (up to 4 short facts in its own words, no prices), checked (YYYY-MM-DD). Never publish an address. Never list a provider whose own site says nothing about a licence. Fields also: cities (list of city slugs it runs public sessions in: london, manchester, birmingham, leeds, liverpool, glasgow, edinburgh, bristol, brighton, nottingham, sheffield, cardiff, newcastle, kent, essex).",
+ "providers": [
+  {
+   "name": "Paws in Work",
+   "slug": "paws-in-work",
+   "website": "https://www.pawsinwork.com/",
+   "kind": "puppy-therapy",
+   "workplace": true,
+   "towns": [],
+   "cities": [],
+   "licence": {
+    "council": "",
+    "number": "057047",
+    "how": "stated"
+   },
+   "says": [
+    "Brings a litter of puppies to your workplace for puppy therapy sessions.",
+    "Says it is fully licensed and insured, with licence number 057047."
+   ],
+   "checked": "2026-12-13"
+  },
+  {
+   "name": "Pupp & Co",
+   "slug": "pupp-and-co",
+   "website": "https://puppandco.com/",
+   "kind": "both",
+   "workplace": false,
+   "towns": [
+    "London (W11)",
+    "Birmingham"
+   ],
+   "cities": [
+    "london",
+    "birmingham"
+   ],
+   "licence": {
+    "council": "",
+    "number": "",
+    "how": "stated"
+   },
+   "says": [
+    "Runs puppy yoga and puppy Pilates sessions in London and Birmingham.",
+    "Says it is one of the UK's few fully licensed puppy yoga providers, with sessions structured around puppy welfare."
+   ],
+   "checked": "2026-12-13"
+  }
+ ]
 }

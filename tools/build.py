@@ -39,7 +39,7 @@ def stars(n, size=""):
             "".join(f'<i class="{"on" if k < n else "off"}">{STAR}</i>' for k in range(5)) + "</span>")
 
 NAV = [("catteries-sussex.html", "Catteries"), ("dog-kennels-sussex.html", "Dog kennels"),
-       ("whats-on.html", "What's on"), ("puppy-yoga-sussex.html", "Puppy yoga"), ("guides/index.html", "Guides"),
+       ("whats-on.html", "Dog events"), ("puppy-yoga.html", "Puppy yoga"), ("guides/index.html", "Guides"),
        ("list-your-business.html", "For businesses")]
 
 # Christmas dressing: set XMAS = False in January and rebuild to take it all down.
@@ -81,9 +81,9 @@ def page(path, title, desc, body, ld=None, h1_crumbs=None):
 {body}
 </main>
 {DRIFT}<footer class="foot"><div class="wrap foot-in">
-<div><a class="logo" href="{up or './'}">Pawsfold</a><p>An independent guide to licensed kennels and catteries in Sussex. Every business here is on its council's licence register, and every entry carries the date we checked it.</p></div>
+<div><a class="logo" href="{up or './'}">Pawsfold</a><p>An independent UK guide to licensed kennels, catteries, puppy yoga and dog events, starting with Sussex's licence registers. Every business here is on its council's licence register, and every entry carries the date we checked it.</p></div>
 <div><h2>Find</h2><ul><li><a href="{up}catteries-sussex.html">Catteries in Sussex</a></li><li><a href="{up}dog-kennels-sussex.html">Dog kennels and boarding in Sussex</a></li>{"".join(f'<li><a href="{up}{AREA_PAGE[k]}">{e(C[k]["area"])}</a></li>' for k in AREA_PAGE)}</ul></div>
-<div><h2>Guides</h2><ul><li><a href="{up}guides/kennel-and-cattery-star-ratings.html">What the star ratings mean</a></li><li><a href="{up}guides/questions-to-ask-before-booking-kennels.html">Questions to ask before you book</a></li><li><a href="{up}whats-on.html">Dog events in Sussex</a></li><li><a href="{up}puppy-yoga-sussex.html">Puppy yoga in Sussex</a></li><li><a href="{up}puppy-therapy-for-workplaces-sussex.html">Puppy therapy for workplaces</a></li></ul></div>
+<div><h2>Guides</h2><ul><li><a href="{up}guides/kennel-and-cattery-star-ratings.html">What the star ratings mean</a></li><li><a href="{up}guides/questions-to-ask-before-booking-kennels.html">Questions to ask before you book</a></li><li><a href="{up}whats-on.html">Dog events in the UK</a></li><li><a href="{up}puppy-yoga.html">Puppy yoga in the UK</a></li><li><a href="{up}puppy-therapy-for-workplaces.html">Puppy therapy for workplaces</a></li></ul></div>
 <div><h2>Pawsfold</h2><ul><li><a href="{up}about.html">How we check</a></li><li><a href="{up}list-your-business.html">List your business, free</a></li><li><a href="{up}privacy.html">Privacy notice</a></li></ul></div>
 </div><div class="wrap foot-base"><span>© 2026 Pawsfold</span><span>Licence registers checked {CHECKED}</span></div></footer>
 <script src="{up}assets/site.js" defer></script>
@@ -237,7 +237,7 @@ home = f"""<section class="hero{' night' if XMAS else ''}">{_lights() + _snow() 
 </div></section>
 
 <section class="wrap block"><div class="cta"><div><h2>Run a kennel or cattery in Sussex?</h2><p>Your listing is free. Send us your website, what you offer and your star rating, and we'll add it to your page.</p></div><a class="btn light" href="list-your-business.html">List your business</a></div></section>"""
-write("index.html", page("index.html", "Licensed Kennels & Catteries in Sussex | Pawsfold",
+write("index.html", page("index.html", "Licensed Kennels, Catteries & Puppy Yoga | Pawsfold",
       f"Find a licensed kennel or cattery in Sussex. {len(P)} businesses checked against council licence registers, with star ratings and what to ask before you book.",
       home, [{"@context": "https://schema.org", "@type": "WebSite", "name": "Pawsfold", "url": BASE + "/"}, faq_ld(QUESTIONS)]))
 
@@ -300,7 +300,7 @@ write("about.html", page("about.html", "How We Check | Pawsfold", "How Pawsfold 
       f'<div class="wrap prose"><h1>How we check</h1><p class="lede">Pawsfold only lists businesses that appear on their council\'s register of licensed animal businesses.</p>'
       f'<h2>Where the information comes from</h2><p>Names, what each business is licensed for, and star ratings come from the council\'s published register, on the date shown. Anything else, like opening hours or prices, comes only from the business itself.</p><p>Registers we use:</p><ul>{srcs}</ul>'
       '<h2>What we never do</h2><ul><li>We never publish anyone\'s home address. Many dog boarders work from home, so we show only the town or council area.</li><li>We never guess a star rating. If the council doesn\'t publish it, we say so.</li><li>No business can pay to change what we say about it.</li></ul>'
-      '<h2>Something wrong?</h2><p>If anything here is out of date, email pawsfold@gmail.com and we\'ll correct it.</p>' + '<h2>Photographs</h2><p>Photos of cats and dogs are free Unsplash photos and weren\'t taken at any business we list.</p><ul>' + "".join(f'<li>{e(w)}: {e(who)} on Unsplash</li>' for pid, who, w in UNS.values()) + '</ul></div>'))
+      '<h2>Something wrong?</h2><p>If anything here is out of date, email rory@pawsfold.co.uk and we\'ll correct it.</p>' + '<h2>Photographs</h2><p>Photos of cats and dogs are free Unsplash photos and weren\'t taken at any business we list.</p><ul>' + "".join(f'<li>{e(w)}: {e(who)} on Unsplash</li>' for pid, who, w in UNS.values()) + '</ul></div>'))
 write("list-your-business.html", page("list-your-business.html", "List Your Kennel or Cattery Free | Pawsfold",
       "Licensed kennels, catteries and dog boarders in Sussex can add their details to Pawsfold for free.",
       '<div class="wrap prose"><h1>List your kennel or cattery, free</h1><p class="lede">If you hold a council licence for boarding cats or dogs, you\'re welcome on Pawsfold. It costs nothing.</p>'
@@ -311,7 +311,7 @@ write("list-your-business.html", page("list-your-business.html", "List Your Kenn
       '<label for="c">Licensing council</label><input id="c" name="council"><label for="m">Anything else (star rating, what you offer)</label><textarea id="m" name="message" rows="4"></textarea>'
       '<button class="btn primary" type="submit">Send</button><p class="fine">We use these details only to list your business. <a href="privacy.html">Privacy notice</a></p></form></div>'))
 write("privacy.html", page("privacy.html", "Privacy Notice | Pawsfold", "How Pawsfold handles personal information.",
-      '<div class="wrap prose"><h1>Privacy notice</h1><p>Pawsfold is an independent guide to licensed kennels and catteries. Contact: pawsfold@gmail.com.</p>'
+      '<div class="wrap prose"><h1>Privacy notice</h1><p>Pawsfold is an independent guide to licensed kennels and catteries. Contact: rory@pawsfold.co.uk.</p>'
       '<h2>What we collect</h2><p>If you send the "List your business" form, or the workplace enquiry form, we receive what you type: names, email, organisation, website, town, dates and message. We use it only to add or correct your listing and to reply to you. Our lawful basis is legitimate interests.</p>'
       '<h2>Business information</h2><p>Listings come from councils\' public licence registers and from businesses themselves. We do not publish home addresses.</p>'
       '<h2>How long we keep it</h2><p>Form messages are kept for up to two years, then deleted. Ask us at any time to see, correct or delete your information.</p>'
@@ -352,16 +352,22 @@ for p in P:
              {"@type": "ListItem", "position": 3, "name": p["name"]}]}]))
 
 
-# ---------- what's on, puppy yoga, workplace dog days (added 13 Dec 2026) ----------
+# ---------- UK what's on, puppy yoga, workplace puppy days (national from 13 Dec 2026) ----------
 import datetime
 TODAY = datetime.date.today()
 EV = json.load(open(os.path.join(ROOT, "data", "events.json"), encoding="utf-8"))["events"]
 AC = json.load(open(os.path.join(ROOT, "data", "activities.json"), encoding="utf-8"))["providers"]
 EVK = {"show": "Dog show", "fun-day": "Fun day", "puppy-yoga": "Puppy yoga", "training": "Training", "walk": "Group walk", "workplace": "Workplace", "other": "Event"}
+CITIES = {"london": "London", "manchester": "Manchester", "birmingham": "Birmingham", "leeds": "Leeds", "liverpool": "Liverpool", "glasgow": "Glasgow",
+          "edinburgh": "Edinburgh", "bristol": "Bristol", "brighton": "Brighton", "nottingham": "Nottingham", "sheffield": "Sheffield", "cardiff": "Cardiff",
+          "newcastle": "Newcastle", "kent": "Kent", "essex": "Essex"}
 live = sorted([x for x in EV if datetime.date.fromisoformat(x["end"]) >= TODAY], key=lambda x: (x["start"], x["title"]))
-os.makedirs(os.path.join(SITE, "events"), exist_ok=True)
-for f in os.listdir(os.path.join(SITE, "events")):
-    if f.endswith(".html"): os.remove(os.path.join(SITE, "events", f))
+for sub in ("events", "puppy-yoga"):
+    dd = os.path.join(SITE, sub); os.makedirs(dd, exist_ok=True)
+    for f in os.listdir(dd):
+        if f.endswith(".html"): os.remove(os.path.join(dd, f))
+for old in ("puppy-yoga-sussex.html", "puppy-therapy-for-workplaces-sussex.html"):
+    if os.path.exists(os.path.join(SITE, old)): os.remove(os.path.join(SITE, old))
 def ev_row(x, up=""):
     return (f'<li class="reg-row"><a class="reg-name" href="{up}events/{x["slug"]}.html">{e(x["title"])}</a>'
             f'<span class="reg-where">{e(x["venue"])}<small>{e(x["town"])}</small></span><span class="kind">{e(EVK.get(x["kind"], "Event"))}</span>'
@@ -369,74 +375,93 @@ def ev_row(x, up=""):
 for x in live:
     ld = {"@context": "https://schema.org", "@type": "Event", "name": x["title"], "startDate": x["start"], "endDate": x["end"],
           "eventStatus": "https://schema.org/EventScheduled", "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
-          "location": {"@type": "Place", "name": x["venue"], "address": {"@type": "PostalAddress", "addressLocality": x["town"], "addressRegion": "Sussex", "addressCountry": "GB"}},
+          "location": {"@type": "Place", "name": x["venue"], "address": {"@type": "PostalAddress", "addressLocality": x["town"], "addressRegion": x.get("county", ""), "addressCountry": "GB"}},
           "description": x["text"], "url": f"{BASE}/events/{x['slug']}.html", "organizer": {"@type": "Organization", "name": x["venue"], "url": x["url"]}}
-    body = (f'<div class="wrap prose"><nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="../">Home</a></li><li><a href="../whats-on.html">What\'s on</a></li><li aria-current="page">{e(x["title"])}</li></ol></nav>'
+    body = (f'<div class="wrap prose"><nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="../">Home</a></li><li><a href="../whats-on.html">Dog events</a></li><li aria-current="page">{e(x["title"])}</li></ol></nav>'
             f'<span class="kind">{e(EVK.get(x["kind"], "Event"))}</span><h1>{e(x["title"])}</h1><p class="lede">{e(x["when"])}, {e(x["venue"])}, {e(x["town"])}</p><p>{e(x["text"])}</p>'
             f'<p><a class="btn primary" href="{e(x["url"])}" rel="noopener">Details and tickets from the organiser</a></p>'
             f'<p class="note">From the organiser\'s own website, checked {e(x["checked"])}. Dates can change, so check with them before you go.</p>'
-            f'<h2>Going away instead?</h2><p>If your dog or cat is staying behind, see <a href="../dog-kennels-sussex.html">licensed dog kennels</a> and <a href="../catteries-sussex.html">licensed catteries in Sussex</a>.</p></div>')
+            f'<h2>More dog events</h2><p>See <a href="../whats-on.html">all upcoming dog events in the UK</a>. If your dog or cat is staying behind while you travel, see <a href="../dog-kennels-sussex.html">licensed kennels</a> and <a href="../catteries-sussex.html">catteries</a>.</p></div>')
     write(f"events/{x['slug']}.html", page(f"events/{x['slug']}.html", f"{x['title']} ({datetime.date.fromisoformat(x['start']):%-d %b %Y}), {x['town']} | Pawsfold"[:65],
           f"{x['title']} at {x['venue']}, {x['town']}: {x['when']}. {x['text']}"[:158], body, [ld]))
 months = {}
 for x in live: months.setdefault(datetime.date.fromisoformat(x["start"]).strftime("%B %Y"), []).append(x)
-wo = (f'<div class="wrap"><nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="./">Home</a></li><li aria-current="page">What\'s on</li></ol></nav>'
-      f'<header class="page-head"><h1>Dog events in Sussex</h1><p class="lede">Dog shows, fun days, puppy yoga and group walks across Sussex, taken from each organiser\'s own website and updated every weekday. {len(live)} coming up.</p></header>'
+wo = (f'<div class="wrap"><nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="./">Home</a></li><li aria-current="page">Dog events</li></ol></nav>'
+      f'<header class="page-head"><h1>Dog events in the UK</h1><p class="lede">Dog shows, fun dog shows, dog festivals and group walks across the UK, taken from each organiser\'s own website and updated every weekday. {len(live)} coming up.</p></header>'
       + ("".join(f'<section class="block"><h2>{e(m)}</h2><div class="register"><ol class="reg-list">' + "".join(ev_row(x) for x in xs) + '</ol></div></section>' for m, xs in months.items())
          if live else '<p>New events are added every weekday. Check back soon.</p>')
-      + '<aside class="aside"><h2>Run a dog event in Sussex?</h2><p>Dog shows, fun days, training classes and puppy yoga sessions can be listed free. <a class="textlink" href="list-your-business.html">Send us the details</a>.</p>'
-      '<p>Also see <a class="textlink" href="puppy-yoga-sussex.html">puppy yoga in Sussex</a> and <a class="textlink" href="puppy-therapy-for-workplaces-sussex.html">puppy therapy for workplaces</a>.</p></aside></div>')
-write("whats-on.html", page("whats-on.html", f"Dog Events in Sussex: Shows, Fun Days & Puppy Yoga | Pawsfold",
-      f"{len(live)} upcoming dog events in Sussex: dog shows, fun days, puppy yoga and walks, from organisers' own websites and updated every weekday.", wo,
-      [{"@context": "https://schema.org", "@type": "ItemList", "name": "Dog events in Sussex", "itemListElement": [
+      + '<aside class="aside"><h2>Run a dog event?</h2><p>Dog shows, fun days, training days and charity walks anywhere in the UK can be listed free. <a class="textlink" href="list-your-business.html">Send us the details</a>.</p>'
+      '<p>Also see <a class="textlink" href="puppy-yoga.html">puppy yoga in the UK</a> and <a class="textlink" href="puppy-therapy-for-workplaces.html">puppy therapy for workplaces</a>.</p></aside></div>')
+write("whats-on.html", page("whats-on.html", "Dog Events in the UK: Dog Shows, Fun Days & Festivals | Pawsfold",
+      f"{len(live)} upcoming dog events in the UK: dog shows, fun dog shows, dog festivals and walks, from organisers' own websites and updated every weekday.", wo,
+      [{"@context": "https://schema.org", "@type": "ItemList", "name": "Dog events in the UK", "itemListElement": [
           {"@type": "ListItem", "position": i + 1, "url": f"{BASE}/events/{x['slug']}.html", "name": x["title"]} for i, x in enumerate(live)]}]))
 
-PY_Q = [("Is the business licensed?", "Businesses that take animals to classes or events usually need a council licence for keeping or training animals for exhibition. Ask which council licensed them, and check its register."),
+PY_Q = [("Is puppy yoga ethical?", "It depends on how it's run. The RSPCA and The Kennel Club have raised serious concerns about puppies being tired, handled too much or kept from water and sleep, and Italy banned puppy yoga in 2024. If you go, choose a licensed provider and use the questions below."),
+        ("Does a puppy yoga business need a licence?", "In England, a business that keeps or trains animals for exhibition, including to a paying audience, needs a licence from its council. Ask which council licensed them and check its register."),
         ("How old are the puppies, and are they vaccinated?", "Ask the minimum age, whether every puppy has had its vaccinations, and whether a vet has checked them."),
         ("How long do the puppies work, and when do they rest?", "Good sessions are short, with a quiet space where puppies can sleep undisturbed and water always available."),
         ("Where do the puppies come from?", "Ask whether they come from a licensed breeder or a rescue, and what happens to them after the session."),
         ("How many people and puppies are in each class?", "Smaller groups are calmer for the puppies and for you.")]
+def lic_line(a):
+    L = a["licence"]
+    if L["how"] == "register":
+        return f'Licence confirmed on {e(L["council"])}\'s public register.'
+    return 'Says it is licensed' + (f' (licence number {e(L["number"])})' if L.get("number") else "") + (f' by {e(L["council"])}' if L.get("council") else "") + '. Ask to see the licence before you book.'
+def prov(a, up=""):
+    return (f'<article class="card"><div class="card-top"><h3>{e(a["name"])}</h3><span class="kind">{ {"puppy-yoga": "Puppy yoga", "puppy-therapy": "Puppy therapy", "both": "Puppy yoga and therapy"}[a["kind"]] }</span></div>'
+            f'<p class="where">{e(", ".join(a.get("towns", [])) or ("Comes to workplaces" if a.get("workplace") else "UK"))}</p>'
+            + "".join(f"<p>{e(t)}</p>" for t in a.get("says", [])[:3]) +
+            f'<p class="src">{lic_line(a)} From <a href="{e(a["website"])}" rel="noopener">its own website</a>, checked {e(a["checked"])}.</p></article>')
 pys = [a for a in AC if a["kind"] in ("puppy-yoga", "both")]
 work = [a for a in AC if a.get("workplace")]
-def prov(a):
-    return (f'<article class="card"><div class="card-top"><h3>{e(a["name"])}</h3><span class="kind">{"Puppy yoga" if a["kind"] != "puppy-therapy" else "Puppy therapy"}</span></div>'
-            f'<p class="where">{e(", ".join(a.get("towns", [])) or "Sussex")}</p>'
-            + "".join(f"<p>{e(t)}</p>" for t in a.get("says", [])[:3]) +
-            f'<p class="src">Licensed by {e(a["licence"]["council"])} ({"on the council register" if a["licence"]["how"] == "register" else "as stated on its website"}). '
-            f'<a href="{e(a["website"])}" rel="noopener">Website</a>, checked {e(a["checked"])}.</p></article>')
+city_has = {c: [a for a in pys if c in a.get("cities", [])] for c in CITIES}
+live_cities = [c for c in CITIES if city_has[c]]
+def city_page(c):
+    name = CITIES[c]; ps = city_has[c]
+    body = (f'<div class="wrap prose"><nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="../">Home</a></li><li><a href="../puppy-yoga.html">Puppy yoga</a></li><li aria-current="page">{e(name)}</li></ol></nav>'
+            f'<h1>Puppy yoga in {e(name)}</h1><p class="lede">Puppy yoga providers running sessions in {e(name)}, with what each says about its licence and the welfare questions to ask before you book.</p>'
+            f'<h2>Providers in {e(name)}</h2><div class="cards">' + "".join(prov(a, "../") for a in ps) + '</div>'
+            + '<h2>Before you book</h2>' + "".join(f"<h3>{e(q)}</h3><p>{e(t)}</p>" for q, t in PY_Q[1:5])
+            + '<p>See <a href="../puppy-yoga.html">puppy yoga across the UK</a>, or <a href="../puppy-therapy-for-workplaces.html">puppy therapy for your workplace</a>.</p></div>')
+    write(f"puppy-yoga/{c}.html", page(f"puppy-yoga/{c}.html", f"Puppy Yoga {name}: Licensed Providers & What to Ask | Pawsfold"[:65],
+          f"Puppy yoga in {name}: providers running sessions in {name}, what each says about its licence, and the welfare questions to ask before you book."[:158], body, [faq_ld(PY_Q[1:5])]))
+for c in live_cities: city_page(c)
 py_ev = [x for x in live if x["kind"] == "puppy-yoga"]
 pyb = (f'<div class="wrap prose"><nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="./">Home</a></li><li aria-current="page">Puppy yoga</li></ol></nav>'
-       '<h1>Puppy yoga in Sussex</h1><p class="lede">Gentle yoga with puppies wandering between the mats. We list only providers that are licensed by their council, and we show the questions worth asking before you book, because the puppies\' welfare matters as much as the class.</p>'
-       + (f'<h2>Licensed puppy yoga providers</h2><div class="cards">' + "".join(prov(a) for a in pys) + '</div>' if pys else
-          '<h2>Licensed puppy yoga providers</h2><p>We\'re checking Sussex providers against council licence registers now and adding each one as soon as it\'s confirmed. Run puppy yoga in Sussex? <a href="list-your-business.html">Tell us which council licenses you</a> and we\'ll list you free.</p>')
+       '<h1>Puppy yoga in the UK</h1><p class="lede">Gentle yoga with puppies wandering between the mats. We list only providers that are licensed, or say on their own website that they are, and we put the puppies\' welfare first: here is what to check before you book.</p>'
+       + ('<h2>Puppy yoga by city</h2><ul class="guide-list">' + "".join(f'<li><a href="puppy-yoga/{c}.html">Puppy yoga in {e(CITIES[c])}</a></li>' for c in live_cities) + '</ul>' if live_cities else "")
+       + (f'<h2>Providers we\'ve checked</h2><div class="cards">' + "".join(prov(a) for a in pys) + '</div>' if pys else "")
+       + '<p>We\'re checking providers in ' + ", ".join(e(CITIES[c]) for c in CITIES if c not in live_cities) + ' and add each one once we\'ve found its licence. Run puppy yoga? <a href="list-your-business.html">Tell us which council licenses you</a> and we\'ll list you free.</p>'
        + (f'<h2>Upcoming puppy yoga sessions</h2><div class="register"><ol class="reg-list">' + "".join(ev_row(x) for x in py_ev) + '</ol></div>' if py_ev else "")
-       + '<h2>Questions to ask before you book</h2>' + "".join(f"<h3>{e(q)}</h3><p>{e(a)}</p>" for q, a in PY_Q)
-       + '<h2>Bringing puppy yoga to your workplace</h2><p>Some providers run sessions at offices as a wellbeing event. See <a href="puppy-therapy-for-workplaces-sussex.html">puppy therapy and puppy yoga for workplaces in Sussex</a>.</p>'
-       + '<h2>More for dog owners</h2><p><a href="whats-on.html">Dog events in Sussex</a> · <a href="dog-kennels-sussex.html">Licensed dog kennels</a> · <a href="catteries-sussex.html">Licensed catteries</a></p></div>')
-write("puppy-yoga-sussex.html", page("puppy-yoga-sussex.html", "Puppy Yoga in Sussex: Licensed Providers & What to Ask | Pawsfold",
-      "Puppy yoga in Sussex from council-licensed providers only, with upcoming sessions and the welfare questions to ask before you book.", pyb, [faq_ld(PY_Q)]))
+       + '<h2>Is puppy yoga ethical? What to ask before you book</h2>' + "".join(f"<h3>{e(q)}</h3><p>{e(t)}</p>" for q, t in PY_Q)
+       + '<h2>Bringing puppies to your workplace</h2><p>Some licensed providers run sessions at offices as a wellbeing event. See <a href="puppy-therapy-for-workplaces.html">puppy therapy for workplaces</a>.</p>'
+       + '<h2>More for dog owners</h2><p><a href="whats-on.html">Dog events in the UK</a> · <a href="dog-kennels-sussex.html">Licensed dog kennels</a> · <a href="catteries-sussex.html">Licensed catteries</a></p></div>')
+write("puppy-yoga.html", page("puppy-yoga.html", "Puppy Yoga UK: Licensed Providers & Is It Ethical? | Pawsfold",
+      "Puppy yoga across the UK: providers by city, what each says about its licence, and the welfare questions to ask before you book. Is puppy yoga ethical?", pyb, [faq_ld(PY_Q)]))
 WK_Q = [("What happens at a workplace puppy session?", "A provider brings a small litter of puppies to your office, sets up a safe pen, and staff book short slots to sit with them. Some providers add a gentle yoga class."),
         ("How much space do we need?", "A clear, quiet meeting room or event space with an easy-to-clean floor. The provider will confirm what they need."),
-        ("Does the provider need a licence?", "Businesses that take animals to events usually need a council licence for keeping or training animals for exhibition. Ask to see it, and check they are insured."),
+        ("Does the provider need a licence?", "In England, businesses that take animals to events usually need a council licence for keeping or training animals for exhibition. Ask to see it, and check they are insured."),
         ("How do we look after the puppies' welfare?", "Ask about session length, rest breaks, the puppies' age and vaccinations, and keep the room calm. A good provider will set limits and stick to them."),
         ("How far ahead should we book?", "Popular dates such as Mental Health Awareness Week in May and the run-up to Christmas go early. A few weeks ahead is sensible.")]
 wkb = (f'<div class="wrap prose"><nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="./">Home</a></li><li aria-current="page">Puppy therapy for workplaces</li></ol></nav>'
-       '<h1>Puppy therapy and puppy yoga for workplaces in Sussex</h1><p class="lede">A puppy session is one of the easiest wellbeing events to run in an office: staff book a short slot, step away from their desks and come back smiling. Here is how it works, what to check, and licensed Sussex providers who come to you.</p>'
-       + (f'<h2>Licensed providers who come to your workplace</h2><div class="cards">' + "".join(prov(a) for a in work) + '</div>' if work else
-          '<h2>Licensed providers who come to your workplace</h2><p>We\'re confirming Sussex providers\' council licences now and adding each one as soon as it\'s checked.</p>')
+       '<h1>Puppy therapy and puppy yoga for workplaces</h1><p class="lede">A puppy session is one of the easiest wellbeing events to run in an office anywhere in the UK: staff book a short slot, step away from their desks and come back smiling. Here is how it works, what to check, and providers who come to you.</p>'
+       + (f'<h2>Providers who come to your workplace</h2><div class="cards">' + "".join(prov(a) for a in work) + '</div>' if work else
+          '<h2>Providers who come to your workplace</h2><p>We\'re confirming providers\' licences now and adding each one as soon as it\'s checked.</p>')
        + '<h2>Planning a session for your team?</h2><p>Tell us your town, rough date and team size, and we\'ll reply with licensed providers who cover your area.</p>'
        '<form class="form" name="workplace-enquiry" method="POST" action="thanks.html" data-netlify="true" netlify-honeypot="company"><input type="hidden" name="form-name" value="workplace-enquiry">'
        '<p class="hp"><label>Leave this empty <input name="company" tabindex="-1" autocomplete="off"></label></p>'
        '<label for="org">Organisation</label><input id="org" name="organisation" required><label for="wn">Your name</label><input id="wn" name="name" required autocomplete="name">'
-       '<label for="we">Work email</label><input id="we" name="email" type="email" required autocomplete="email"><label for="wt">Town</label><input id="wt" name="town" required>'
+       '<label for="we">Work email</label><input id="we" name="email" type="email" required autocomplete="email"><label for="wt">Town or city</label><input id="wt" name="town" required>'
        '<label for="wd">Rough date</label><input id="wd" name="date"><label for="ws">How many people</label><input id="ws" name="team_size">'
        '<label for="wm">Anything else</label><textarea id="wm" name="message" rows="3"></textarea>'
        '<button class="btn primary" type="submit">Send</button><p class="fine">We use these details only to reply about your event. <a href="privacy.html">Privacy notice</a></p></form>'
-       + '<h2>Common questions</h2>' + "".join(f"<h3>{e(q)}</h3><p>{e(a)}</p>" for q, a in WK_Q)
-       + '<p>For public classes, see <a href="puppy-yoga-sussex.html">puppy yoga in Sussex</a>.</p></div>')
-write("puppy-therapy-for-workplaces-sussex.html", page("puppy-therapy-for-workplaces-sussex.html", "Puppy Therapy for Workplaces in Sussex: Office Puppy Days | Pawsfold",
-      "Puppy therapy and puppy yoga for offices and teams in Sussex: how a workplace session works, what to check, and licensed providers who come to you.", wkb, [faq_ld(WK_Q)]))
-EXTRA_URLS = ["whats-on.html", "puppy-yoga-sussex.html", "puppy-therapy-for-workplaces-sussex.html"] + [f"events/{x['slug']}.html" for x in live]
+       + '<h2>Common questions</h2>' + "".join(f"<h3>{e(q)}</h3><p>{e(t)}</p>" for q, t in WK_Q)
+       + '<p>For public classes, see <a href="puppy-yoga.html">puppy yoga in the UK</a>.</p></div>')
+write("puppy-therapy-for-workplaces.html", page("puppy-therapy-for-workplaces.html", "Puppy Therapy for Workplaces: Office Puppy Days UK | Pawsfold",
+      "Puppy therapy and puppy yoga for offices and teams across the UK: how a workplace session works, what to check, and licensed providers who come to you.", wkb, [faq_ld(WK_Q)]))
+write("_redirects", "/puppy-yoga-sussex.html /puppy-yoga.html 301\n/puppy-yoga-sussex /puppy-yoga.html 301\n/puppy-therapy-for-workplaces-sussex.html /puppy-therapy-for-workplaces.html 301\n/puppy-therapy-for-workplaces-sussex /puppy-therapy-for-workplaces.html 301\n")
+EXTRA_URLS = ["whats-on.html", "puppy-yoga.html", "puppy-therapy-for-workplaces.html"] + [f"puppy-yoga/{c}.html" for c in live_cities] + [f"events/{x['slug']}.html" for x in live]
 
 # ---------- sitemap, robots ----------
 urls = ["", "catteries-sussex.html", "dog-kennels-sussex.html"] + list(AREA_PAGE.values()) + ["guides/", "guides/kennel-and-cattery-star-ratings.html", "guides/questions-to-ask-before-booking-kennels.html", "about.html", "list-your-business.html"] + [f"kennels/{p['slug']}.html" for p in P] + EXTRA_URLS

@@ -1,6 +1,35 @@
 {
- "_note": "Dog and cat events in Sussex for Pawsfold's What's on page. Add ONLY events found on the organiser's or venue's own website (or a booking page they run). Fields: slug (short, unique), title, start and end (YYYY-MM-DD), when (e.g. 'Sat 15 and Sun 16 May 2027, 9.30am to 5pm'), venue, town, kind (show | fun-day | puppy-yoga | training | walk | workplace | other), text (one or two plain sentences from their page in our voice, no prices), url (their page), src ('website' or 'organiser'), checked (YYYY-MM-DD). Past events drop off automatically. Never list puppy yoga or puppy therapy from a business that doesn't hold, or doesn't say it holds, a council animal activity licence.",
+ "_note": "Dog and cat events across the UK for Pawsfold's What's on page. Add ONLY events found on the organiser's or venue's own website (or a booking page they run). Fields: slug (short, unique), title, start and end (YYYY-MM-DD), when (e.g. 'Sat 15 and Sun 16 May 2027, 9.30am to 5pm'), venue, town, kind (show | fun-day | puppy-yoga | training | walk | workplace | other), text (one or two plain sentences from their page in our voice, no prices), url (their page), src ('website' or 'organiser'), checked (YYYY-MM-DD). Past events drop off automatically. Never list puppy yoga or puppy therapy from a business that doesn't hold, or doesn't say it holds, a council animal activity licence. Add county (e.g. 'West Sussex', 'West Midlands') to every event.",
  "events": [
-  {"slug": "goodwoof-2027", "title": "Goodwoof", "start": "2027-05-15", "end": "2027-05-16", "when": "Sat 15 and Sun 16 May 2027, gates 9.30am to 5pm", "venue": "Goodwood Estate", "town": "Chichester", "kind": "show", "text": "Goodwood's two-day celebration of dogs and their owners on the Goodwood Estate near Chichester.", "url": "https://www.goodwood.com/goodwoof/plan-your-day/faqs/", "src": "organiser", "checked": "2026-12-13"}
+  {
+   "slug": "goodwoof-2027",
+   "title": "Goodwoof",
+   "start": "2027-05-15",
+   "end": "2027-05-16",
+   "when": "Sat 15 and Sun 16 May 2027, gates 9.30am to 5pm",
+   "venue": "Goodwood Estate",
+   "town": "Chichester",
+   "kind": "show",
+   "text": "Goodwood's two-day celebration of dogs and their owners on the Goodwood Estate near Chichester.",
+   "url": "https://www.goodwood.com/goodwoof/plan-your-day/faqs/",
+   "src": "organiser",
+   "checked": "2026-12-13",
+   "county": "West Sussex"
+  },
+  {
+   "slug": "crufts-2027",
+   "title": "Crufts 2027",
+   "start": "2027-03-04",
+   "end": "2027-03-07",
+   "when": "Thu 4 to Sun 7 March 2027",
+   "venue": "The NEC",
+   "town": "Birmingham",
+   "county": "West Midlands",
+   "kind": "show",
+   "text": "The Royal Kennel Club's four-day dog show at the NEC, with breed judging each day, Discover Dogs with more than 200 breeds, and Best in Show on the Sunday.",
+   "url": "https://crufts.org.uk/tickets/",
+   "src": "organiser",
+   "checked": "2026-12-13"
+  }
  ]
 }
