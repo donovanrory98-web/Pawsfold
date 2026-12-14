@@ -87,7 +87,7 @@ def page(path, title, desc, body, ld=None, h1_crumbs=None):
 <div><a class="logo" href="{up or './'}">Pawsfold</a><p>An independent UK guide to licensed kennels, catteries, puppy yoga and dog events, starting with Sussex's licence registers. Every business here is on its council's licence register, and every entry carries the date we checked it.</p></div>
 <div><h2>Find</h2><ul><li><a href="{up}catteries-sussex.html">Catteries in Sussex</a></li><li><a href="{up}dog-kennels-sussex.html">Dog kennels and boarding in Sussex</a></li>{"".join(f'<li><a href="{up}{AREA_PAGE[k]}">{e(C[k]["area"])}</a></li>' for k in AREA_PAGE)}</ul></div>
 <div><h2>Guides</h2><ul><li><a href="{up}guides/kennel-and-cattery-star-ratings.html">What the star ratings mean</a></li><li><a href="{up}guides/questions-to-ask-before-booking-kennels.html">Questions to ask before you book</a></li><li><a href="{up}whats-on.html">Dog events in the UK</a></li><li><a href="{up}puppy-yoga.html">Puppy yoga in the UK</a></li><li><a href="{up}puppy-therapy-for-workplaces.html">Puppy therapy for workplaces</a></li></ul></div>
-<div><h2>Pawsfold</h2><ul><li><a href="{up}about.html">How we check</a></li><li><a href="{up}list-your-business.html">List your business, free</a></li><li><a href="{up}privacy.html">Privacy notice</a></li></ul></div>
+<div><h2>Pawsfold</h2><ul><li><a href="{up}about.html">How we check</a></li><li><a href="{up}list-your-business.html">List your business, free</a></li><li><a href="{up}privacy.html">Privacy notice</a></li><li><a href="{up}terms.html">Terms of use</a></li></ul></div>
 </div><div class="wrap foot-base"><span>© 2026 Pawsfold</span><span>Licence registers checked {CHECKED}</span></div></footer>
 <script src="{up}assets/site.js" defer></script>
 </body>
@@ -313,13 +313,13 @@ write("list-your-business.html", page("list-your-business.html", "List Your Kenn
       '<label for="em">Email</label><input id="em" name="email" type="email" required autocomplete="email"><label for="w">Website</label><input id="w" name="website" type="url" placeholder="https://">'
       '<label for="c">Licensing council</label><input id="c" name="council"><label for="m">Anything else (star rating, what you offer)</label><textarea id="m" name="message" rows="4"></textarea>'
       '<button class="btn primary" type="submit">Send</button><p class="fine">We use these details only to list your business. <a href="privacy.html">Privacy notice</a></p></form></div>'))
-write("privacy.html", page("privacy.html", "Privacy Notice | Pawsfold", "How Pawsfold handles personal information.",
-      '<div class="wrap prose"><h1>Privacy notice</h1><p>Pawsfold is an independent guide to licensed kennels and catteries. Contact: rory@pawsfold.co.uk.</p>'
-      '<h2>What we collect</h2><p>If you send the "List your business" form, or the workplace enquiry form, we receive what you type: names, email, organisation, website, town, dates and message. We use it only to add or correct your listing and to reply to you. Our lawful basis is legitimate interests.</p>'
-      '<h2>Business information</h2><p>Listings come from councils\' public licence registers and from businesses themselves. We do not publish home addresses.</p>'
-      '<h2>How long we keep it</h2><p>Form messages are kept for up to two years, then deleted. Ask us at any time to see, correct or delete your information.</p>'
-      '<h2>Who we share it with</h2><p>No one, except the services that run the site (Netlify for hosting and forms, Google for email).</p>'
-      '<h2>Complaints</h2><p>You can complain to the Information Commissioner\'s Office at ico.org.uk.</p><p class="note">Updated 2 December 2026.</p></div>'))
+import sys as _sys, os as _os; _sys.path.insert(0, _os.path.dirname(_os.path.abspath(__file__)))
+from legal import privacy_html, terms_html, SITES as _LS
+_L = dict(_LS["pawsfold"])
+write("privacy.html", page("privacy.html", "Privacy Notice | Pawsfold", "How Pawsfold uses personal information, and your rights.",
+      '<div class="wrap prose">' + privacy_html(**{**_L, "extra": _L.get("extra_privacy", "")}) + '</div>'))
+write("terms.html", page("terms.html", "Terms of Use | Pawsfold", "The terms for using Pawsfold.",
+      '<div class="wrap prose">' + terms_html(**{**_L, "extra": _L.get("extra_terms", "")}) + '</div>'))
 write("thanks.html", page("thanks.html", "Thank You | Pawsfold", "Thanks for getting in touch.", '<div class="wrap prose"><h1>Thank you</h1><p class="lede">We\'ve got your details and will be in touch soon.</p><p><a class="textlink" href="./">Back to Pawsfold</a></p></div>'))
 write("404.html", page("404.html", "Page Not Found | Pawsfold", "This page doesn't exist.", '<div class="wrap prose"><h1>We can\'t find that page</h1><p><a class="textlink" href="/">Go to the Pawsfold homepage</a></p></div>'))
 
