@@ -24,6 +24,13 @@
    "area": "Canterbury",
    "url": "https://www.canterbury.gov.uk/licences-and-permissions/animal-licences/licensed-animal-boarding-businesses",
    "stars_published": true
+  },
+  "winchester": {
+   "name": "Winchester City Council",
+   "area": "Winchester District",
+   "url": "https://www.winchester.gov.uk/environment/animal-licences/boarding-animals-licence",
+   "stars_published": true,
+   "checked": "14 December 2026"
   }
  },
  "places": [
@@ -334,6 +341,356 @@
    "canterbury",
    "",
    3
+  ],
+  [
+   "Anthill Cattery",
+   "cats",
+   "winchester",
+   "Denmead",
+   3
+  ],
+  [
+   "Bishops Waltham Cattery",
+   "cats",
+   "winchester",
+   "Bishops Waltham",
+   3
+  ],
+  [
+   "Bryony Cottage Cattery",
+   "cats",
+   "winchester",
+   "Colden Common",
+   3
+  ],
+  [
+   "Catnaps Cattery",
+   "cats",
+   "winchester",
+   "Waltham Chase",
+   5
+  ],
+  [
+   "Chestnut Cattery",
+   "cats",
+   "winchester",
+   "North Boarhunt",
+   3
+  ],
+  [
+   "Coxford Down Cattery",
+   "cats",
+   "winchester",
+   "Coxford Down",
+   5
+  ],
+  [
+   "Furballs Cattery",
+   "cats",
+   "winchester",
+   "Southwick",
+   5
+  ],
+  [
+   "Greenbarn Cattery",
+   "cats",
+   "winchester",
+   "North Boarhunt",
+   3
+  ],
+  [
+   "Harfields Pet Retreat",
+   "dogs",
+   "winchester",
+   "Bishops Waltham",
+   5
+  ],
+  [
+   "Nursery Cottage Cattery",
+   "cats",
+   "winchester",
+   "Sutton Scotney",
+   3
+  ],
+  [
+   "Paces and Paws Cattery",
+   "cats",
+   "winchester",
+   "Hambledon",
+   2
+  ],
+  [
+   "Shedding Oaks Cattery",
+   "cats",
+   "winchester",
+   "Sparsholt",
+   1
+  ],
+  [
+   "Sparsholt College",
+   "dogs",
+   "winchester",
+   "Sparsholt",
+   3
+  ],
+  [
+   "The Denmead Cattery",
+   "cats",
+   "winchester",
+   "Denmead",
+   3
+  ],
+  [
+   "The Mews Boarding Cattery",
+   "cats",
+   "winchester",
+   "Alresford",
+   3
+  ],
+  [
+   "Three Oaks Boarding Kennels",
+   "both",
+   "winchester",
+   "Bishops Waltham",
+   null
+  ],
+  [
+   "Alresford Country Canines",
+   "dogs",
+   "winchester",
+   "Alresford",
+   5
+  ],
+  [
+   "Babs Boarding",
+   "dogs",
+   "winchester",
+   "Winchester",
+   5
+  ],
+  [
+   "Barking Mad",
+   "dogs",
+   "winchester",
+   "Winchester",
+   2
+  ],
+  [
+   "Bishops Waltham Pet Services",
+   "dogs",
+   "winchester",
+   "Swanmore",
+   5
+  ],
+  [
+   "Callie & Co",
+   "dogs",
+   "winchester",
+   "Waterlooville",
+   2
+  ],
+  [
+   "Dani's Dog Boarding",
+   "dogs",
+   "winchester",
+   "Winchester",
+   5
+  ],
+  [
+   "Daves Pet Care",
+   "dogs",
+   "winchester",
+   "Bishops Waltham",
+   5
+  ],
+  [
+   "Denmead Pet Care",
+   "dogs",
+   "winchester",
+   "Denmead",
+   5
+  ],
+  [
+   "Doggie Holiday Homes",
+   "dogs",
+   "winchester",
+   "",
+   5
+  ],
+  [
+   "Durley Grooming Parlour",
+   "dogs",
+   "winchester",
+   "Durley",
+   5
+  ],
+  [
+   "Fellows Dog Walking And Boarding",
+   "dogs",
+   "winchester",
+   "Waterlooville",
+   2
+  ],
+  [
+   "Fi's Doggy Daycare",
+   "dogs",
+   "winchester",
+   "Whiteley",
+   3
+  ],
+  [
+   "Hampshire Dog Care",
+   "dogs",
+   "winchester",
+   "Soberton",
+   5
+  ],
+  [
+   "Happy Days Animal Care",
+   "dogs",
+   "winchester",
+   "Durley",
+   5
+  ],
+  [
+   "Helen's Pet Service",
+   "dogs",
+   "winchester",
+   "West Meon",
+   3
+  ],
+  [
+   "Home Farm Boarding and Daycare",
+   "dogs",
+   "winchester",
+   "Curdridge",
+   5
+  ],
+  [
+   "It's a Dogs Life, Senior Dog Boarding",
+   "dogs",
+   "winchester",
+   "Denmead",
+   4
+  ],
+  [
+   "Kisatorari Stables",
+   "dogs",
+   "winchester",
+   "Colden Common",
+   2
+  ],
+  [
+   "Oak Villa Boarding and Daycare",
+   "dogs",
+   "winchester",
+   "Shedfield",
+   5
+  ],
+  [
+   "Phoenix Trained Dogs Ltd",
+   "dogs",
+   "winchester",
+   "Soberton",
+   5
+  ],
+  [
+   "Pet Carers Ltd",
+   "dogs",
+   "winchester",
+   "Winchester",
+   5
+  ],
+  [
+   "Posh Paws",
+   "dogs",
+   "winchester",
+   "Wickham",
+   5
+  ],
+  [
+   "Primrose Dog Care",
+   "dogs",
+   "winchester",
+   "Shedfield",
+   5
+  ],
+  [
+   "Pugs and Pals",
+   "dogs",
+   "winchester",
+   "Whiteley",
+   4
+  ],
+  [
+   "Sunrise Wiggles",
+   "dogs",
+   "winchester",
+   "Winchester",
+   5
+  ],
+  [
+   "Tina and Pals",
+   "dogs",
+   "winchester",
+   "Winchester",
+   3
+  ],
+  [
+   "Tina's Pet Care",
+   "dogs",
+   "winchester",
+   "Bishops Waltham",
+   3
+  ],
+  [
+   "Waggy Tails",
+   "dogs",
+   "winchester",
+   "Winchester",
+   5
+  ],
+  [
+   "Wickham Walkies",
+   "dogs",
+   "winchester",
+   "Durley",
+   1
+  ],
+  [
+   "Wowos Of Whiteley",
+   "dogs",
+   "winchester",
+   "Whiteley",
+   4
+  ],
+  [
+   "Your PetPal",
+   "dogs",
+   "winchester",
+   "Winchester",
+   5
+  ],
+  [
+   "Elite Canine Services",
+   "dogs",
+   "winchester",
+   "Shedfield",
+   5
+  ],
+  [
+   "Hairy Poppins",
+   "dogs",
+   "winchester",
+   "Sparsholt",
+   5
+  ],
+  [
+   "Scenterbarks",
+   "dogs",
+   "winchester",
+   "Winchester",
+   5
   ]
  ],
  "enrich": {

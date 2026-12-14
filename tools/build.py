@@ -31,7 +31,9 @@ cats = [p for p in P if p["kind"] in ("cats", "both")]
 dogs = [p for p in P if p["kind"] in ("dogs", "both")]
 AREA_PAGE = {"horsham": "kennels-catteries-horsham-district.html", "mid-sussex": "kennels-catteries-mid-sussex.html",
              "brighton-hove": "kennels-catteries-brighton-hove.html",
-             "canterbury": "kennels-catteries-canterbury.html"}
+             "canterbury": "kennels-catteries-canterbury.html",
+             "winchester": "kennels-catteries-winchester.html"}
+CK = lambda k: C[k].get("checked", CHECKED)  # per-council checked date, falls back to the global one
 KIND = {"cats": "Cats", "dogs": "Dogs", "both": "Cats and dogs"}
 
 STAR = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.8l2.8 5.9 6.4.8-4.7 4.4 1.2 6.4L12 17.2l-5.7 3.1 1.2-6.4-4.7-4.4 6.4-.8z"/></svg>'
@@ -101,7 +103,7 @@ def card(p, up=""):
     return (f'<article class="card" data-kind="{p["kind"]}"><div class="card-top"><h3><a class="stretch" href="{up}kennels/{p["slug"]}.html">{e(p["name"])}</a></h3>'
             f'<span class="kind kind-{p["kind"]}">{KIND[p["kind"]]}</span></div>'
             f'<p class="where">{e(where)}</p>{rating}'
-            f'<p class="src">On the <a href="{e(c["url"])}" rel="noopener">{e(c["name"])} licence register</a>, checked {CHECKED}.</p></article>')
+            f'<p class="src">On the <a href="{e(c["url"])}" rel="noopener">{e(c["name"])} licence register</a>, checked {CK(p["council"])}.</p></article>')
 
 def row(p, up=""):
     c = C[p["council"]]
@@ -261,8 +263,8 @@ for k, path in AREA_PAGE.items():
     note = ("The council publishes star ratings, so they're shown here." if C[k]["stars_published"]
             else "The council's register doesn't publish star ratings yet, so ask each business to show you its licence.")
     list_page(path, f"Kennels & Catteries in {a}: {len(items)} Licensed | Pawsfold",
-              f"{len(items)} licensed kennels, catteries and dog boarders in {a}, checked against {C[k]['name']}'s licence register on {CHECKED}.",
-              f"Kennels and catteries in {a}", f"{len(items)} licensed businesses on {e(C[k]['name'])}'s register, checked {CHECKED}. {note}", items, a)
+              f"{len(items)} licensed kennels, catteries and dog boarders in {a}, checked against {C[k]['name']}'s licence register on {CK(k)}.",
+              f"Kennels and catteries in {a}", f"{len(items)} licensed businesses on {e(C[k]['name'])}'s register, checked {CK(k)}. {note}", items, a)
 
 # ---------- guides ----------
 G1 = f"""<div class="wrap prose"><nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="../">Home</a></li><li><a href="index.html">Guides</a></li><li aria-current="page">Star ratings</li></ol></nav>
@@ -343,10 +345,10 @@ for p in P:
     body = (f'<div class="wrap"><nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="../">Home</a></li><li><a href="../{AREA_PAGE[p["council"]]}">{e(a)}</a></li><li aria-current="page">{e(p["name"])}</li></ol></nav>'
             f'<div class="biz"><div class="biz-main"><span class="kind kind-{p["kind"]}">{KIND[p["kind"]]}</span><h1>{e(p["name"])}</h1><p class="lede">{e(where)}</p>{says}'
             f'<section><h2>Before you book {e(p["name"])}</h2><ol class="qlist">' + "".join(f"<li><b>{e(q)}</b> {e(x)}</li>" for q, x in QUESTIONS[:4]) + '</ol></section></div>'
-            f'<aside class="licence lic-side"><p class="licence-head">Council licence</p><dl><div><dt>Licensed by</dt><dd>{e(c["name"])}</dd></div><div><dt>Activity</dt><dd>{acts}</dd></div>{lic_rating}<div><dt>Checked</dt><dd>{CHECKED}, on the <a href="{e(c["url"])}" rel="noopener">council\'s register</a></dd></div></dl></aside></div>'
+            f'<aside class="licence lic-side"><p class="licence-head">Council licence</p><dl><div><dt>Licensed by</dt><dd>{e(c["name"])}</dd></div><div><dt>Activity</dt><dd>{acts}</dd></div>{lic_rating}<div><dt>Checked</dt><dd>{CK(p["council"])}, on the <a href="{e(c["url"])}" rel="noopener">council\'s register</a></dd></div></dl></aside></div>'
             + (f'<section class="block"><h2>Other licensed options in {e(a)}</h2>' + listing(near, "../", False) + '</section>' if near else "") + '</div>')
     write(f"kennels/{p['slug']}.html", page(f"kennels/{p['slug']}.html", next(t for t in ([f"{p['name']}, {p['place'] or a}: Licence & Star Rating | Pawsfold"] if (p['place'] or a).split(",")[0] not in p['name'] else []) + [f"{p['name']}: Licence & Star Rating | Pawsfold", f"{p['name']}, {(p['place'] or a).split(',')[0]} | Pawsfold", f"{p['name']} | Pawsfold"] if len(t) <= 65),
-          f"{p['name']} in {where}: council licence for {acts.lower()}, star rating, what it offers and what to ask before you book. Checked {CHECKED}.", body,
+          f"{p['name']} in {where}: council licence for {acts.lower()}, star rating, what it offers and what to ask before you book. Checked {CK(p['council'])}.", body,
           [{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
              {"@type": "ListItem", "position": 1, "name": "Pawsfold", "item": BASE + "/"},
              {"@type": "ListItem", "position": 2, "name": a, "item": BASE + "/" + AREA_PAGE[p["council"]]},
