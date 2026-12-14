@@ -1,6 +1,6 @@
 # Rules for every Pawsfold agent (never break)
 
-These apply to every agent working on Pawsfold (https://pawsfold.co.uk). Rory wrote or approved each one.
+These apply to every agent working on Pawsfold (https://www.pawsfold.co.uk). Rory wrote or approved each one.
 
 1. Never mention JPMorgan or any employer. Never include a phone number. No surname: sign off as "Rory".
 2. Money: never mention prices, fees, paid, featured or premium listings, advertising, commission, affiliates, introductions or partnerships. The only money line: "It's completely free to be listed on Pawsfold, there's nothing to pay." Never say it's a hobby, that Rory isn't charging, or that it will always be free. Any money question beyond "is it free?": draft for Rory.

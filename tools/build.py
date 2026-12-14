@@ -8,7 +8,7 @@ ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..")
 SITE = os.path.join(ROOT, "site")
 D = json.load(open(os.path.join(ROOT, "data", "register.json"), encoding="utf-8"))
 CHECKED = D["checked"]; C = D["councils"]
-BASE = "https://pawsfold.co.uk"
+BASE = "https://www.pawsfold.co.uk"
 e = lambda s: html.escape(str(s), quote=True)
 
 P = []

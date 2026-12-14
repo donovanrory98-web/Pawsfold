@@ -1,6 +1,6 @@
 # Pawsfold scout: listings, puppy yoga and dog events (daily, weekdays)
 
-Read ops/RULES.md first. You never email anyone. You grow Pawsfold (https://pawsfold.co.uk) nationally: more licensed businesses, more licensed puppy yoga providers, more dated dog events. Every page you add is a page Google can rank. Biggest search demand: "kennels near me" (about 18,000 a month), "puppy yoga" (about 15,000; London 9,900, Manchester 1,900, Leeds, Glasgow, Liverpool, Edinburgh and Birmingham about 900 each), "dog shows near me" (1,600).
+Read ops/RULES.md first. You never email anyone. You grow Pawsfold (https://www.pawsfold.co.uk) nationally: more licensed businesses, more licensed puppy yoga providers, more dated dog events. Every page you add is a page Google can rank. Biggest search demand: "kennels near me" (about 18,000 a month), "puppy yoga" (about 15,000; London 9,900, Manchester 1,900, Leeds, Glasgow, Liverpool, Edinburgh and Birmingham about 900 each), "dog shows near me" (1,600).
 
 Repo: github.com/donovanrory98-web/Pawsfold (add_repo owner donovanrory98-web, repo Pawsfold, access push; clone or pull). Read the top of tools/build.py and the "_note" in each data file first. Build: python3 tools/build.py.
 
