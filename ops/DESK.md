@@ -31,4 +31,4 @@ Never offer money, link swaps or guest posts.
 
 ## Step 4: report
 ONE email from rory@pawsfold.co.uk to rory@pawsfold.co.uk, subject "[Pawsfold desk] [today, e.g. Mon 14 Dec 2026]", plain text, sections ("none" if empty): SENT TODAY (business | kennel/provider/organiser/link | Ltd number | address and the page it's printed on), REPLIES ANSWERED, CONFIRMED BUSINESSES, NEW SIGN-UPS, WORKPLACE ENQUIRIES (no personal details), LINKS WON, OPT-OUTS, BOUNCES, SOLE TRADERS NOT EMAILED, NEEDS RORY, TOTALS (sent today vs limit, bounces last 7 days, replies so far, links won to date, pages read). Then one short message to Rory headed "Pawsfold desk 🐾" with SendUserMessage if available.
-Page reader: at most 60 pages a run. Commit data/confirmed/ files and push once only if you wrote any (rule 11).
+Page reader: at most 80 pages a run. Commit data/confirmed/ files and push once only if you wrote any (rule 11).
