@@ -30,7 +30,8 @@ def ucredit(k): return f'Photo: {e(UNS[k][1])} on Unsplash'
 cats = [p for p in P if p["kind"] in ("cats", "both")]
 dogs = [p for p in P if p["kind"] in ("dogs", "both")]
 AREA_PAGE = {"horsham": "kennels-catteries-horsham-district.html", "mid-sussex": "kennels-catteries-mid-sussex.html",
-             "brighton-hove": "kennels-catteries-brighton-hove.html"}
+             "brighton-hove": "kennels-catteries-brighton-hove.html",
+             "canterbury": "kennels-catteries-canterbury.html"}
 KIND = {"cats": "Cats", "dogs": "Dogs", "both": "Cats and dogs"}
 
 STAR = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.8l2.8 5.9 6.4.8-4.7 4.4 1.2 6.4L12 17.2l-5.7 3.1 1.2-6.4-4.7-4.4 6.4-.8z"/></svg>'

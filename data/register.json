@@ -18,6 +18,12 @@
    "area": "Brighton & Hove",
    "url": "https://www.brighton-hove.gov.uk/environment/owning-animal-and-animal-licences/animal-activity-licence-holders",
    "stars_published": true
+  },
+  "canterbury": {
+   "name": "Canterbury City Council",
+   "area": "Canterbury",
+   "url": "https://www.canterbury.gov.uk/licences-and-permissions/animal-licences/licensed-animal-boarding-businesses",
+   "stars_published": true
   }
  },
  "places": [
@@ -321,6 +327,13 @@
    "brighton-hove",
    null,
    5
+  ],
+  [
+   "Hilltops Cattery LTD",
+   "cats",
+   "canterbury",
+   "",
+   3
   ]
  ],
  "enrich": {
@@ -376,6 +389,14 @@
    "says": [
     "Dog boarding and day care at the foot of the South Downs",
     "Says it is licensed by Mid Sussex District Council with a five-star rating"
+   ]
+  },
+  "hilltops-cattery-ltd": {
+   "website": "https://www.hilltopscattery.com/",
+   "says": [
+    "Purpose built in 2018, with 18 penthouse-style sleeping pens",
+    "A family pen for up to four cats, and a separate isolation pen",
+    "Space for a maximum of 40 cats"
    ]
   }
  }
