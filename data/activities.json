@@ -44,6 +44,30 @@
     "Says it is one of the UK's few fully licensed puppy yoga providers, with sessions structured around puppy welfare."
    ],
    "checked": "2026-12-13"
+  },
+  {
+   "name": "Pets Yoga",
+   "slug": "pets-yoga",
+   "website": "https://petsyoga.com/",
+   "kind": "puppy-yoga",
+   "workplace": false,
+   "towns": [
+    "London"
+   ],
+   "cities": [
+    "london"
+   ],
+   "licence": {
+    "council": "",
+    "number": "008/2026-2029",
+    "how": "stated"
+   },
+   "says": [
+    "Describes itself as London's original puppy yoga club, running sessions since 2018.",
+    "Runs yoga classes alongside puppies, kittens and baby rabbits.",
+    "Shows animal licence 008/2026-2029 on its website."
+   ],
+   "checked": "2026-12-15"
   }
  ]
 }
