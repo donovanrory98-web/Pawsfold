@@ -32,6 +32,9 @@ Targets anywhere in the UK: dog rescues and cat charities with advice or "useful
 "Hi [first name, or the business name if no name is on their site; never just "team"],\nHope you're well. I came across your [page name] and [one true, specific detail from it].\nI run Pawsfold (pawsfold.co.uk), a small, free guide that shows which kennels, catteries and puppy yoga providers are licensed, with the questions to ask before you book.\nIt's completely free to use, there's nothing to pay.\nI thought our [page name] might be useful to your [members / readers / adopters]: https://www.pawsfold.co.uk/[page]\nIf you think it would help, would you be happy to add it to your [their page name] page? And if you'd rather I didn't email again, just say and I won't.\nThank you!\nBest wishes,\nRory\nPawsfold"
 Never offer money, link swaps or guest posts.
 
+## Step 3b: councils and tourism boards (EVERY weekday run, up to 10, not counted in the 20 first emails; none 21 Dec to 3 Jan)
+Follow ops/COUNCILS.md exactly: public bodies and charities only, address printed on their own site, one ask and one chase each, the email there (it offers a quick call). Add COUNCIL AND TOURISM ASKS and COUNCIL FORMS FOR RORY to the report.
+
 ## Step 4: report
 ONE email from rory@pawsfold.co.uk to rory@pawsfold.co.uk, subject "[Pawsfold desk] [today, e.g. Mon 14 Dec 2026]", plain text, sections ("none" if empty): SENT TODAY (business | kennel/provider/organiser/link | Ltd number | address and the page it's printed on), REPLIES ANSWERED, CONFIRMED BUSINESSES, NEW SIGN-UPS, WORKPLACE ENQUIRIES (no personal details), LINKS WON, OPT-OUTS, BOUNCES, SOLE TRADERS NOT EMAILED, NEEDS RORY, TOTALS (sent today vs limit, bounces last 7 days, replies so far, links won to date, pages read). Then one short message to Rory headed "Pawsfold desk 🐾" with SendUserMessage if available.
 Page reader: at most 80 pages a run. Commit data/confirmed/ files and push once only if you wrote any (rule 11).
