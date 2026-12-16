@@ -31,6 +31,13 @@
    "url": "https://www.winchester.gov.uk/environment/animal-licences/boarding-animals-licence",
    "stars_published": true,
    "checked": "14 December 2026"
+  },
+  "runnymede": {
+   "name": "Runnymede Borough Council",
+   "area": "Runnymede",
+   "url": "https://www.runnymede.gov.uk/directory/15/public-register-animal-activities-licensing",
+   "stars_published": true,
+   "checked": "16 December 2026"
   }
  },
  "places": [
@@ -691,6 +698,181 @@
    "winchester",
    "Winchester",
    5
+  ],
+  [
+   "Home from Home Dog Boarding",
+   "dogs",
+   "runnymede",
+   "Chertsey",
+   5
+  ],
+  [
+   "Petlodge",
+   "dogs",
+   "runnymede",
+   "Chertsey",
+   5
+  ],
+  [
+   "Brio's Buddies",
+   "dogs",
+   "runnymede",
+   "Chertsey",
+   5
+  ],
+  [
+   "The Crazy Dog Hotel and Day Care",
+   "dogs",
+   "runnymede",
+   "Woodham",
+   5
+  ],
+  [
+   "Wriggle Bums",
+   "dogs",
+   "runnymede",
+   "Addlestone",
+   5
+  ],
+  [
+   "Nicki's Dog Boarding",
+   "dogs",
+   "runnymede",
+   "Addlestone",
+   5
+  ],
+  [
+   "Toffee's house",
+   "dogs",
+   "runnymede",
+   "Addlestone",
+   4
+  ],
+  [
+   "Ivy Cottage Dog Day Care",
+   "dogs",
+   "runnymede",
+   "Chertsey",
+   5
+  ],
+  [
+   "Collar and Canine",
+   "dogs",
+   "runnymede",
+   "Addlestone",
+   3
+  ],
+  [
+   "Barking Mad",
+   "dogs",
+   "runnymede",
+   "Egham",
+   5
+  ],
+  [
+   "Pooch & Paws",
+   "dogs",
+   "runnymede",
+   "Addlestone",
+   3
+  ],
+  [
+   "Birdie Pet Sitting",
+   "dogs",
+   "runnymede",
+   "Addlestone",
+   3
+  ],
+  [
+   "Paws - 2 - Walk",
+   "dogs",
+   "runnymede",
+   "Chertsey",
+   3
+  ],
+  [
+   "Macadoodle Doggie Day Care",
+   "dogs",
+   "runnymede",
+   "Chertsey",
+   3
+  ],
+  [
+   "Woody's walkies",
+   "dogs",
+   "runnymede",
+   "Addlestone",
+   3
+  ],
+  [
+   "Laura’s Leads",
+   "dogs",
+   "runnymede",
+   "Addlestone",
+   3
+  ],
+  [
+   "Christies Retreat",
+   "dogs",
+   "runnymede",
+   "Chertsey",
+   5
+  ],
+  [
+   "Flypets",
+   "both",
+   "runnymede",
+   "Lyne",
+   3
+  ],
+  [
+   "Wey Farm Kennels",
+   "both",
+   "runnymede",
+   "Chertsey",
+   3
+  ],
+  [
+   "Posh Babies Ltd",
+   "dogs",
+   "runnymede",
+   "Virginia Water",
+   3
+  ],
+  [
+   "The Country Club Cattery",
+   "cats",
+   "runnymede",
+   "Addlestone",
+   1
+  ],
+  [
+   "Dog Stories Ltd",
+   "dogs",
+   "runnymede",
+   "Thorpe",
+   5
+  ],
+  [
+   "Poochy Pals",
+   "dogs",
+   "runnymede",
+   "Woodham",
+   5
+  ],
+  [
+   "Pawsome Place Day Care",
+   "dogs",
+   "runnymede",
+   "Chertsey",
+   5
+  ],
+  [
+   "Little Rascals Pet Care",
+   "dogs",
+   "runnymede",
+   "Addlestone",
+   3
   ]
  ],
  "enrich": {

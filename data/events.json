@@ -120,6 +120,51 @@
    "url": "https://www.royalhighlandcentre.co.uk/whats-on/event/the-scottish-kennel-club",
    "src": "website",
    "checked": "2026-12-15"
+  },
+  {
+   "slug": "paws-in-the-park-sussex-2027",
+   "title": "Paws in the Park Sussex",
+   "start": "2027-05-22",
+   "end": "2027-05-23",
+   "when": "Sat 22 and Sun 23 May 2027",
+   "venue": "South of England Showground",
+   "town": "Ardingly",
+   "county": "West Sussex",
+   "kind": "fun-day",
+   "text": "A two-day outdoor dog show where all dogs are welcome, with arena entertainment through the day, have-a-go activities, a companion dog show, food and shopping. The organisers describe the Sussex show as a slightly more relaxed version of their Kent weekend.",
+   "url": "https://www.pawsinthepark.net/",
+   "src": "organiser",
+   "checked": "2026-12-16"
+  },
+  {
+   "slug": "paws-in-the-park-kent-2027",
+   "title": "Paws in the Park Kent",
+   "start": "2027-09-18",
+   "end": "2027-09-19",
+   "when": "Sat 18 and Sun 19 September 2027",
+   "venue": "The Kent Showground",
+   "town": "Detling",
+   "county": "Kent",
+   "kind": "fun-day",
+   "text": "The organisers' flagship weekend and biggest show of the year, billed as the largest outdoor dog show, with multiple arenas, have-a-go activities, a companion dog show, food and shopping. All dogs are welcome.",
+   "url": "https://www.pawsinthepark.net/",
+   "src": "organiser",
+   "checked": "2026-12-16"
+  },
+  {
+   "slug": "three-counties-championship-dog-show-2027",
+   "title": "Three Counties Championship Dog Show",
+   "start": "2027-06-10",
+   "end": "2027-06-13",
+   "when": "Thu 10 to Sun 13 June 2027, judging from 9am",
+   "venue": "Three Counties Showground",
+   "town": "Malvern",
+   "county": "Worcestershire",
+   "kind": "show",
+   "text": "A four-day championship show with over 6,500 dogs and more than 100 breeds competing for Best in Show. Hound and Working groups are judged on the Thursday, Pastoral and Utility on Friday, Toy and Terrier on Saturday and Gundog on Sunday. Dogs are welcome on a non-retractable lead.",
+   "url": "https://threecounties.co.uk/events/three-counties-champion-dog-show/",
+   "src": "organiser",
+   "checked": "2026-12-16"
   }
  ]
 }

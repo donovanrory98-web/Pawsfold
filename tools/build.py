@@ -14,6 +14,7 @@ e = lambda s: html.escape(str(s), quote=True)
 P = []
 for name, kind, council, place, stars in D["places"]:
     slug = re.sub(r"[^a-z0-9]+", "-", name.lower().replace("&", "and")).strip("-")
+    if any(q["slug"] == slug for q in P): slug += "-" + council  # same name on two registers (e.g. a franchise): keep the first URL, suffix the later one
     P.append(dict(name=name, kind=kind, council=council, place=place, stars=stars, slug=slug))
 EN = D.get("enrich", {})
 for p in P: p.update(EN.get(p["slug"], {}))
@@ -32,7 +33,8 @@ dogs = [p for p in P if p["kind"] in ("dogs", "both")]
 AREA_PAGE = {"horsham": "kennels-catteries-horsham-district.html", "mid-sussex": "kennels-catteries-mid-sussex.html",
              "brighton-hove": "kennels-catteries-brighton-hove.html",
              "canterbury": "kennels-catteries-canterbury.html",
-             "winchester": "kennels-catteries-winchester.html"}
+             "winchester": "kennels-catteries-winchester.html",
+             "runnymede": "kennels-catteries-runnymede.html"}
 CK = lambda k: C[k].get("checked", CHECKED)  # per-council checked date, falls back to the global one
 KIND = {"cats": "Cats", "dogs": "Dogs", "both": "Cats and dogs"}
 
