@@ -33,7 +33,7 @@ Targets anywhere in the UK: dog rescues and cat charities with advice or "useful
 Never offer money, link swaps or guest posts.
 
 ## Step 3b: councils and tourism boards (EVERY weekday run, 15 a run, not counted in the 20 first emails; none 21 Dec to 3 Jan)
-Follow ops/COUNCILS.md exactly: public bodies and charities only, address printed on their own site, one ask and one chase each, the email there (it offers a quick call). Add COUNCIL AND TOURISM ASKS and COUNCIL FORMS FOR RORY to the report.
+Send from ops/council_leads.jsonl ("ready" rows) first, then follow ops/COUNCILS.md exactly: public bodies and charities only, address printed on their own site, one ask and one chase each, the email there (it offers a quick call). Add COUNCIL AND TOURISM ASKS and COUNCIL FORMS FOR RORY to the report.
 
 ## Step 4: report
 ONE email from rory@pawsfold.co.uk to rory@pawsfold.co.uk, subject "[Pawsfold desk] [today, e.g. Mon 14 Dec 2026]", plain text, sections ("none" if empty): SENT TODAY (business | kennel/provider/organiser/link | Ltd number | address and the page it's printed on), REPLIES ANSWERED, CONFIRMED BUSINESSES, NEW SIGN-UPS, WORKPLACE ENQUIRIES (no personal details), LINKS WON, OPT-OUTS, BOUNCES, SOLE TRADERS NOT EMAILED, NEEDS RORY, TOTALS (sent today vs limit, bounces last 7 days, replies so far, links won to date, pages read). Then one short message to Rory headed "Pawsfold desk 🐾" with SendUserMessage if available.
