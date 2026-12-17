@@ -212,17 +212,7 @@ home = f"""<section class="hero"><div class="wrap hero-in">
 <p class="hero-jump"><a class="btn primary" href="#register">See all {len(P)} we&rsquo;ve checked</a><a class="textlink" href="guides/questions-to-ask-before-booking-kennels.html">What to ask on a visit</a></p>
 <p class="season"><span>{"Away over Christmas or New Year? The nicest places fill up first, so book a visit soon." if XMAS else "Booking for Easter or the summer holidays? The best places fill first, so visit early."}</span></p>
 </div>
-<div class="hero-art">
-<figure class="licence float tag" aria-label="What a boarding licence shows">
-<p class="licence-head">The licence to look for</p>
-<dl>
-<div><dt>Activity</dt><dd>Boarding for cats</dd></div>
-<div><dt>Star rating</dt><dd>{stars(4)}</dd></div>
-<div><dt>Lasts</dt><dd>2 years, then a new inspection</dd></div>
-</dl>
-<figcaption>An example. Every licensed business should have one on display.</figcaption>
-</figure>
-</div>
+<div class="hero-art"><!--photo:dog:hero--></div>
 </div></section>
 
 <section class="wrap block" id="register" aria-labelledby="reg-h">
@@ -269,14 +259,16 @@ def star_dist(items):
     return Counter(p["stars"] for p in items if p["stars"])
 def area_stats(k, items):
     c = C[k]; kinds = Counter(p["kind"] for p in items); d = star_dist(items); rated = sum(d.values())
-    cells = [f'<div><p class="k">Licensed businesses</p><p class="v">{len(items)}</p><p class="s">On {e(c["name"])}\'s register, checked {CK(k)}.</p></div>',
-             f'<div><p class="k">Licensed for dogs / cats</p><p class="v">{kinds.get("dogs", 0) + kinds.get("both", 0)} / {kinds.get("cats", 0) + kinds.get("both", 0)}</p><p class="s">{kinds.get("both", 0)} take both.</p></div>']
+    both = kinds.get("both", 0); dogs = kinds.get("dogs", 0) + both; cats = kinds.get("cats", 0) + both
+    txt = (f"{e(c['name'])}'s register lists {len(items)} licensed businesses (checked {CK(k)}): "
+           f"{dogs} licensed for dogs and {cats} for cats, {both} of them for both. ")
     if c["stars_published"] and rated:
         five = d.get(5, 0)
-        cells.append(f'<div><p class="k">Hold five stars, the top rating</p><p class="v">{five} of {rated}</p><p class="s">{100 * five / rated:.0f}% of rated businesses. ' + ", ".join(f"{n} star{'s' if n > 1 else ''}: {d.get(n, 0)}" for n in (4, 3, 2, 1) if d.get(n)) + '.</p></div>')
-    else:
-        cells.append(f'<div><p class="k">Star ratings</p><p class="v">Not published</p><p class="s">{e(c["name"])} doesn\'t publish them. Ask to see the licence: the rating is printed on it.</p></div>')
-    return '<div class="area-facts">' + "".join(cells) + '</div>'
+        rest = ", ".join(f"{d.get(n, 0)} with {n} star{'s' if n > 1 else ''}" for n in (4, 3, 2, 1) if d.get(n))
+        txt += (f"The council publishes star ratings: {five} of the {rated} rated businesses hold five stars, the top rating "
+                f"({100 * five / rated:.0f}%)" + (f", then {rest}." if rest else "."))
+    return f'<!--photo:{k}:wide--><p class="area-note">{txt}</p>'
+
 for k, path in AREA_PAGE.items():
     items = [p for p in P if p["council"] == k]; a = C[k]["area"]
     note = ("The council publishes star ratings, so they're shown here." if C[k]["stars_published"]

@@ -379,3 +379,5 @@ h1{font-size:clamp(2.4rem,5.4vw,4.2rem);line-height:1.04}
 .area-facts .s{font-size:.9rem;color:var(--ink2)}
 .stars-table td.n,.stars-table th.n{text-align:right;font-variant-numeric:tabular-nums}
 @media (max-width:760px){.area-facts{grid-template-columns:minmax(0,1fr)}.area-facts>div{border-right:0;border-bottom:1px solid var(--line)}}
+
+.area-note{max-width:70ch;margin:6px 0 24px;font-size:1.02rem;line-height:1.65}

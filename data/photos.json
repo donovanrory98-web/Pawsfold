@@ -1,0 +1,50 @@
+{
+ "_note": "Credited Wikimedia Commons photos placed by tools/photos.py wherever a page has <!--photo:SLOT:KIND--> (markers live in tools/build.py). Facts in captions only.",
+ "_ua": "Pawsfold/1.0 (https://pawsfold.co.uk; rory@pawsfold.co.uk) credited photos from Wikimedia Commons",
+ "_css": "assets/site.css",
+ "dog": {
+  "file": "A Beagle lying on the grass.jpg",
+  "w": 4032,
+  "h": 3024,
+  "author": "Slyronit",
+  "license": "CC BY-SA 4.0",
+  "caption": "Coco the beagle",
+  "alt": "A beagle lying on the grass"
+ },
+ "horsham": {
+  "file": "Carfax Horsham West Sussex England - Horsham Stone tiled roof 2.jpg",
+  "w": 3000,
+  "h": 1500,
+  "author": "Acabashi",
+  "license": "CC BY-SA 4.0",
+  "caption": "A Horsham Stone roof on the Carfax, Horsham",
+  "alt": "A roof of Horsham Stone with chimney stacks on the Carfax in Horsham"
+ },
+ "mid-sussex": {
+  "file": "Cuckfield High St.JPG",
+  "w": 2048,
+  "h": 1536,
+  "author": "Poliphilo",
+  "license": "CC0",
+  "caption": "Cuckfield High Street, Mid Sussex",
+  "alt": "Cuckfield High Street"
+ },
+ "brighton-hove": {
+  "file": "Brighton Seafront - geograph.org.uk - 4757313.jpg",
+  "w": 2399,
+  "h": 1599,
+  "author": "Peter Jeffery",
+  "license": "CC BY-SA 2.0",
+  "caption": "Brighton seafront",
+  "alt": "Brighton seafront"
+ },
+ "canterbury": {
+  "file": "Westgate Towers, Canterbury - geograph.org.uk - 4804969.jpg",
+  "w": 1600,
+  "h": 1066,
+  "author": "Julian Paren",
+  "license": "CC BY-SA 2.0",
+  "caption": "Westgate Towers, Canterbury",
+  "alt": "The Westgate Towers in Canterbury"
+ }
+}
