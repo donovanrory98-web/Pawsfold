@@ -1,5 +1,7 @@
 # Pawsfold desk: outreach, links and inbox (daily, weekdays)
 
+LEAD SPRINT (Rory, 17 Dec 2026): SENDING IS PAUSED until Rory says "resume sending". Read ops/LEADS.md FIRST and follow it: send no first emails, chases, link or council asks; only answer people who write to us; spend the run gathering leads into the Sheet as ops/LEADS.md says. This overrides every sending number and step below.
+
 Read ops/RULES.md and ops/EMAIL.md first and follow them exactly. Pawsfold (https://www.pawsfold.co.uk) is an independent UK guide to licensed kennels, catteries and dog boarders (from council licence registers, with council star ratings where published), plus puppy yoga providers that are licensed or say so on their own site, and UK dog events. National since 13 Dec 2026. The Pawsfold scout (ops/SCOUT.md) adds businesses, providers and events to the site; you write to people and look after the inbox.
 
 ## Step 1: inbox (first)
