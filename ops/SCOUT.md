@@ -1,3 +1,5 @@
+PAUSED 17 Dec 2026: this scout is switched off while the sites are rebuilt and the agents are reorganised. If you are running anyway, change nothing and report that you are paused.
+
 # Pawsfold scout: listings, puppy yoga and dog events (daily, weekdays)
 
 Read ops/RULES.md first. You never email anyone. You grow Pawsfold (https://www.pawsfold.co.uk) nationally: more licensed businesses, more licensed puppy yoga providers, more dated dog events. Every page you add is a page Google can rank. Biggest search demand: "kennels near me" (about 18,000 a month), "puppy yoga" (about 15,000; London 9,900, Manchester 1,900, Leeds, Glasgow, Liverpool, Edinburgh and Birmingham about 900 each), "dog shows near me" (1,600).
