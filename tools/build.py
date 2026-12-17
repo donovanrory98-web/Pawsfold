@@ -23,11 +23,12 @@ UNS = {"cat": ("1493548578639-b0c241186eb0", "Erik-Jan Leusink", "A cat dozing o
        "dog": ("1590590024926-6eece48bf24e", "Dan (danmakesgames)", "A springer spaniel in a field"),
        "dog2": ("1565719832264-fa517dd7215d", "Tamas Tokos", "A golden retriever puppy on the grass")}
 def uimg(k, w=900, h=None, lazy=True, sizes="(max-width: 700px) 100vw, 50vw"):
+    return ""  # stock photos retired 17 Dec 2026
     pid, who, what = UNS[k]
     u = lambda W: f"https://images.unsplash.com/photo-{pid}?auto=format&amp;fit=crop&amp;w={W}" + (f"&amp;h={int(W*h/w)}" if h else "") + "&amp;q=70"
     return (f'<img src="{u(w)}" srcset="{u(600)} 600w, {u(w)} {w}w, {u(1400)} 1400w" sizes="{sizes}" alt="{e(what)}" width="{w}" height="{h or int(w*.66)}"'
             + (' loading="lazy" decoding="async"' if lazy else ' fetchpriority="high"') + '>')
-def ucredit(k): return f'Photo: {e(UNS[k][1])} on Unsplash'
+def ucredit(k): return ''
 cats = [p for p in P if p["kind"] in ("cats", "both")]
 dogs = [p for p in P if p["kind"] in ("dogs", "both")]
 AREA_PAGE = {"horsham": "kennels-catteries-horsham-district.html", "mid-sussex": "kennels-catteries-mid-sussex.html",
@@ -52,13 +53,15 @@ XMAS = True
 DRIFT_SVG = ('<div class="drift" aria-hidden="true"><svg viewBox="0 0 1440 70" preserveAspectRatio="none">'
              '<path class="d-snow" d="M0 38 C120 14 240 16 360 30 S600 52 720 34 960 8 1080 24 1320 50 1440 30 V70 H0Z"/>'
              '<path class="d-ground" d="M0 52 C160 36 300 40 420 48 S660 62 800 50 1040 32 1180 44 1380 62 1440 52 V70 H0Z"/></svg></div>')
-def page(path, title, desc, body, ld=None, h1_crumbs=None):
+INDEXED = []
+def page(path, title, desc, body, ld=None, h1_crumbs=None, index=True):
+    if index and path not in INDEXED: INDEXED.append(path)
     up = "../" * path.count("/")
-    XMAS_CLASS = ' class="xmas"' if XMAS else ""
-    XMAS_FONT = f'<link rel="preload" href="{up}assets/fonts/kalam-700.woff2" as="font" type="font/woff2" crossorigin>' if XMAS else ""
-    DRIFT = DRIFT_SVG if XMAS else ""
+    XMAS_CLASS = ""
+    XMAS_FONT = ""
+    DRIFT = ""
     nav = "".join(f'<li><a href="{up}{h}"{" aria-current=\"page\"" if h == path else ""}>{t}</a></li>' for h, t in NAV)
-    lds = "".join(f'<script type="application/ld+json">{json.dumps(x, ensure_ascii=False)}</script>' for x in (ld or []))
+    lds = "".join(f'<script type="application/ld+json">{json.dumps(x, ensure_ascii=False)}</script>' for x in (ld or []) if x)
     canon = BASE + "/" + ("" if path == "index.html" else path.replace("guides/index.html", "guides/"))
     return f"""<!doctype html>
 <html lang="en-GB"{XMAS_CLASS}>
@@ -67,6 +70,7 @@ def page(path, title, desc, body, ld=None, h1_crumbs=None):
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{e(title)}</title>
 <meta name="description" content="{e(desc)}">
+{"" if index else '<meta name="robots" content="noindex,follow">'}
 <link rel="canonical" href="{canon}">
 <meta property="og:type" content="website"><meta property="og:site_name" content="Pawsfold">
 <meta property="og:title" content="{e(title)}"><meta property="og:description" content="{e(desc)}"><meta property="og:url" content="{canon}">
@@ -86,8 +90,8 @@ def page(path, title, desc, body, ld=None, h1_crumbs=None):
 {body}
 </main>
 {DRIFT}<footer class="foot"><div class="wrap foot-in">
-<div><a class="logo" href="{up or './'}">Pawsfold</a><p>An independent UK guide to licensed kennels, catteries, puppy yoga and dog events, starting with Sussex's licence registers. Every business here is on its council's licence register, and every entry carries the date we checked it.</p></div>
-<div><h2>Find</h2><ul><li><a href="{up}catteries-sussex.html">Catteries in Sussex</a></li><li><a href="{up}dog-kennels-sussex.html">Dog kennels and boarding in Sussex</a></li>{"".join(f'<li><a href="{up}{AREA_PAGE[k]}">{e(C[k]["area"])}</a></li>' for k in AREA_PAGE)}</ul></div>
+<div><a class="logo" href="{up or './'}">Pawsfold</a><p>An independent UK guide to licensed kennels, catteries, puppy yoga and dog events, starting with council licence registers across the South East. Every business here is on its council's licence register, and every entry carries the date we checked it.</p></div>
+<div><h2>Find</h2><ul><li><a href="{up}catteries-sussex.html">Licensed catteries</a></li><li><a href="{up}dog-kennels-sussex.html">Licensed dog kennels</a></li><li><a href="{up}kennel-cattery-star-ratings-by-council.html">Star ratings by council</a></li>{"".join(f'<li><a href="{up}{AREA_PAGE[k]}">{e(C[k]["area"])}</a></li>' for k in AREA_PAGE)}</ul></div>
 <div><h2>Guides</h2><ul><li><a href="{up}guides/kennel-and-cattery-star-ratings.html">What the star ratings mean</a></li><li><a href="{up}guides/questions-to-ask-before-booking-kennels.html">Questions to ask before you book</a></li><li><a href="{up}whats-on.html">Dog events in the UK</a></li><li><a href="{up}puppy-yoga.html">Puppy yoga in the UK</a></li><li><a href="{up}puppy-therapy-for-workplaces.html">Puppy therapy for workplaces</a></li></ul></div>
 <div><h2>Pawsfold</h2><ul><li><a href="{up}about.html">How we check</a></li><li><a href="{up}list-your-business.html">List your business, free</a></li><li><a href="{up}privacy.html">Privacy notice</a></li><li><a href="{up}terms.html">Terms of use</a></li></ul></div>
 </div><div class="wrap foot-base"><span>© 2026 Pawsfold</span><span>Licence registers checked {CHECKED}</span></div></footer>
@@ -129,7 +133,7 @@ def listing(items, up="", show_filter=True, areas=False):
             filt += ('<div class="filter" role="group" aria-label="Who is it for?"><button type="button" data-f="" aria-pressed="true">Everyone</button>'
                      '<button type="button" data-f="cats" aria-pressed="false">Cats</button><button type="button" data-f="dogs" aria-pressed="false">Dogs</button></div>')
         if areas:
-            filt += ('<label class="area-pick">Area <select data-area-filter><option value="">All of Sussex we cover</option>' +
+            filt += ('<label class="area-pick">Area <select data-area-filter><option value="">All the areas we cover</option>' +
                      "".join(f'<option value="{k}">{e(C[k]["area"])}</option>' for k in AREA_PAGE) + '</select></label>')
         filt += '<p class="reg-count" aria-live="polite"></p></div>'
     head = ('<div class="reg-head" aria-hidden="true"><span>Business</span><span>Town</span><span>Licensed for</span><span>Council star rating</span></div>')
@@ -149,7 +153,8 @@ QUESTIONS = [
  ("What happens if my pet is unwell?", "Ask which vet they use, how they'll contact you, and how vet bills are handled."),
  ("Can I bring their own food and bedding?", "Familiar food and a blanket that smells of home can make a big difference, especially for cats."),
 ]
-def faq_ld(qa): return {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [
+def faq_ld(qa): return None  # FAQ rich results retired in 2026; questions stay on the page
+def _old_faq_ld(qa): return {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [
     {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in qa]}
 
 STARS_TABLE = """<div class="table-wrap"><table class="stars-table"><caption>How a council sets the rating and licence length</caption>
@@ -200,15 +205,14 @@ HOLLY = ('<svg class="holly" viewBox="0 0 48 32" aria-hidden="true"><path fill="
 HERO_DRIFT = ('<svg class="hero-drift" viewBox="0 0 1440 80" preserveAspectRatio="none" aria-hidden="true">'
               '<path fill="#FFFFFF" d="M0 40 C140 18 260 26 380 40 S640 60 780 42 1000 14 1140 30 1360 56 1440 38 V80 H0Z"/>'
               '<path fill="var(--paper)" d="M0 58 C180 44 320 48 460 56 S720 70 860 60 1100 44 1240 54 1400 68 1440 62 V80 H0Z"/></svg>')
-home = f"""<section class="hero{' night' if XMAS else ''}">{_lights() + _snow() if XMAS else ''}<div class="wrap hero-in">
+home = f"""<section class="hero"><div class="wrap hero-in">
 <div class="hero-copy">
-<h1>Find licensed kennels, catteries and dog boarding in Sussex</h1>
+<h1>Licensed kennels and catteries, checked against the council&rsquo;s own register</h1>
 <p class="lede">Every kennel, cattery and dog boarder here holds a licence from its council. We've checked each one against the council's own register, and we show you the star rating the inspector gave, wherever the council publishes it.</p>
-<p class="hero-jump"><a class="btn primary" href="#register">See all {len(P)} licensed in Sussex</a><a class="textlink" href="guides/questions-to-ask-before-booking-kennels.html">What to ask on a visit</a></p>
-<p class="season">{HOLLY if XMAS else ''}<span>{"Away over Christmas or New Year? The nicest places fill up first, so book a visit soon." if XMAS else "Booking for Easter or the summer holidays? The best places fill first, so visit early."}</span></p>
+<p class="hero-jump"><a class="btn primary" href="#register">See all {len(P)} we&rsquo;ve checked</a><a class="textlink" href="guides/questions-to-ask-before-booking-kennels.html">What to ask on a visit</a></p>
+<p class="season"><span>{"Away over Christmas or New Year? The nicest places fill up first, so book a visit soon." if XMAS else "Booking for Easter or the summer holidays? The best places fill first, so visit early."}</span></p>
 </div>
 <div class="hero-art">
-<figure class="hero-pic window">{uimg("cat", 760, 900, False, "(max-width: 900px) 100vw, 40vw")}<small>{ucredit("cat")}</small></figure>
 <figure class="licence float tag" aria-label="What a boarding licence shows">
 <p class="licence-head">The licence to look for</p>
 <dl>
@@ -219,11 +223,11 @@ home = f"""<section class="hero{' night' if XMAS else ''}">{_lights() + _snow() 
 <figcaption>An example. Every licensed business should have one on display.</figcaption>
 </figure>
 </div>
-</div>{HERO_DRIFT if XMAS else ''}</section>
+</div></section>
 
 <section class="wrap block" id="register" aria-labelledby="reg-h">
 <div class="reg-intro"><h2 id="reg-h">The register, made readable</h2>
-<p>Councils publish their licence lists as PDFs and spreadsheets. Here are the same businesses in one place, highest rated first. So far we've covered {", ".join(e(C[k]["area"]) for k in AREA_PAGE)}, and the rest of Sussex comes next.</p></div>
+<p>Councils publish their licence lists as PDFs and spreadsheets. Here are the same businesses in one place, highest rated first. So far we've covered {", ".join(e(C[k]["area"]) for k in AREA_PAGE)}, and we&rsquo;re adding more council areas.</p></div>
 {listing(P, "", True, True)}
 <p class="note">Checked against each council's register on {CHECKED}. Horsham and Mid Sussex don't publish star ratings, so for those we show a rating only when the business tells us its own.</p>
 </section>
@@ -232,41 +236,82 @@ home = f"""<section class="hero{' night' if XMAS else ''}">{_lights() + _snow() 
 <section class="wrap block split"><div><h2>What the stars mean</h2>
 <p>An inspector visits before the council grants a licence. The rating comes from two things: how well the place meets the welfare standards, and its track record. Four or five stars means it goes beyond the minimum.</p>
 <p>A newer business often starts lower simply because it has no track record yet, so a three-star newcomer can be a lovely place. Ask them.</p>
-<p><a class="textlink" href="guides/kennel-and-cattery-star-ratings.html">How star ratings work</a></p></div>
+<p><a class="textlink" href="guides/kennel-and-cattery-star-ratings.html">How star ratings work</a> and <a class="textlink" href="kennel-cattery-star-ratings-by-council.html">how many hold five stars, council by council</a></p></div>
 <div>{STARS_TABLE}</div></section>
 
 <section class="wrap block visit" aria-labelledby="visit-h"><div class="visit-in">
-<div><h2 id="visit-h">Take this on your visit</h2><p>Ten minutes looking round tells you more than any review. Tick them off as you go.</p>{"<p class=\"scribble\">Print it, or just tick it off on your phone.</p>" if XMAS else ""}
+<div><h2 id="visit-h">Take this on your visit</h2><p>Ten minutes looking round tells you more than any review. Tick them off as you go.</p>
 <p><a class="textlink" href="guides/questions-to-ask-before-booking-kennels.html">Why each one matters</a></p></div>
 <ul class="ticks">{"".join(f'<li><label><input type="checkbox"><span><b>{e(t)}</b> {e(x)}</span></label></li>' for t, x in CHECK)}</ul>
 </div></section>
 
-<section class="wrap block"><div class="cta"><div><h2>Run a kennel or cattery in Sussex?</h2><p>Your listing is free. Send us your website, what you offer and your star rating, and we'll add it to your page.</p></div><a class="btn light" href="list-your-business.html">List your business</a></div></section>"""
+<section class="wrap block"><div class="cta"><div><h2>Run a licensed kennel or cattery?</h2><p>Your listing is free. Send us your website, what you offer and your star rating, and we'll add it to your page.</p></div><a class="btn light" href="list-your-business.html">List your business</a></div></section>"""
 write("index.html", page("index.html", "Licensed Kennels, Catteries & Puppy Yoga | Pawsfold",
-      f"Find a licensed kennel or cattery in Sussex. {len(P)} businesses checked against council licence registers, with star ratings and what to ask before you book.",
+      f"Find a licensed kennel or cattery in the South East. {len(P)} businesses checked against council licence registers, with star ratings and what to ask before you book.",
       home, [{"@context": "https://schema.org", "@type": "WebSite", "name": "Pawsfold", "url": BASE + "/"}, faq_ld(QUESTIONS)]))
 
 # ---------- listing pages ----------
-def list_page(path, title, desc, h1, intro, items, crumbs, show_filter=True, photo=None):
+def list_page(path, title, desc, h1, intro, items, crumbs, show_filter=True, photo=None, extra=""):
+    photo = None
     body = (f'<div class="wrap"><nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="./">Home</a></li><li aria-current="page">{e(crumbs)}</li></ol></nav>' +
-            (f'<header class="page-head with-photo"><div><h1>{e(h1)}</h1><p class="lede">{intro}</p></div><figure>{uimg(photo, 800, 560, False, "(max-width: 860px) 100vw, 40vw")}<small>{ucredit(photo)}</small></figure></header>' if photo else f'<header class="page-head"><h1>{e(h1)}</h1><p class="lede">{intro}</p></header>') + f'{listing(items, "", show_filter)}'
+            (f'<header class="page-head with-photo"><div><h1>{e(h1)}</h1><p class="lede">{intro}</p></div><figure>{uimg(photo, 800, 560, False, "(max-width: 860px) 100vw, 40vw")}<small>{ucredit(photo)}</small></figure></header>' if photo else f'<header class="page-head"><h1>{e(h1)}</h1><p class="lede">{intro}</p></header>') + extra + f'{listing(items, "", show_filter)}'
             f'<aside class="aside"><h2>Before you book</h2><ul>{"".join(f"<li><b>{e(q)}</b> {e(a)}</li>" for q, a in QUESTIONS[:3])}</ul>'
             f'<p><a class="textlink" href="guides/questions-to-ask-before-booking-kennels.html">All the questions to ask</a></p></aside></div>')
     write(path, page(path, title, desc, body, [itemlist(items, h1)]))
 
-list_page("catteries-sussex.html", f"Catteries in Sussex: {len(cats)} Licensed Catteries | Pawsfold",
-          f"{len(cats)} licensed catteries in Sussex, each checked against its council's licence register, with star ratings where published.",
-          "Licensed catteries in Sussex", f"{len(cats)} catteries and cat boarders, each on its council's licence register. We show the star rating wherever the council publishes it.", cats, "Catteries", False, "cat2")
-list_page("dog-kennels-sussex.html", f"Dog Kennels & Boarding in Sussex: {len(dogs)} Licensed | Pawsfold",
-          f"{len(dogs)} licensed dog kennels and dog boarders in Sussex, checked against council licence registers, with star ratings where published.",
-          "Licensed dog kennels and dog boarding in Sussex", f"{len(dogs)} kennels and dog boarders, each on its council's licence register. We show the star rating wherever the council publishes it.", dogs, "Dog kennels", False, "dog2")
+list_page("catteries-sussex.html", f"Licensed Catteries in the South East: {len(cats)} Checked | Pawsfold",
+          f"{len(cats)} licensed catteries in the South East, each checked against its council's licence register, with star ratings where published.",
+          "Licensed catteries in the South East", f"{len(cats)} catteries and cat boarders, each on its council's licence register. We show the star rating wherever the council publishes it.", cats, "Catteries", False, "cat2")
+list_page("dog-kennels-sussex.html", f"Licensed Dog Kennels in the South East: {len(dogs)} Checked | Pawsfold",
+          f"{len(dogs)} licensed dog kennels and dog boarders in the South East, checked against council licence registers, with star ratings where published.",
+          "Licensed dog kennels and dog boarding in the South East", f"{len(dogs)} kennels and dog boarders, each on its council's licence register. We show the star rating wherever the council publishes it.", dogs, "Dog kennels", False, "dog2")
+def star_dist(items):
+    return Counter(p["stars"] for p in items if p["stars"])
+def area_stats(k, items):
+    c = C[k]; kinds = Counter(p["kind"] for p in items); d = star_dist(items); rated = sum(d.values())
+    cells = [f'<div><p class="k">Licensed businesses</p><p class="v">{len(items)}</p><p class="s">On {e(c["name"])}\'s register, checked {CK(k)}.</p></div>',
+             f'<div><p class="k">Licensed for dogs / cats</p><p class="v">{kinds.get("dogs", 0) + kinds.get("both", 0)} / {kinds.get("cats", 0) + kinds.get("both", 0)}</p><p class="s">{kinds.get("both", 0)} take both.</p></div>']
+    if c["stars_published"] and rated:
+        five = d.get(5, 0)
+        cells.append(f'<div><p class="k">Hold five stars, the top rating</p><p class="v">{five} of {rated}</p><p class="s">{100 * five / rated:.0f}% of rated businesses. ' + ", ".join(f"{n} star{'s' if n > 1 else ''}: {d.get(n, 0)}" for n in (4, 3, 2, 1) if d.get(n)) + '.</p></div>')
+    else:
+        cells.append(f'<div><p class="k">Star ratings</p><p class="v">Not published</p><p class="s">{e(c["name"])} doesn\'t publish them. Ask to see the licence: the rating is printed on it.</p></div>')
+    return '<div class="area-facts">' + "".join(cells) + '</div>'
 for k, path in AREA_PAGE.items():
     items = [p for p in P if p["council"] == k]; a = C[k]["area"]
     note = ("The council publishes star ratings, so they're shown here." if C[k]["stars_published"]
             else "The council's register doesn't publish star ratings yet, so ask each business to show you its licence.")
     list_page(path, f"Kennels & Catteries in {a}: {len(items)} Licensed | Pawsfold",
               f"{len(items)} licensed kennels, catteries and dog boarders in {a}, checked against {C[k]['name']}'s licence register on {CK(k)}.",
-              f"Kennels and catteries in {a}", f"{len(items)} licensed businesses on {e(C[k]['name'])}'s register, checked {CK(k)}. {note}", items, a)
+              f"Kennels and catteries in {a}", f"{len(items)} licensed businesses on {e(C[k]['name'])}'s register, checked {CK(k)}. {note}", items, a, extra=area_stats(k, items))
+
+# ---------- star ratings by council (the registers, compared) ----------
+_rows = []; _pub = []; _all_rated = Counter()
+for k in AREA_PAGE:
+    items = [p for p in P if p["council"] == k]; c = C[k]; d = star_dist(items); rated = sum(d.values()); kinds = Counter(p["kind"] for p in items)
+    if c["stars_published"] and rated: _pub.append(k); _all_rated.update(d)
+    _rows.append(f'<tr><th scope="row"><a href="{AREA_PAGE[k]}">{e(c["area"])}</a><br><small class="note">{e(c["name"])}</small></th><td class="n">{len(items)}</td>'
+                 f'<td class="n">{kinds.get("dogs", 0) + kinds.get("both", 0)}</td><td class="n">{kinds.get("cats", 0) + kinds.get("both", 0)}</td>'
+                 + ("".join(f'<td class="n">{d.get(n, 0)}</td>' for n in (5, 4, 3, 2, 1)) + f'<td class="n"><b>{100 * d.get(5, 0) / rated:.0f}%</b></td>' if (c["stars_published"] and rated) else '<td colspan="6" class="note">Not published on the register</td>')
+                 + f'<td><a href="{e(c["url"])}" rel="noopener">Register</a>, checked {CK(k)}</td></tr>')
+_rated = sum(_all_rated.values()); _five = _all_rated.get(5, 0)
+_sr = (f'<div class="wrap"><nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="./">Home</a></li><li aria-current="page">Star ratings by council</li></ol></nav>'
+       f'<header class="page-head"><h1>Kennel and cattery star ratings, council by council</h1><p class="lede">Every council licenses the kennels, catteries and dog boarders in its area, and an inspector gives each one a star rating. Some councils publish those ratings; some don\'t. Here is what {len(AREA_PAGE)} councils\' registers show, read and counted by hand.</p></header>'
+       f'<div class="area-facts"><div><p class="k">Licensed businesses on these registers</p><p class="v">{len(P)}</p><p class="s">{len(AREA_PAGE)} council areas.</p></div>'
+       f'<div><p class="k">Councils that publish star ratings</p><p class="v">{len(_pub)} of {len(AREA_PAGE)}</p><p class="s">The others list the licence but not the rating.</p></div>'
+       f'<div><p class="k">Rated businesses holding five stars</p><p class="v">{100 * _five / _rated:.0f}%</p><p class="s">{_five} of {_rated}, where ratings are published.</p></div></div>'
+       '<section class="block"><div class="table-wrap"><table class="stars-table"><thead><tr><th scope="col">Council area</th><th scope="col" class="n">Licensed</th><th scope="col" class="n">Dogs</th><th scope="col" class="n">Cats</th>'
+       '<th scope="col" class="n">5 stars</th><th scope="col" class="n">4</th><th scope="col" class="n">3</th><th scope="col" class="n">2</th><th scope="col" class="n">1</th><th scope="col" class="n">Share at 5 stars</th><th scope="col">Source</th></tr></thead>'
+       f'<tbody>{"".join(_rows)}</tbody></table></div>'
+       '<p class="note" style="margin-top:.8rem">Counts are of businesses licensed for boarding cats or dogs (including home boarding and day care where the council lists them), as each register showed on the date checked. A business licensed for both counts once in each of the dogs and cats columns.</p></section>'
+       f'<section class="block split"><div><h2>What the stars mean</h2><p>The rating comes from two things: how well the place meets the welfare standards, and its track record. Five stars means higher standards and a low-risk history, and earns the longest licence, three years.</p><p>A newer business often starts lower simply because it has no track record yet, so ask. <a class="textlink" href="guides/kennel-and-cattery-star-ratings.html">How star ratings work</a></p></div><div>{STARS_TABLE}</div></section>'
+       '<aside class="aside"><h2>Use these figures</h2><p>You\'re welcome to use this table, with a link to this page. If you\'re a council and we\'ve misread your register, email rory@pawsfold.co.uk and we\'ll correct it the same day.</p></aside></div>')
+write("kennel-cattery-star-ratings-by-council.html", page("kennel-cattery-star-ratings-by-council.html", "Kennel & Cattery Star Ratings by Council | Pawsfold",
+      f"What council licence registers show about kennels and catteries: {len(P)} licensed businesses in {len(AREA_PAGE)} areas, which councils publish star ratings, and how many hold five stars.",
+      _sr, [{"@context": "https://schema.org", "@type": "Dataset", "name": "Kennel and cattery licence star ratings by council",
+             "description": "Licensed animal boarding businesses and their published star ratings on council licence registers, counted by Pawsfold.",
+             "url": BASE + "/kennel-cattery-star-ratings-by-council.html", "creator": {"@type": "Organization", "name": "Pawsfold"},
+             "isBasedOn": [C[k]["url"] for k in AREA_PAGE], "spatialCoverage": "South East England"}]))
 
 # ---------- guides ----------
 G1 = f"""<div class="wrap prose"><nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="../">Home</a></li><li><a href="index.html">Guides</a></li><li aria-current="page">Star ratings</li></ol></nav>
@@ -342,11 +387,11 @@ for p in P:
         says = (f'<section class="says"><h2>What {e(p["name"])} says</h2><ul>' + "".join(f"<li>{e(x)}</li>" for x in p["says"]) +
                 f'</ul><p class="src">From its own website, <a href="{e(p["website"])}" rel="noopener">{e(p["website"].split("//")[1].rstrip("/"))}</a>, checked {CHECKED}.</p></section>')
     else:
-        says = f'<section class="says pending"><h2>More about {e(p["name"])}</h2><p>We\'re checking its website for opening times, facilities and how to book. If you run {e(p["name"])}, <a href="../list-your-business.html">add your details free</a>.</p></section>'
+        says = f'<p class="note">Run {e(p["name"])}? <a href="../list-your-business.html">Send us your details</a> and we\'ll add them to this page.</p>'
     near = [q for q in P if q["council"] == p["council"] and q["slug"] != p["slug"] and (q["kind"] == p["kind"] or "both" in (q["kind"], p["kind"]))][:6]
     body = (f'<div class="wrap"><nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="../">Home</a></li><li><a href="../{AREA_PAGE[p["council"]]}">{e(a)}</a></li><li aria-current="page">{e(p["name"])}</li></ol></nav>'
             f'<div class="biz"><div class="biz-main"><span class="kind kind-{p["kind"]}">{KIND[p["kind"]]}</span><h1>{e(p["name"])}</h1><p class="lede">{e(where)}</p>{says}'
-            f'<section><h2>Before you book {e(p["name"])}</h2><ol class="qlist">' + "".join(f"<li><b>{e(q)}</b> {e(x)}</li>" for q, x in QUESTIONS[:4]) + '</ol></section></div>'
+            f'<p class="note" style="margin-top:1.4rem">Before you book any kennel or cattery: ask to see the licence and look round first. <a href="../guides/questions-to-ask-before-booking-kennels.html">The questions to ask</a>.</p></div>'
             f'<aside class="licence lic-side"><p class="licence-head">Council licence</p><dl><div><dt>Licensed by</dt><dd>{e(c["name"])}</dd></div><div><dt>Activity</dt><dd>{acts}</dd></div>{lic_rating}<div><dt>Checked</dt><dd>{CK(p["council"])}, on the <a href="{e(c["url"])}" rel="noopener">council\'s register</a></dd></div></dl></aside></div>'
             + (f'<section class="block"><h2>Other licensed options in {e(a)}</h2>' + listing(near, "../", False) + '</section>' if near else "") + '</div>')
     write(f"kennels/{p['slug']}.html", page(f"kennels/{p['slug']}.html", next(t for t in ([f"{p['name']}, {p['place'] or a}: Licence & Star Rating | Pawsfold"] if (p['place'] or a).split(",")[0] not in p['name'] else []) + [f"{p['name']}: Licence & Star Rating | Pawsfold", f"{p['name']}, {(p['place'] or a).split(',')[0]} | Pawsfold", f"{p['name']} | Pawsfold"] if len(t) <= 65),
@@ -354,7 +399,7 @@ for p in P:
           [{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
              {"@type": "ListItem", "position": 1, "name": "Pawsfold", "item": BASE + "/"},
              {"@type": "ListItem", "position": 2, "name": a, "item": BASE + "/" + AREA_PAGE[p["council"]]},
-             {"@type": "ListItem", "position": 3, "name": p["name"]}]}]))
+             {"@type": "ListItem", "position": 3, "name": p["name"]}]}], index=bool(p.get("says"))))
 
 
 # ---------- UK what's on, puppy yoga, workplace puppy days (national from 13 Dec 2026) ----------
@@ -374,7 +419,7 @@ for sub in ("events", "puppy-yoga"):
 for old in ("puppy-yoga-sussex.html", "puppy-therapy-for-workplaces-sussex.html"):
     if os.path.exists(os.path.join(SITE, old)): os.remove(os.path.join(SITE, old))
 def ev_row(x, up=""):
-    return (f'<li class="reg-row"><a class="reg-name" href="{up}events/{x["slug"]}.html">{e(x["title"])}</a>'
+    return (f'<li class="reg-row"><a class="reg-name" href="{e(x["url"])}" rel="noopener">{e(x["title"])}</a>'
             f'<span class="reg-where">{e(x["venue"])}<small>{e(x["town"])}</small></span><span class="kind">{e(EVK.get(x["kind"], "Event"))}</span>'
             f'<span class="reg-rating"><span class="r-note">{e(x["when"])}</span></span></li>')
 for x in live:
@@ -387,7 +432,7 @@ for x in live:
             f'<p><a class="btn primary" href="{e(x["url"])}" rel="noopener">Details and tickets from the organiser</a></p>'
             f'<p class="note">From the organiser\'s own website, checked {e(x["checked"])}. Dates can change, so check with them before you go.</p>'
             f'<h2>More dog events</h2><p>See <a href="../whats-on.html">all upcoming dog events in the UK</a>. If your dog or cat is staying behind while you travel, see <a href="../dog-kennels-sussex.html">licensed kennels</a> and <a href="../catteries-sussex.html">catteries</a>.</p></div>')
-    write(f"events/{x['slug']}.html", page(f"events/{x['slug']}.html", f"{x['title']} ({datetime.date.fromisoformat(x['start']):%-d %b %Y}), {x['town']} | Pawsfold"[:65],
+    if False: write(f"events/{x['slug']}.html", page(f"events/{x['slug']}.html", f"{x['title']} ({datetime.date.fromisoformat(x['start']):%-d %b %Y}), {x['town']} | Pawsfold"[:65],
           f"{x['title']} at {x['venue']}, {x['town']}: {x['when']}. {x['text']}"[:158], body, [ld]))
 months = {}
 for x in live: months.setdefault(datetime.date.fromisoformat(x["start"]).strftime("%B %Y"), []).append(x)
@@ -400,7 +445,7 @@ wo = (f'<div class="wrap"><nav class="crumbs" aria-label="Breadcrumb"><ol><li><a
 write("whats-on.html", page("whats-on.html", "Dog Events in the UK: Dog Shows, Fun Days & Festivals | Pawsfold",
       f"{len(live)} upcoming dog events in the UK: dog shows, fun dog shows, dog festivals and walks, from organisers' own websites and updated every weekday.", wo,
       [{"@context": "https://schema.org", "@type": "ItemList", "name": "Dog events in the UK", "itemListElement": [
-          {"@type": "ListItem", "position": i + 1, "url": f"{BASE}/events/{x['slug']}.html", "name": x["title"]} for i, x in enumerate(live)]}]))
+          {"@type": "ListItem", "position": i + 1, "url": x["url"], "name": x["title"]} for i, x in enumerate(live)]}]))
 
 PY_Q = [("Is puppy yoga ethical?", "It depends on how it's run. The RSPCA and The Kennel Club have raised serious concerns about puppies being tired, handled too much or kept from water and sleep, and Italy banned puppy yoga in 2024. If you go, choose a licensed provider and use the questions below."),
         ("Does a puppy yoga business need a licence?", "In England, a business that keeps or trains animals for exhibition, including to a paying audience, needs a licence from its council. Ask which council licensed them and check its register."),
@@ -430,7 +475,7 @@ def city_page(c):
             + '<h2>Before you book</h2>' + "".join(f"<h3>{e(q)}</h3><p>{e(t)}</p>" for q, t in PY_Q[1:5])
             + '<p>See <a href="../puppy-yoga.html">puppy yoga across the UK</a>, or <a href="../puppy-therapy-for-workplaces.html">puppy therapy for your workplace</a>.</p></div>')
     write(f"puppy-yoga/{c}.html", page(f"puppy-yoga/{c}.html", f"Puppy Yoga {name}: Licensed Providers & What to Ask | Pawsfold"[:65],
-          f"Puppy yoga in {name}: providers running sessions in {name}, what each says about its licence, and the welfare questions to ask before you book."[:158], body, [faq_ld(PY_Q[1:5])]))
+          f"Puppy yoga in {name}: providers running sessions in {name}, what each says about its licence, and the welfare questions to ask before you book."[:158], body, [faq_ld(PY_Q[1:5])], index=False))
 for c in live_cities: city_page(c)
 py_ev = [x for x in live if x["kind"] == "puppy-yoga"]
 pyb = (f'<div class="wrap prose"><nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="./">Home</a></li><li aria-current="page">Puppy yoga</li></ol></nav>'
@@ -441,7 +486,7 @@ pyb = (f'<div class="wrap prose"><nav class="crumbs" aria-label="Breadcrumb"><ol
        + (f'<h2>Upcoming puppy yoga sessions</h2><div class="register"><ol class="reg-list">' + "".join(ev_row(x) for x in py_ev) + '</ol></div>' if py_ev else "")
        + '<h2>Is puppy yoga ethical? What to ask before you book</h2>' + "".join(f"<h3>{e(q)}</h3><p>{e(t)}</p>" for q, t in PY_Q)
        + '<h2>Bringing puppies to your workplace</h2><p>Some licensed providers run sessions at offices as a wellbeing event. See <a href="puppy-therapy-for-workplaces.html">puppy therapy for workplaces</a>.</p>'
-       + '<h2>More for dog owners</h2><p><a href="whats-on.html">Dog events in the UK</a> · <a href="dog-kennels-sussex.html">Licensed dog kennels</a> · <a href="catteries-sussex.html">Licensed catteries</a></p></div>')
+       + '<h2>More for dog owners</h2><ul><li><a href="whats-on.html">Dog events in the UK</a></li><li><a href="dog-kennels-sussex.html">Licensed dog kennels</a></li><li><a href="catteries-sussex.html">Licensed catteries</a></li></ul></div>')
 write("puppy-yoga.html", page("puppy-yoga.html", "Puppy Yoga UK: Licensed Providers & Is It Ethical? | Pawsfold",
       "Puppy yoga across the UK: providers by city, what each says about its licence, and the welfare questions to ask before you book. Is puppy yoga ethical?", pyb, [faq_ld(PY_Q)]))
 WK_Q = [("What happens at a workplace puppy session?", "A provider brings a small litter of puppies to your office, sets up a safe pen, and staff book short slots to sit with them. Some providers add a gentle yoga class."),
@@ -465,12 +510,12 @@ wkb = (f'<div class="wrap prose"><nav class="crumbs" aria-label="Breadcrumb"><ol
        + '<p>For public classes, see <a href="puppy-yoga.html">puppy yoga in the UK</a>.</p></div>')
 write("puppy-therapy-for-workplaces.html", page("puppy-therapy-for-workplaces.html", "Puppy Therapy for Workplaces: Office Puppy Days UK | Pawsfold",
       "Puppy therapy and puppy yoga for offices and teams across the UK: how a workplace session works, what to check, and licensed providers who come to you.", wkb, [faq_ld(WK_Q)]))
-write("_redirects", "/puppy-yoga-sussex.html /puppy-yoga.html 301\n/puppy-yoga-sussex /puppy-yoga.html 301\n/puppy-therapy-for-workplaces-sussex.html /puppy-therapy-for-workplaces.html 301\n/puppy-therapy-for-workplaces-sussex /puppy-therapy-for-workplaces.html 301\n")
+write("_redirects", "/events/* /whats-on.html 301\n/puppy-yoga-sussex.html /puppy-yoga.html 301\n/puppy-yoga-sussex /puppy-yoga.html 301\n/puppy-therapy-for-workplaces-sussex.html /puppy-therapy-for-workplaces.html 301\n/puppy-therapy-for-workplaces-sussex /puppy-therapy-for-workplaces.html 301\n")
 EXTRA_URLS = ["whats-on.html", "puppy-yoga.html", "puppy-therapy-for-workplaces.html"] + [f"puppy-yoga/{c}.html" for c in live_cities] + [f"events/{x['slug']}.html" for x in live]
 
 # ---------- sitemap, robots ----------
-urls = ["", "catteries-sussex.html", "dog-kennels-sussex.html"] + list(AREA_PAGE.values()) + ["guides/", "guides/kennel-and-cattery-star-ratings.html", "guides/questions-to-ask-before-booking-kennels.html", "about.html", "list-your-business.html"] + [f"kennels/{p['slug']}.html" for p in P] + EXTRA_URLS
+urls = [("" if u == "index.html" else u.replace("guides/index.html", "guides/")) for u in INDEXED if u not in ("privacy.html", "terms.html", "thanks.html", "404.html")]
 write("sitemap.xml", '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' +
-      "".join(f"<url><loc>{BASE}/{u}</loc><lastmod>2026-12-02</lastmod></url>" for u in urls) + "</urlset>\n")
+      "".join(f"<url><loc>{BASE}/{u}</loc><lastmod>{TODAY.isoformat()}</lastmod></url>" for u in urls) + "</urlset>\n")
 write("robots.txt", f"User-agent: *\nAllow: /\nSitemap: {BASE}/sitemap.xml\n")
-print(f"built: {len(P)} businesses, {len(cats)} cat, {len(dogs)} dog")
+print(f"built: {len(P)} businesses, {len(cats)} cat, {len(dogs)} dog; {len(INDEXED)} indexed pages")

@@ -363,3 +363,19 @@ h1{font-size:clamp(2.4rem,5.4vw,4.2rem);line-height:1.04}
  .xmas .hero-art{padding-bottom:10px}
 }
 @media (min-width:901px){.xmas .licence.tag{left:-30px;bottom:-14px;width:270px}}
+
+/* 2027 refresh: kennel teal on cool paper, marigold kept for stars, a red licence stamp. No snow, no stock photos. */
+:root{--paper:#EDF2F2;--card:#FFFFFF;--ink:#17262A;--ink2:#4A5B5F;--line:#D3DFDF;--mist:#E2EBEB;
+  --green:#0F4C5C;--green-2:#0A3743;--green-soft:#DCEBEC;--gold:#E3A21A;--gold-soft:#FBF0D6;--off:#C9D4D4;--stamp:#B83A2E}
+.hero.night,.lights,.snow,.drift,.hero-drift,.holly{display:none!important}
+.hero-art .hero-pic{display:none}
+.licence{position:relative}
+.licence::after{content:"LICENSED";position:absolute;right:14px;top:12px;font:700 .72rem/1 var(--body);letter-spacing:.16em;color:var(--stamp);border:2px solid var(--stamp);border-radius:4px;padding:5px 7px 4px;transform:rotate(-8deg);opacity:.85}
+.area-facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border:1px solid var(--line);background:var(--card);margin:1.4rem 0 1.6rem}
+.area-facts>div{padding:1rem 1.15rem;border-right:1px solid var(--line)}
+.area-facts>div:last-child{border-right:0}
+.area-facts .k{font-weight:700;font-size:.9rem;color:var(--ink2)}
+.area-facts .v{font-family:var(--display);font-size:1.9rem;line-height:1.1;margin:.3rem 0 .25rem;color:var(--green)}
+.area-facts .s{font-size:.9rem;color:var(--ink2)}
+.stars-table td.n,.stars-table th.n{text-align:right;font-variant-numeric:tabular-nums}
+@media (max-width:760px){.area-facts{grid-template-columns:minmax(0,1fr)}.area-facts>div{border-right:0;border-bottom:1px solid var(--line)}}
