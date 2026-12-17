@@ -165,6 +165,21 @@
    "url": "https://threecounties.co.uk/events/three-counties-champion-dog-show/",
    "src": "organiser",
    "checked": "2026-12-16"
+  },
+  {
+   "slug": "royal-cornwall-show-2027",
+   "title": "Royal Cornwall Show",
+   "start": "2027-06-10",
+   "end": "2027-06-12",
+   "when": "Thu 10 to Sat 12 June 2027",
+   "venue": "Royal Cornwall Events Centre",
+   "town": "Wadebridge",
+   "county": "Cornwall",
+   "kind": "show",
+   "text": "Cornwall's biggest annual event, three days of entertainment, agriculture, shopping and competition. Its dog show runs across all three days, a great place to see many breeds up close and learn about their origins and working traditions.",
+   "url": "https://royalcornwallshow.org/competing/dogs",
+   "src": "organiser",
+   "checked": "2026-12-17"
   }
  ]
 }
