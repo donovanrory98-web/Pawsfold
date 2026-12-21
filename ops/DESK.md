@@ -10,7 +10,7 @@ A) A business confirming or correcting details: reply in thread "Hi [name],\nTha
 B) Only asking if it costs anything: "There's no cost at all, I just want to help people find you." plus a one-line thanks.
 C) Says it added a link: read their page with leadcheck text (ops/WEB.md); if a link to pawsfold.co.uk is there, reply "Thank you so much for adding the link, that's really kind! Best wishes, Rory, Pawsfold". Record under LINKS WON.
 D) Opt-outs: send nothing; record.
-E) Netlify form emails: "business-listing" = NEW SIGN-UPS. "workplace-enquiry" (a company asking about a puppy session) = WORKPLACE ENQUIRIES: never reply and never pass details on until Rory has said "ICO paid"; record organisation, town, date and team size only (never the person's name or email) and create a draft to Rory with first line "[NEEDS RORY: workplace enquiry from <organisation>]".
+E) Netlify form emails: "business-listing" = NEW SIGN-UPS. "workplace-enquiry" (a company asking about a puppy session) = WORKPLACE ENQUIRIES: Rory paid the ICO data protection fee on 21 Dec 2026, so the hold on passing details is over, but each one still goes to Rory first: record organisation, town, date and team size only (never the person's name or email) and create a draft to Rory with first line "[NEEDS RORY: workplace enquiry from <organisation>; ICO paid, OK to pass to a provider?]". Rory chooses the provider.
 F) Anything else (money, premium, advertising, partnerships, calls or visits, complaints, removal or data requests, press, welfare concerns about a provider, anything unclear): draft a reply in thread whose first line is "[NEEDS RORY: reason]".
 
 ## Step 2: outreach (up to today's limit in ops/EMAIL.md)
