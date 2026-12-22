@@ -12,6 +12,8 @@ Every agent that changes this site follows these. They override any older instru
 6. Don't hand-edit generated pages: change the data file or the build script, run the build, check two pages, then push once.
 7. A kennel or cattery's own page is indexed only when data/register.json "enrich" holds facts from the business itself ("says", from its own site or its email). Until then it is built noindex and left out of the sitemap.
 8. Council register pages and the star-ratings-by-council page are built from data/register.json. When you re-check a council's register, update the places and that council's "checked" date, then rebuild.
+9. REGISTERS (22 Dec 2026): 20 council areas now. When adding a council, set "scope": "kc" if only kennels, catteries and commercial day care are listed (home boarders left out), and add only licences that haven't expired. Never list "private boarder" rows or a person's own name. The area page, home directory and ratings table build themselves.
+10. ONE ADDRESS PER PAGE: tools/clean_urls.py runs last on deploy. In emails use the address without .html.
 
 These apply to every agent working on Pawsfold (https://www.pawsfold.co.uk). Rory wrote or approved each one.
 
