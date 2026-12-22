@@ -384,3 +384,4 @@ h1{font-size:clamp(2.4rem,5.4vw,4.2rem);line-height:1.04}
 
 .ticks.plain{columns:1;max-width:80ch}.ticks.plain li{line-height:1.6}#which{max-width:80ch}#which h3{margin-top:1.6rem}
 #which>p{margin:.9rem 0}
+.area-dir{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:26px 36px;margin-top:1.4rem}.area-dir h3{font-size:1.15rem;margin:0 0 .5rem}.area-dir ul{list-style:none;padding:0;margin:0}.area-dir li{padding:.6rem 0;border-top:1px solid var(--line)}.area-dir a{font-weight:700}.area-dir span{display:block;font-size:.92rem;opacity:.8}

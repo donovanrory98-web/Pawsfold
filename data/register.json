@@ -23,7 +23,9 @@
    "name": "Canterbury City Council",
    "area": "Canterbury",
    "url": "https://www.canterbury.gov.uk/licences-and-permissions/animal-licences/licensed-animal-boarding-businesses",
-   "stars_published": true
+   "stars_published": true,
+   "checked": "22 December 2026",
+   "scope": "kc"
   },
   "winchester": {
    "name": "Winchester City Council",
@@ -38,6 +40,118 @@
    "url": "https://www.runnymede.gov.uk/directory/15/public-register-animal-activities-licensing",
    "stars_published": true,
    "checked": "16 December 2026"
+  },
+  "south-derbyshire": {
+   "name": "South Derbyshire District Council",
+   "area": "South Derbyshire",
+   "url": "https://www.southderbyshire.gov.uk/assets/attach/16447/Animal-Licensing-Public-Register-21.07.2026.pdf",
+   "stars_published": true,
+   "checked": "22 December 2026",
+   "scope": "kc"
+  },
+  "sevenoaks": {
+   "name": "Sevenoaks District Council",
+   "area": "Sevenoaks District",
+   "url": "https://www.sevenoaks.gov.uk/download/downloads/id/3792/animal_licence_star_rating.pdf",
+   "stars_published": true,
+   "checked": "22 December 2026",
+   "scope": "kc"
+  },
+  "york": {
+   "name": "City of York Council",
+   "area": "York",
+   "url": "https://www.york.gov.uk/AnimalActivityLicenceRegister",
+   "stars_published": true,
+   "checked": "22 December 2026",
+   "scope": "kc"
+  },
+  "west-suffolk": {
+   "name": "West Suffolk Council",
+   "area": "West Suffolk",
+   "url": "https://www.westsuffolk.gov.uk/Business/Licensing-and-regulation/Licensing/animal-licence-register-boarding-for-cats.cfm",
+   "stars_published": true,
+   "checked": "22 December 2026",
+   "scope": "kc"
+  },
+  "mid-suffolk": {
+   "name": "Mid Suffolk District Council",
+   "area": "Mid Suffolk",
+   "url": "https://www.midsuffolk.gov.uk/animal-licence-register",
+   "stars_published": true,
+   "checked": "22 December 2026",
+   "scope": "kc"
+  },
+  "babergh": {
+   "name": "Babergh District Council",
+   "area": "Babergh",
+   "url": "https://www.babergh.gov.uk/animal-licence-register",
+   "stars_published": true,
+   "checked": "22 December 2026",
+   "scope": "kc"
+  },
+  "west-norfolk": {
+   "name": "Borough Council of King's Lynn and West Norfolk",
+   "area": "West Norfolk",
+   "url": "https://www.west-norfolk.gov.uk/download/downloads/id/9542/animal_welfare_licences_public_register.pdf",
+   "stars_published": true,
+   "checked": "22 December 2026",
+   "scope": "kc"
+  },
+  "kirklees": {
+   "name": "Kirklees Council",
+   "area": "Kirklees",
+   "url": "https://www.kirklees.gov.uk/beta/licensing/pdf/list-of-licensed-star-rated-establishments.pdf",
+   "stars_published": true,
+   "checked": "22 December 2026",
+   "scope": "kc"
+  },
+  "lancaster": {
+   "name": "Lancaster City Council",
+   "area": "Lancaster and Morecambe",
+   "url": "https://www.lancaster.gov.uk/environmental-health/dog-warden-service/animal-licences",
+   "stars_published": true,
+   "checked": "22 December 2026",
+   "scope": "kc"
+  },
+  "dover": {
+   "name": "Dover District Council",
+   "area": "Dover District",
+   "url": "https://www.dover.gov.uk/Business/Licensing/Animal-Welfare/Animal-Activity-Register.aspx",
+   "stars_published": true,
+   "checked": "22 December 2026",
+   "scope": "kc"
+  },
+  "spelthorne": {
+   "name": "Spelthorne Borough Council",
+   "area": "Spelthorne",
+   "url": "https://www.spelthorne.gov.uk/animal",
+   "stars_published": true,
+   "checked": "22 December 2026",
+   "scope": "kc"
+  },
+  "bolton": {
+   "name": "Bolton Council",
+   "area": "Bolton",
+   "url": "https://bolton.gov.uk/business-licenses/registered-animal-licence-holders",
+   "stars_published": true,
+   "checked": "22 December 2026",
+   "scope": "kc"
+  },
+  "newcastle-under-lyme": {
+   "name": "Newcastle-under-Lyme Borough Council",
+   "area": "Newcastle-under-Lyme",
+   "url": "https://www.newcastle-staffs.gov.uk/animal-activity-licences/animal-activity-licences-issued/3",
+   "stars_published": true,
+   "checked": "22 December 2026",
+   "scope": "kc"
+  },
+  "stroud": {
+   "name": "Stroud District Council",
+   "area": "Stroud District",
+   "url": "https://www.stroud.gov.uk/business/licensing-permits/animal-licences/list-of-licensed-establishments/",
+   "stars_published": true,
+   "checked": "22 December 2026",
+   "scope": "asked"
   }
  },
  "places": [
@@ -341,13 +455,6 @@
    "brighton-hove",
    null,
    5
-  ],
-  [
-   "Hilltops Cattery LTD",
-   "cats",
-   "canterbury",
-   "",
-   3
   ],
   [
    "Anthill Cattery",
@@ -872,6 +979,1049 @@
    "dogs",
    "runnymede",
    "Addlestone",
+   3
+  ],
+  [
+   "Daisy Brook Kennels",
+   "dogs",
+   "south-derbyshire",
+   "Stanton",
+   5
+  ],
+  [
+   "Buddy's",
+   "dogs",
+   "south-derbyshire",
+   "Catton",
+   5
+  ],
+  [
+   "Crowfoot Kennels",
+   "dogs",
+   "south-derbyshire",
+   "Church Broughton",
+   5
+  ],
+  [
+   "The K9 Lodge",
+   "dogs",
+   "south-derbyshire",
+   "Egginton",
+   5
+  ],
+  [
+   "Buckingham & Bishop",
+   "dogs",
+   "south-derbyshire",
+   "Ingleby",
+   2
+  ],
+  [
+   "Park Farm Cattery",
+   "cats",
+   "south-derbyshire",
+   "Swadlincote",
+   3
+  ],
+  [
+   "Appycats Boarding Cattery",
+   "cats",
+   "south-derbyshire",
+   "Stanton",
+   3
+  ],
+  [
+   "Springfield Cattery Ltd",
+   "cats",
+   "south-derbyshire",
+   "Aston on Trent",
+   5
+  ],
+  [
+   "Aston Cattery",
+   "cats",
+   "south-derbyshire",
+   "Aston on Trent",
+   4
+  ],
+  [
+   "Longcroft Boarding Kennels and Cattery",
+   "both",
+   "south-derbyshire",
+   "Mickleover",
+   3
+  ],
+  [
+   "Conifers Kennels and Cattery",
+   "both",
+   "south-derbyshire",
+   "Weston on Trent",
+   5
+  ],
+  [
+   "Westmead Kennels and Cattery",
+   "both",
+   "south-derbyshire",
+   "Etwall",
+   3
+  ],
+  [
+   "Homefields Kennels and Cattery",
+   "both",
+   "south-derbyshire",
+   "Barrow on Trent",
+   3
+  ],
+  [
+   "Coppice Kennels and Cattery",
+   "both",
+   "south-derbyshire",
+   "Melbourne",
+   3
+  ],
+  [
+   "Heartland Kennels, Cattery and Grooming",
+   "both",
+   "south-derbyshire",
+   "Shardlow",
+   5
+  ],
+  [
+   "Canada Farm Kennels",
+   "both",
+   "sevenoaks",
+   "South Darenth",
+   5
+  ],
+  [
+   "Purrfick Cattery",
+   "cats",
+   "sevenoaks",
+   "Fordcombe",
+   2
+  ],
+  [
+   "Gables Kennels & Cattery",
+   "both",
+   "sevenoaks",
+   "Crockenhill",
+   5
+  ],
+  [
+   "The Ark Cattery",
+   "cats",
+   "sevenoaks",
+   "Swanley",
+   5
+  ],
+  [
+   "Beeches Farm Kennels",
+   "dogs",
+   "sevenoaks",
+   "South Darenth",
+   5
+  ],
+  [
+   "Bed and Biscuits",
+   "dogs",
+   "sevenoaks",
+   "Crockenhill",
+   5
+  ],
+  [
+   "Bowens Farm",
+   "dogs",
+   "sevenoaks",
+   "Penshurst",
+   3
+  ],
+  [
+   "Otford Boarding Kennels",
+   "dogs",
+   "sevenoaks",
+   "Otford",
+   3
+  ],
+  [
+   "Four Legged Friends",
+   "dogs",
+   "sevenoaks",
+   "Hextable",
+   4
+  ],
+  [
+   "Rose Cottage Farm Kennels and Cattery",
+   "both",
+   "york",
+   "Haxby",
+   4
+  ],
+  [
+   "Earswick Cattery",
+   "cats",
+   "york",
+   "Earswick",
+   3
+  ],
+  [
+   "Askham Bryan Boarding Kennel",
+   "dogs",
+   "york",
+   "Askham Bryan",
+   5
+  ],
+  [
+   "Church Farm Boarding Kennels and Cattery",
+   "both",
+   "west-suffolk",
+   null,
+   5
+  ],
+  [
+   "Fiveways Kennels",
+   "dogs",
+   "west-suffolk",
+   null,
+   5
+  ],
+  [
+   "Hanchett Hall Kennels and Cattery",
+   "both",
+   "west-suffolk",
+   null,
+   5
+  ],
+  [
+   "Ixworth Country Kennels",
+   "dogs",
+   "west-suffolk",
+   null,
+   5
+  ],
+  [
+   "Lindcoly Kennels and Cattery",
+   "both",
+   "west-suffolk",
+   null,
+   3
+  ],
+  [
+   "Pine Farm Kennels",
+   "both",
+   "west-suffolk",
+   null,
+   3
+  ],
+  [
+   "Water Hall Kennels and Cattery",
+   "both",
+   "west-suffolk",
+   null,
+   3
+  ],
+  [
+   "Haven Farm Cattery",
+   "cats",
+   "west-suffolk",
+   null,
+   5
+  ],
+  [
+   "Hocus Pocus Cat Hotel",
+   "cats",
+   "west-suffolk",
+   null,
+   5
+  ],
+  [
+   "Old School Cattery",
+   "cats",
+   "west-suffolk",
+   null,
+   3
+  ],
+  [
+   "Willowbank Cattery",
+   "cats",
+   "west-suffolk",
+   null,
+   5
+  ],
+  [
+   "Goldbrook Boarding Kennels & Cattery",
+   "both",
+   "mid-suffolk",
+   "Hoxne",
+   5
+  ],
+  [
+   "Longcroft Luxury Cat Hotel Ipswich",
+   "cats",
+   "mid-suffolk",
+   "Creeting St Peter",
+   5
+  ],
+  [
+   "The Mill House Cattery Ltd",
+   "cats",
+   "mid-suffolk",
+   "Great Finborough",
+   3
+  ],
+  [
+   "Woodlands Cattery",
+   "cats",
+   "mid-suffolk",
+   "Ashfield cum Thorpe",
+   1
+  ],
+  [
+   "Wortham Boarding Kennels & Cattery",
+   "both",
+   "mid-suffolk",
+   "Wortham",
+   5
+  ],
+  [
+   "Acorn Kennels",
+   "dogs",
+   "mid-suffolk",
+   "Mendlesham",
+   3
+  ],
+  [
+   "Boundary Kennels",
+   "dogs",
+   "mid-suffolk",
+   "Winston",
+   3
+  ],
+  [
+   "West End Farm Kennels",
+   "dogs",
+   "mid-suffolk",
+   "Buxhall",
+   3
+  ],
+  [
+   "Acorn Cattery",
+   "cats",
+   "babergh",
+   "Copdock",
+   3
+  ],
+  [
+   "April Cottage Cattery",
+   "cats",
+   "babergh",
+   "Milden",
+   3
+  ],
+  [
+   "Bourne Hill Boarding Kennels & Cattery",
+   "both",
+   "babergh",
+   "Wherstead",
+   3
+  ],
+  [
+   "Clay Hill Cattery",
+   "cats",
+   "babergh",
+   "Wattisham",
+   5
+  ],
+  [
+   "Copdock Kennels & Cattery",
+   "both",
+   "babergh",
+   "Copdock",
+   3
+  ],
+  [
+   "Ovens Green Kennels & Cattery",
+   "both",
+   "babergh",
+   "Acton",
+   5
+  ],
+  [
+   "Brookfield Place Kennels",
+   "dogs",
+   "babergh",
+   "Glemsford",
+   3
+  ],
+  [
+   "Harvest Kennels",
+   "dogs",
+   "babergh",
+   "Hadleigh",
+   3
+  ],
+  [
+   "Waterlow Farm Boarding Kennels",
+   "dogs",
+   "west-norfolk",
+   "Terrington",
+   5
+  ],
+  [
+   "Cherries Cattery",
+   "cats",
+   "west-norfolk",
+   "Emneth and Outwell",
+   5
+  ],
+  [
+   "Winterbrooke Boarding Kennels",
+   "dogs",
+   "west-norfolk",
+   "Feltwell",
+   3
+  ],
+  [
+   "Badgers Cattery and Grooming Parlour",
+   "cats",
+   "west-norfolk",
+   "Walsoken, West Walton and Walpole",
+   5
+  ],
+  [
+   "Country Retreat Cattery",
+   "cats",
+   "west-norfolk",
+   "Feltwell",
+   3
+  ],
+  [
+   "Denver Kennels",
+   "dogs",
+   "west-norfolk",
+   "Denver",
+   5
+  ],
+  [
+   "Torriden Lodge Cat Hotel",
+   "cats",
+   "west-norfolk",
+   "Methwold",
+   5
+  ],
+  [
+   "Loyalty Boarding Kennels",
+   "dogs",
+   "west-norfolk",
+   "Tilney and Wiggenhall",
+   3
+  ],
+  [
+   "Rayvonley",
+   "dogs",
+   "west-norfolk",
+   "Tilney and Wiggenhall",
+   3
+  ],
+  [
+   "Marshland Ragdolls and Cattery",
+   "cats",
+   "west-norfolk",
+   "Tilney and Wiggenhall",
+   2
+  ],
+  [
+   "Dogotel",
+   "both",
+   "west-norfolk",
+   "Massingham and Castle Acre",
+   5
+  ],
+  [
+   "Pleasant Cottage Boarding Kennels",
+   "both",
+   "west-norfolk",
+   "Upwell and Delph",
+   3
+  ],
+  [
+   "Longcroft Upwell",
+   "cats",
+   "west-norfolk",
+   "Upwell and Delph",
+   2
+  ],
+  [
+   "Ali Cats Cattery",
+   "cats",
+   "west-norfolk",
+   "Upwell and Delph",
+   3
+  ],
+  [
+   "The Cats Whiskers",
+   "cats",
+   "west-norfolk",
+   "Denver",
+   2
+  ],
+  [
+   "Peacehaven Boarding Kennels",
+   "dogs",
+   "west-norfolk",
+   "Tilney and Wiggenhall",
+   3
+  ],
+  [
+   "Home from Holmes Canine Boarders",
+   "dogs",
+   "kirklees",
+   "Cumberworth",
+   5
+  ],
+  [
+   "Glambullz Boarding",
+   "dogs",
+   "kirklees",
+   "Meltham",
+   3
+  ],
+  [
+   "Manor House Boarding Kennels",
+   "dogs",
+   "kirklees",
+   "Denby Dale",
+   3
+  ],
+  [
+   "New Rose Dog Training Ltd",
+   "dogs",
+   "kirklees",
+   "Cleckheaton",
+   3
+  ],
+  [
+   "Dearne House Cattery",
+   "cats",
+   "kirklees",
+   "Cumberworth",
+   5
+  ],
+  [
+   "The Ings Luxury Cat Hotel",
+   "cats",
+   "kirklees",
+   "Dewsbury",
+   5
+  ],
+  [
+   "Warren House Cattery",
+   "cats",
+   "kirklees",
+   "Birchencliffe",
+   5
+  ],
+  [
+   "Acer Lodge Cattery",
+   "cats",
+   "kirklees",
+   "Gomersal",
+   5
+  ],
+  [
+   "The Old Mistal Cattery",
+   "cats",
+   "kirklees",
+   "Holmfirth",
+   5
+  ],
+  [
+   "Glenbeets Cattery",
+   "cats",
+   "kirklees",
+   "Dewsbury",
+   5
+  ],
+  [
+   "Cats & Co",
+   "cats",
+   "kirklees",
+   "Holmfirth",
+   3
+  ],
+  [
+   "Combs Cattery",
+   "cats",
+   "kirklees",
+   "Dewsbury",
+   3
+  ],
+  [
+   "The Gables Cattery",
+   "cats",
+   "kirklees",
+   "Batley",
+   3
+  ],
+  [
+   "Andilees Boarding Cattery",
+   "cats",
+   "kirklees",
+   "Cleckheaton",
+   3
+  ],
+  [
+   "Tall Poppies Cattery",
+   "cats",
+   "kirklees",
+   "Flockton",
+   3
+  ],
+  [
+   "Arrunden Kennels & Cattery",
+   "both",
+   "kirklees",
+   "Holmfirth",
+   5
+  ],
+  [
+   "Scammonden Boarding Kennels & Cattery",
+   "both",
+   "kirklees",
+   "Scammonden",
+   3
+  ],
+  [
+   "Walkies & Purrfect Mews Cat Hotel",
+   "both",
+   "kirklees",
+   "Holmfirth",
+   5
+  ],
+  [
+   "Paws & Pals",
+   "dogs",
+   "kirklees",
+   "Crosland Moor",
+   5
+  ],
+  [
+   "Happy Hounds Huddersfield",
+   "dogs",
+   "kirklees",
+   "Scissett",
+   5
+  ],
+  [
+   "The Doggo's Daycare & Salon",
+   "dogs",
+   "kirklees",
+   "Batley",
+   5
+  ],
+  [
+   "Green Bank Farm Kennels & Cattery",
+   "dogs",
+   "lancaster",
+   "Warton",
+   5
+  ],
+  [
+   "Hest Bank Cattery",
+   "cats",
+   "lancaster",
+   "Hest Bank",
+   5
+  ],
+  [
+   "Hest Bank Kennels",
+   "dogs",
+   "lancaster",
+   "Hest Bank",
+   3
+  ],
+  [
+   "Moss Side Boarding Kennels",
+   "dogs",
+   "lancaster",
+   "Cockerham",
+   3
+  ],
+  [
+   "Sulby Tate Kennels & Cattery",
+   "both",
+   "lancaster",
+   "Middleton",
+   5
+  ],
+  [
+   "The Cats Pyjamas",
+   "cats",
+   "lancaster",
+   "Carnforth",
+   5
+  ],
+  [
+   "The Cattery at Cotestones",
+   "cats",
+   "lancaster",
+   "Warton",
+   5
+  ],
+  [
+   "Canine Capers",
+   "dogs",
+   "lancaster",
+   "Scotforth",
+   5
+  ],
+  [
+   "A&T Trained Dogs Day Care",
+   "dogs",
+   "lancaster",
+   "Ashton",
+   5
+  ],
+  [
+   "Frandham Farm Boarding Kennels",
+   "both",
+   "dover",
+   null,
+   3
+  ],
+  [
+   "Animal Inn",
+   "both",
+   "dover",
+   null,
+   3
+  ],
+  [
+   "Hearts Delight Kennels",
+   "dogs",
+   "dover",
+   null,
+   3
+  ],
+  [
+   "Rosedale Kennels",
+   "dogs",
+   "dover",
+   null,
+   5
+  ],
+  [
+   "Rosie's Retreat",
+   "dogs",
+   "dover",
+   null,
+   5
+  ],
+  [
+   "Paws by the Coast",
+   "cats",
+   "dover",
+   null,
+   3
+  ],
+  [
+   "The Cats Whiskers",
+   "cats",
+   "dover",
+   null,
+   5
+  ],
+  [
+   "Eastling Cattery",
+   "cats",
+   "dover",
+   null,
+   3
+  ],
+  [
+   "Cosy Cats",
+   "cats",
+   "dover",
+   null,
+   3
+  ],
+  [
+   "Tam's Doggy Day Care",
+   "dogs",
+   "dover",
+   null,
+   5
+  ],
+  [
+   "Splash Meadow Cattery",
+   "cats",
+   "spelthorne",
+   "Shepperton",
+   3
+  ],
+  [
+   "Paws Boarding Cattery",
+   "cats",
+   "spelthorne",
+   null,
+   1
+  ],
+  [
+   "Appletree Cattery",
+   "cats",
+   "spelthorne",
+   "Sunbury",
+   5
+  ],
+  [
+   "Imberpark Kennels & Cattery",
+   "both",
+   "spelthorne",
+   "Shepperton",
+   5
+  ],
+  [
+   "The Willows Cattery Staines",
+   "cats",
+   "spelthorne",
+   "Staines",
+   5
+  ],
+  [
+   "Ashview Cattery",
+   "cats",
+   "spelthorne",
+   "Ashford",
+   5
+  ],
+  [
+   "Pawpect Companions",
+   "dogs",
+   "spelthorne",
+   "Shepperton",
+   5
+  ],
+  [
+   "Brook Farm Cattery",
+   "cats",
+   "bolton",
+   null,
+   5
+  ],
+  [
+   "Copper Beech Boarding Kennels",
+   "dogs",
+   "bolton",
+   null,
+   3
+  ],
+  [
+   "Kearsley Boarding Kennels",
+   "dogs",
+   "bolton",
+   "Kearsley",
+   3
+  ],
+  [
+   "Little Lever Cattery",
+   "cats",
+   "bolton",
+   "Little Lever",
+   5
+  ],
+  [
+   "Moss Hall Farm Cattery",
+   "cats",
+   "bolton",
+   null,
+   5
+  ],
+  [
+   "Mosstop Dog Boarding",
+   "dogs",
+   "bolton",
+   null,
+   5
+  ],
+  [
+   "The Cats Other Mother",
+   "cats",
+   "bolton",
+   null,
+   5
+  ],
+  [
+   "The Mews Cat Hotel",
+   "cats",
+   "bolton",
+   null,
+   3
+  ],
+  [
+   "Keele Cattery",
+   "cats",
+   "newcastle-under-lyme",
+   "Keele",
+   3
+  ],
+  [
+   "Laurels Cattery",
+   "cats",
+   "newcastle-under-lyme",
+   "Madeley",
+   1
+  ],
+  [
+   "Debs' Cats Pyjamas Ltd",
+   "cats",
+   "newcastle-under-lyme",
+   "Harriseahead",
+   3
+  ],
+  [
+   "Eardley Hall Kennels",
+   "dogs",
+   "newcastle-under-lyme",
+   "Bignall End",
+   3
+  ],
+  [
+   "Ranworth Lodge Kennels",
+   "dogs",
+   "newcastle-under-lyme",
+   "Loggerheads",
+   5
+  ],
+  [
+   "Audley Lodge Boarding Kennels",
+   "dogs",
+   "newcastle-under-lyme",
+   "Audley",
+   5
+  ],
+  [
+   "Monkey Tree Kennels",
+   "dogs",
+   "newcastle-under-lyme",
+   "Madeley",
+   3
+  ],
+  [
+   "Bassett Court Kennels",
+   "dogs",
+   "stroud",
+   "North Nibley",
+   4
+  ],
+  [
+   "Brookfield Kennels and Cattery",
+   "both",
+   "stroud",
+   "Elmore",
+   4
+  ],
+  [
+   "Cress Green Cattery",
+   "cats",
+   "stroud",
+   "Eastington",
+   3
+  ],
+  [
+   "Elmview Boarding Kennels",
+   "dogs",
+   "stroud",
+   "Cambridge, near Slimbridge",
+   3
+  ],
+  [
+   "Hydegate Pet Resort Ltd",
+   "both",
+   "stroud",
+   "Uley",
+   3
+  ],
+  [
+   "Katkinz Cattery",
+   "cats",
+   "stroud",
+   "Upton St Leonards",
+   5
+  ],
+  [
+   "Quarhouse Cattery & Dog Services",
+   "both",
+   "stroud",
+   "Brimscombe",
+   3
+  ],
+  [
+   "Skaiteshill Kennels (Cotswolds) Ltd",
+   "dogs",
+   "stroud",
+   null,
+   3
+  ],
+  [
+   "Teckels Rehoming & Boarding",
+   "dogs",
+   "stroud",
+   "Whitminster",
+   3
+  ],
+  [
+   "Hilltops Cattery LTD",
+   "cats",
+   "canterbury",
+   null,
+   3
+  ],
+  [
+   "Penny Lane Cattery",
+   "cats",
+   "canterbury",
+   null,
+   3
+  ],
+  [
+   "Pilgrims Lane Cattery",
+   "cats",
+   "canterbury",
+   null,
+   3
+  ],
+  [
+   "Rainbows End Boarding Cattery",
+   "cats",
+   "canterbury",
+   null,
+   3
+  ],
+  [
+   "The Cattery",
+   "cats",
+   "canterbury",
+   null,
+   3
+  ],
+  [
+   "Whiskers in the Wild",
+   "cats",
+   "canterbury",
+   null,
+   2
+  ],
+  [
+   "Kylemore Kennels",
+   "dogs",
+   "canterbury",
+   null,
+   3
+  ],
+  [
+   "Pet Lodge Boarding Kennels",
+   "dogs",
+   "canterbury",
+   null,
    3
   ]
  ],
