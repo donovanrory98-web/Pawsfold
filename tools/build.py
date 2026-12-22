@@ -92,7 +92,7 @@ def page(path, title, desc, body, ld=None, h1_crumbs=None, index=True):
 {DRIFT}<footer class="foot"><div class="wrap foot-in">
 <div><a class="logo" href="{up or './'}">Pawsfold</a><p>An independent UK guide to licensed kennels, catteries, puppy yoga and dog events, starting with council licence registers across the South East. Every business here is on its council's licence register, and every entry carries the date we checked it.</p></div>
 <div><h2>Find</h2><ul><li><a href="{up}catteries-sussex.html">Licensed catteries</a></li><li><a href="{up}dog-kennels-sussex.html">Licensed dog kennels</a></li><li><a href="{up}kennel-cattery-star-ratings-by-council.html">Star ratings by council</a></li>{"".join(f'<li><a href="{up}{AREA_PAGE[k]}">{e(C[k]["area"])}</a></li>' for k in AREA_PAGE)}</ul></div>
-<div><h2>Guides</h2><ul><li><a href="{up}guides/kennel-and-cattery-star-ratings.html">What the star ratings mean</a></li><li><a href="{up}guides/questions-to-ask-before-booking-kennels.html">Questions to ask before you book</a></li><li><a href="{up}whats-on.html">Dog events in the UK</a></li><li><a href="{up}puppy-yoga.html">Puppy yoga in the UK</a></li><li><a href="{up}puppy-therapy-for-workplaces.html">Puppy therapy for workplaces</a></li></ul></div>
+<div><h2>Guides</h2><ul><li><a href="{up}guides/kennel-and-cattery-star-ratings.html">What the star ratings mean</a></li><li><a href="{up}guides/questions-to-ask-before-booking-kennels.html">Questions to ask before you book</a></li><li><a href="{up}guides/kennels-or-home-boarding.html">Kennels or home boarding?</a></li><li><a href="{up}whats-on.html">Dog events in the UK</a></li><li><a href="{up}puppy-yoga.html">Puppy yoga in the UK</a></li><li><a href="{up}puppy-therapy-for-workplaces.html">Puppy therapy for workplaces</a></li></ul></div>
 <div><h2>Pawsfold</h2><ul><li><a href="{up}about.html">How we check</a></li><li><a href="{up}list-your-business.html">List your business, free</a></li><li><a href="{up}privacy.html">Privacy notice</a></li><li><a href="{up}terms.html">Terms of use</a></li></ul></div>
 </div><div class="wrap foot-base"><span>© 2026 Pawsfold</span><span>Licence registers checked {CHECKED}</span></div></footer>
 <script src="{up}assets/site.js" defer></script>
@@ -241,20 +241,33 @@ write("index.html", page("index.html", "Licensed Kennels, Catteries & Puppy Yoga
       home, [{"@context": "https://schema.org", "@type": "WebSite", "name": "Pawsfold", "url": BASE + "/"}, faq_ld(QUESTIONS)]))
 
 # ---------- listing pages ----------
-def list_page(path, title, desc, h1, intro, items, crumbs, show_filter=True, photo=None, extra=""):
+def list_page(path, title, desc, h1, intro, items, crumbs, show_filter=True, photo=None, extra="", after=""):
     photo = None
     body = (f'<div class="wrap"><nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="./">Home</a></li><li aria-current="page">{e(crumbs)}</li></ol></nav>' +
-            (f'<header class="page-head with-photo"><div><h1>{e(h1)}</h1><p class="lede">{intro}</p></div><figure>{uimg(photo, 800, 560, False, "(max-width: 860px) 100vw, 40vw")}<small>{ucredit(photo)}</small></figure></header>' if photo else f'<header class="page-head"><h1>{e(h1)}</h1><p class="lede">{intro}</p></header>') + extra + f'{listing(items, "", show_filter)}'
+            (f'<header class="page-head with-photo"><div><h1>{e(h1)}</h1><p class="lede">{intro}</p></div><figure>{uimg(photo, 800, 560, False, "(max-width: 860px) 100vw, 40vw")}<small>{ucredit(photo)}</small></figure></header>' if photo else f'<header class="page-head"><h1>{e(h1)}</h1><p class="lede">{intro}</p></header>') + extra + f'{listing(items, "", show_filter)}{after}'
             f'<aside class="aside"><h2>Before you book</h2><ul>{"".join(f"<li><b>{e(q)}</b> {e(a)}</li>" for q, a in QUESTIONS[:3])}</ul>'
             f'<p><a class="textlink" href="guides/questions-to-ask-before-booking-kennels.html">All the questions to ask</a></p></aside></div>')
     write(path, page(path, title, desc, body, [itemlist(items, h1)]))
 
-list_page("catteries-sussex.html", f"Licensed Catteries in the South East: {len(cats)} Checked | Pawsfold",
-          f"{len(cats)} licensed catteries in the South East, each checked against its council's licence register, with star ratings where published.",
-          "Licensed catteries in the South East", f"{len(cats)} catteries and cat boarders, each on its council's licence register. We show the star rating wherever the council publishes it.", cats, "Catteries", False, "cat2")
-list_page("dog-kennels-sussex.html", f"Licensed Dog Kennels in the South East: {len(dogs)} Checked | Pawsfold",
-          f"{len(dogs)} licensed dog kennels and dog boarders in the South East, checked against council licence registers, with star ratings where published.",
-          "Licensed dog kennels and dog boarding in the South East", f"{len(dogs)} kennels and dog boarders, each on its council's licence register. We show the star rating wherever the council publishes it.", dogs, "Dog kennels", False, "dog2")
+def names(xs, up=""):
+    a = [f'<a href="{up}kennels/{p["slug"]}.html">{e(p["name"])}</a>' for p in sorted(xs, key=lambda p: p["name"])]
+    return a[0] if len(a) == 1 else ", ".join(a[:-1]) + " and " + a[-1]
+def which(items, where):
+    """'Which one should you choose?': built only from the register and what each business says on its own site."""
+    d5 = [p for p in items if p["stars"] == 5 and p["kind"] in ("dogs", "both")]; c5 = [p for p in items if p["stars"] == 5 and p["kind"] in ("cats", "both")]
+    d4 = [p for p in items if p["stars"] == 4 and p["kind"] in ("dogs", "both")]; both = [p for p in items if p["kind"] == "both"]; said = [p for p in items if p.get("says")]
+    low = [p for p in items if p["stars"] in (1, 2)]
+    li = []
+    if d5: li.append(f"<li><b>For a dog, start with the five-star places.</b> {names(d5)}. Five stars means the inspector found higher standards and a good record.</li>")
+    if d4: li.append(f"<li><b>Four stars is still above the minimum.</b> {names(d4)}. The higher standards are met; the business just doesn't have the lowest risk score yet, which is common for newer ones.</li>")
+    if c5: li.append(f"<li><b>For a cat, the five-star choices:</b> {names(c5)}.</li>")
+    if both: li.append(f"<li><b>If you have a cat and a dog,</b> one drop-off is easier: {names(both)} {'is' if len(both) == 1 else 'are'} licensed for both. Ask how far apart they're kept.</li>")
+    if low: li.append(f"<li><b>Rated one or two stars:</b> {len(low)} here. Two stars can simply mean a new business. One star means the inspector found minor failings, so ask what they were and what has changed.</li>")
+    if not any(p["stars"] for p in items): li.append("<li><b>Ask for the rating.</b> The council doesn't put star ratings on its public list, but every licence has one printed on it, and the licence has to be on display. Anyone proud of theirs will show you.</li>")
+    out = f'<section class="block" id="which"><h2>Which should you choose{where}?</h2><ul class="ticks plain">{"".join(li)}</ul>'
+    if said:
+        out += "<h3>What we know about each one</h3>" + "".join(f'<p><b><a href="kennels/{p["slug"]}.html">{e(p["name"])}</a></b> ({KIND[p["kind"]].lower()}{", " + e(p["place"]) if p["place"] else ""}). {" ".join(e(x).rstrip(".") + "." for x in p["says"])}</p>' for p in sorted(said, key=lambda p: p["name"])) + f'<p class="note">From each business\'s own website, checked {CHECKED}.</p>'
+    return out + '<p>Not sure whether kennels suit your dog at all? Read <a class="textlink" href="guides/kennels-or-home-boarding.html">kennels or home boarding: which is right?</a></p></section>'
 def star_dist(items):
     return Counter(p["stars"] for p in items if p["stars"])
 def area_stats(k, items):
@@ -269,13 +282,19 @@ def area_stats(k, items):
                 f"({100 * five / rated:.0f}%)" + (f", then {rest}." if rest else "."))
     return f'<!--photo:{k}:wide--><p class="area-note">{txt}</p>'
 
+list_page("catteries-sussex.html", f"Licensed Catteries in the South East: {len(cats)} Checked | Pawsfold",
+          f"{len(cats)} licensed catteries in the South East, each checked against its council's licence register, with star ratings where published.",
+          "Licensed catteries in the South East", f"{len(cats)} catteries and cat boarders, each on its council's licence register. We show the star rating wherever the council publishes it.", cats, "Catteries", False, "cat2", after=which(cats, " for your cat"))
+list_page("dog-kennels-sussex.html", f"Licensed Dog Kennels in the South East: {len(dogs)} Checked | Pawsfold",
+          f"{len(dogs)} licensed dog kennels and dog boarders in the South East, checked against council licence registers, with star ratings where published.",
+          "Licensed dog kennels and dog boarding in the South East", f"{len(dogs)} kennels and dog boarders, each on its council's licence register. We show the star rating wherever the council publishes it.", dogs, "Dog kennels", False, "dog2", after=which(dogs, " for your dog"))
 for k, path in AREA_PAGE.items():
     items = [p for p in P if p["council"] == k]; a = C[k]["area"]
     note = ("The council publishes star ratings, so they're shown here." if C[k]["stars_published"]
             else "The council's register doesn't publish star ratings yet, so ask each business to show you its licence.")
     list_page(path, f"Kennels & Catteries in {a}: {len(items)} Licensed | Pawsfold",
               f"{len(items)} licensed kennels, catteries and dog boarders in {a}, checked against {C[k]['name']}'s licence register on {CK(k)}.",
-              f"Kennels and catteries in {a}", f"{len(items)} licensed businesses on {e(C[k]['name'])}'s register, checked {CK(k)}. {note}", items, a, extra=area_stats(k, items))
+              f"Kennels and catteries in {a}", f"{len(items)} licensed businesses on {e(C[k]['name'])}'s register, checked {CK(k)}. {note}", items, a, extra=area_stats(k, items), after=which(items, f" in {e(a)}"))
 
 # ---------- star ratings by council (the registers, compared) ----------
 _rows = []; _pub = []; _all_rated = Counter()
@@ -326,15 +345,68 @@ MORE_Q = QUESTIONS + [
  ("Can my pets share?", "Cats from the same home can often share a pen, and some kennels let dogs from one family board together. Ask before you book."),
  ("What if my pet needs medicine?", "Ask whether staff can give tablets or injections, and whether there's a charge."),
 ]
+
+GUIDANCE = "https://www.gov.uk/government/publications/animal-activities-licensing-guidance-for-local-authorities"
+G3 = f"""<div class="wrap prose"><nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="../">Home</a></li><li><a href="index.html">Guides</a></li><li aria-current="page">Kennels or home boarding</li></ol></nav>
+<h1>Kennels, home boarding or a cattery: which is right for your pet?</h1>
+<p class="lede">All three need a council licence in England, but the rules they work to are different. Here is what each has to provide, and which kind of pet tends to suit which.</p>
+<h2>The short answer</h2>
+<ul><li><b>Choose kennels</b> if your dog is used to other dogs nearby, needs secure runs, or you want staff on site and set routines.</li>
+<li><b>Choose home boarding</b> if your dog sleeps in the house, hates being alone or is unsettled by noise. Ask how many other dogs will be there.</li>
+<li><b>Choose a cattery</b> if your cat copes with a new room of its own. A nervous or elderly cat may be happier at home with someone calling in.</li></ul>
+<h2>What the licence makes each one do</h2>
+<div class="table-wrap"><table class="stars-table"><thead><tr><th scope="col">The rule</th><th scope="col">Dog kennels</th><th scope="col">Home boarding</th><th scope="col">Catteries</th></tr></thead><tbody>
+<tr><th scope="row">Animals per member of staff</th><td>25 or fewer; 15 for the higher standard</td><td>10 or fewer; 8 for the higher standard</td><td>25 or fewer; 20 for the higher standard</td></tr>
+<tr><th scope="row">Exercise</th><td>At least one walk a day, or time in a secure open space</td><td>At least one walk a day</td><td>A run at least 1.8m high</td></tr>
+<tr><th scope="row">Exercise for the higher standard</th><td>Two sessions a day, 20 minutes each at least</td><td>Two walks a day, 20 minutes each at least</td><td>Not applicable</td></tr>
+<tr><th scope="row">Warmth where they sleep</th><td>Above 10&deg;C and below 26&deg;C</td><td>Between 10&deg;C and 26&deg;C</td><td>15&deg;C to 26&deg;C, never below 10&deg;C; 18&deg;C for the higher standard</td></tr>
+<tr><th scope="row">Sharing</th><td>Only dogs from the same home, with your written consent</td><td>A room of its own to retreat to, apart from other dogs</td><td>Only cats from the same home, with your written consent</td></tr>
+<tr><th scope="row">Time alone</th><td>Checked at least once between 6pm and 8am for the higher standard</td><td>Not routinely left more than 3 hours in 24</td><td>Checked no more than 3 hours apart from 8am to 6pm</td></tr>
+<tr><th scope="row">Vaccinations</th><td colspan="3">An up-to-date record must be seen for every animal. For dogs, a first course must be finished at least two weeks before the stay. Some places also ask for kennel cough.</td></tr>
+</tbody></table></div>
+<p class="note">From Defra's <a href="{GUIDANCE}" rel="noopener">statutory guidance for councils</a> on kennel, home and cat boarding, read on 22 December 2026. It applies in England.</p>
+<h2>When kennels are the better choice</h2>
+<p>A licensed kennel is built for the job. There must be two secure barriers between a dog and the way out, somewhere to isolate a dog that falls ill, and a sleeping area at least twice the space the dog needs to lie flat. Newer kennels must give at least 1.9 square metres of sleeping space. If your dog is strong, a digger or an escape artist, that matters more than a sofa.</p>
+<p>What to look at on the visit: how noisy it is, whether the bedding is dry, and how long each dog is really out. Four and five-star kennels must plan two sessions of at least 20 minutes a day.</p>
+<h2>When home boarding is the better choice</h2>
+<p>Your dog stays in someone's house, with one carer looking after ten dogs at most. The licence states the maximum number, so ask to see it and count. The carer needs your written consent before your dog is walked with others, fed next to them or shares the garden. Nobody may walk more than six at once.</p>
+<p>Arrange a meeting first, with the household's own dogs there. If children live in the house, tell the carer how your dog is with them.</p>
+<h2>When a cattery is the better choice</h2>
+<p>A licensed cat pen has a sleeping area and a run, at least 1.8 metres high, with solid walls between neighbours so that strangers can't stare or sneeze at each other. Cats from different homes may never share. Staff must seek a vet's advice if a cat hasn't eaten for 48 hours, so tell them what normal looks like for yours.</p>
+<h2>Which star rating should you look for?</h2>
+<p>Three stars or more means the place met every minimum standard with a good record. Four or five means it met the higher standards in the table above. <a href="kennel-and-cattery-star-ratings.html">How the stars are worked out</a>.</p>
+<h2>Questions people ask</h2>
+<h3>Does a home boarder need a licence?</h3><p>Yes, if they do it as a business. The guidance leaves out people whose trading income is below the HMRC trading allowance. The licence holder's name and number must be shown on their website.</p>
+<h3>Can two dogs from the same home share a kennel?</h3><p>Yes, with your written permission, which must also let the staff separate them if they fall out.</p>
+<h3>Will my dog be checked at night?</h3><p>Dogs in four and five-star kennels must be checked at least once overnight, in person or by camera. Elsewhere, ask.</p>
+<p><a href="../dog-kennels-sussex.html">See {len(dogs)} licensed dog boarders</a>, <a href="../catteries-sussex.html">{len(cats)} licensed catteries</a>, or <a href="questions-to-ask-before-booking-kennels.html">the questions to ask on a visit</a>.</p></div>"""
+write("guides/kennels-or-home-boarding.html", page("guides/kennels-or-home-boarding.html",
+      "Kennels or Home Boarding: Which Is Right for Your Dog? | Pawsfold",
+      "Kennels, home boarding or a cattery? What the licence makes each one do on staffing, walks, warmth and vaccinations, and which suits which pet.",
+      G3, [{"@context": "https://schema.org", "@type": "Article", "headline": "Kennels, home boarding or a cattery: which is right for your pet?", "dateModified": "2026-12-22", "author": {"@type": "Organization", "name": "Pawsfold"}}]))
+GOOD = {
+ "Can I see your licence?": "It's on the wall by the entrance, which is where the rules say it must be. They're also required to show the licence holder's name and number on their website.",
+ "Can I look round first?": "Yes, with a time offered this week. Be wary if you're only shown the reception.",
+ "What vaccinations do you need to see?": "They ask for the record itself, not your word. For dogs, a first course has to be finished at least two weeks before the stay.",
+ "How are the animals exercised and checked?": "Real times. Every dog must get at least one walk or time in a secure open space each day. Higher-rated places plan two sessions of 20 minutes or more.",
+ "What happens if my pet is unwell?": "A named vet, a separate place to isolate a sick animal, and a plan for reaching you. For a cat that hasn't eaten in 48 hours, they must seek a vet's advice.",
+ "Can I bring their own food and bedding?": "Yes, labelled. If you bring toys, a cattery must keep them in your cat's pen and give them back.",
+ "Are you insured?": "They name the insurer without having to look it up.",
+ "What are your opening hours for drop-off and collection?": "Written hours, including bank holidays, and what a late collection costs.",
+ "Can my pets share?": "Only if they come from the same home, with your written consent. Animals from different homes should never share a unit.",
+ "What if my pet needs medicine?": "They ask for the dose in writing and tell you who gives it. Acorn Cattery in West Sussex, for example, says it gives medication at no extra charge.",
+}
 G2 = (f'<div class="wrap prose"><nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="../">Home</a></li><li><a href="index.html">Guides</a></li><li aria-current="page">Questions to ask</li></ol></nav>'
       f'<h1>Questions to ask a kennel or cattery before you book</h1><p class="lede">A short visit and a few questions tell you more than any review. Here is what to ask, and why.</p>'
-      + "".join(f"<h2>{e(q)}</h2><p>{e(a)}</p>" for q, a in MORE_Q) +
+      + "".join(f"<h2>{e(q)}</h2><p>{e(a)}</p><p><b>A good answer:</b> {e(GOOD[q])}</p>" for q, a in MORE_Q) +
+      '<h2>Which places can you rule out?</h2><ul><li>No licence on show, or a licence for a different activity from the one you want.</li><li>More animals than the number printed on the licence.</li><li>No interest in your vaccination record.</li><li>You can\'t see where your pet will sleep.</li></ul>'
+      f'<p class="note">The rules quoted here come from Defra\'s <a href="{GUIDANCE}" rel="noopener">statutory guidance for councils</a>, read on 22 December 2026.</p>'
       '<h2>When to book</h2><p>The best kennels and catteries fill up early for Easter, the summer holidays and Christmas. If you know your dates, book a visit as soon as you can.</p></div>')
 write("guides/questions-to-ask-before-booking-kennels.html", page("guides/questions-to-ask-before-booking-kennels.html",
       "10 Questions to Ask a Kennel or Cattery Before You Book | Pawsfold",
       "What to ask a kennel or cattery before you book: the licence, a visit, vaccinations, exercise, vets, food and medicine.", G2, [faq_ld(MORE_Q)]))
 write("guides/index.html", page("guides/index.html", "Guides to Kennels & Catteries | Pawsfold", "Pawsfold's guides to choosing a licensed kennel or cattery.",
-      '<div class="wrap prose"><h1>Guides</h1><ul class="guide-list"><li><a href="kennel-and-cattery-star-ratings.html">Kennel and cattery star ratings, explained</a></li><li><a href="questions-to-ask-before-booking-kennels.html">Questions to ask a kennel or cattery before you book</a></li></ul></div>'))
+      '<div class="wrap prose"><h1>Guides</h1><ul class="guide-list"><li><a href="kennel-and-cattery-star-ratings.html">Kennel and cattery star ratings, explained</a></li><li><a href="questions-to-ask-before-booking-kennels.html">Questions to ask a kennel or cattery before you book</a></li><li><a href="kennels-or-home-boarding.html">Kennels, home boarding or a cattery: which is right?</a></li></ul></div>'))
 
 # ---------- about, business form, privacy, thanks, 404 ----------
 srcs = "".join(f'<li><a href="{e(c["url"])}" rel="noopener">{e(c["name"])}</a></li>' for c in C.values())
