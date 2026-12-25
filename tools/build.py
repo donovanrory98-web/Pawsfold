@@ -225,7 +225,7 @@ home = f"""<section class="hero"><div class="wrap hero-in">
 <p class="hero-jump"><a class="btn primary" href="#register">See all {len(P)} we&rsquo;ve checked</a><a class="textlink" href="guides/questions-to-ask-before-booking-kennels.html">What to ask on a visit</a></p>
 <p class="season"><span>{"Away over Christmas or New Year? The nicest places fill up first, so book a visit soon." if XMAS else "Booking for Easter or the summer holidays? The best places fill first, so visit early."}</span></p>
 </div>
-<div class="hero-art"><!--photo:dog:hero--></div>
+<div class="hero-art"><!--pic:slot--></div>
 </div></section>
 
 {area_dir()}
@@ -290,7 +290,7 @@ def area_stats(k, items):
     sc = c.get("scope")
     what = {"kc": "kennels, catteries and dog day care centres with a current licence", "asked": "kennels and catteries that asked the council to show their details"}.get(sc, "licensed businesses")
     txt = (f"{e(c['name'])}'s register lists {len(items)} {what} (checked {CK(k)}): "
-           f"{dogs} licensed for dogs and {cats} for cats, {both} of them for both. ")
+           f"{dogs} licensed for dogs and {cats} for cats" + (f", {both} of them for both. " if both else ". "))
     if c["stars_published"] and rated:
         five = d.get(5, 0)
         rest = ", ".join(f"{d.get(n, 0)} with {n} star{'s' if n > 1 else ''}" for n in (4, 3, 2, 1) if d.get(n))
@@ -415,7 +415,7 @@ GOOD = {
 }
 G2 = (f'<div class="wrap prose"><nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="../">Home</a></li><li><a href="index.html">Guides</a></li><li aria-current="page">Questions to ask</li></ol></nav>'
       f'<h1>Questions to ask a kennel or cattery before you book</h1><p class="lede">A short visit and a few questions tell you more than any review. Here is what to ask, and why.</p>'
-      + "".join(f"<h2>{e(q)}</h2><p>{e(a)}</p><p><b>A good answer:</b> {e(GOOD[q])}</p>" for q, a in MORE_Q) +
+      + "<!--photo:dog:wide-->" + "".join(f"<h2>{e(q)}</h2><p>{e(a)}</p><p><b>A good answer:</b> {e(GOOD[q])}</p>" for q, a in MORE_Q) +
       '<h2>Which places can you rule out?</h2><ul><li>No licence on show, or a licence for a different activity from the one you want.</li><li>More animals than the number printed on the licence.</li><li>No interest in your vaccination record.</li><li>You can\'t see where your pet will sleep.</li></ul>'
       f'<p class="note">The rules quoted here come from Defra\'s <a href="{GUIDANCE}" rel="noopener">statutory guidance for councils</a>, read on 22 December 2026.</p>'
       '<h2>When to book</h2><p>The best kennels and catteries fill up early for Easter, the summer holidays and Christmas. If you know your dates, book a visit as soon as you can.</p></div>')
