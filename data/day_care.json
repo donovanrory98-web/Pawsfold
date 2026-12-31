@@ -1,0 +1,1106 @@
+{
+ "_note": "What named dog day cares in England charge for one dog for a day, read on each one's own website. Used by daycare() in tools/price_pages.py. full/half = one dog. two = two dogs from one home, full day. from = it goes up with size, days or distance. collection = the price includes picking the dog up. slug = it has a page here because it is on a council register we read. Never estimate: leave a field out.",
+ "checked": "31 December 2026",
+ "places": [
+  {
+   "region": "North West",
+   "name": "Abbeygrove",
+   "where": "Smallwood, Cheshire",
+   "full": 27.0,
+   "url": "https://abbeygrove.co.uk/"
+  },
+  {
+   "region": "North West",
+   "name": "Cheshire School of Dogs",
+   "where": "Crewe",
+   "full": 35.0,
+   "url": "https://www.cheshireschoolofdogs.co.uk/daycare/",
+   "half": 20.0,
+   "note": "£32 a day if you come four days a week"
+  },
+  {
+   "region": "North West",
+   "name": "No More Kennels",
+   "where": "Penketh, near Warrington",
+   "full": 24.0,
+   "url": "https://www.nomorekennels.co.uk/day-care/",
+   "two": 45.0
+  },
+  {
+   "region": "North West",
+   "name": "Doggy Daycare Trafford Park",
+   "where": "Trafford",
+   "full": 35.0,
+   "url": "https://doggydaycaretraffordpark.co.uk/prices-and-services",
+   "half": 25.0,
+   "note": "£140 for Monday to Friday"
+  },
+  {
+   "region": "North West",
+   "name": "The Bark Yard",
+   "where": "Stockport",
+   "full": 30.0,
+   "url": "https://www.thebarkyard.co.uk/services",
+   "half": 22.0
+  },
+  {
+   "region": "North West",
+   "name": "Paws Doggy Day Care",
+   "where": "Leigh",
+   "full": 27.0,
+   "url": "https://pawsleigh.co.uk/pawsleigh",
+   "half": 18.0,
+   "two": 51.0
+  },
+  {
+   "region": "North West",
+   "name": "Woof Club",
+   "where": "High Lane, Stockport",
+   "full": 31.5,
+   "url": "https://www.woofclub.co.uk/",
+   "half": 24.0,
+   "two": 56.0
+  },
+  {
+   "region": "North West",
+   "name": "PawPrints Doggy Day Care",
+   "where": "Manchester",
+   "full": 23.0,
+   "url": "https://www.pawprintsdoggydaycare.co.uk/priceandopeningtimes",
+   "half": 15.0,
+   "two": 40.0,
+   "note": "£105 for five full days"
+  },
+  {
+   "region": "North West",
+   "name": "Happy Dogs Daycare",
+   "where": "Dukinfield",
+   "full": 28.0,
+   "url": "https://happydogs-daycare.com/",
+   "half": 20.0,
+   "two": 48.0
+  },
+  {
+   "region": "North West",
+   "name": "Barkers of Brookhouse",
+   "where": "Stockport",
+   "full": 29.0,
+   "url": "https://barkersofbrookhouse.com/prices",
+   "half": 22.0,
+   "two": 54.0
+  },
+  {
+   "region": "North West",
+   "name": "Rochdale Canine Country Club",
+   "where": "Rochdale",
+   "full": 28.0,
+   "url": "https://www.caninecountryclubuk.co.uk/services/",
+   "half": 16.0,
+   "two": 47.0
+  },
+  {
+   "region": "North West",
+   "name": "Planet Paws",
+   "where": "Bury",
+   "full": 26.4,
+   "url": "https://www.planetpawsbury.com/prices",
+   "half": 18.7,
+   "two": 46.2
+  },
+  {
+   "region": "North West",
+   "name": "The Doodle House",
+   "where": "Manchester",
+   "full": 28.0,
+   "url": "https://thedoodlehouse.site/"
+  },
+  {
+   "region": "North West",
+   "name": "Sully’s Doggy Daycare",
+   "where": "Oldham",
+   "full": 25.0,
+   "url": "https://sullysdoggydaycare.com/prices",
+   "half": 14.0,
+   "two": 35.0
+  },
+  {
+   "region": "North West",
+   "name": "Waggy Warehouse",
+   "where": "Shaw, Oldham",
+   "full": 32.0,
+   "url": "https://waggy-warehouse.co.uk/day-care/",
+   "note": "£300 for ten days"
+  },
+  {
+   "region": "North West",
+   "name": "The Dawg House",
+   "where": "Bolton",
+   "full": 27.0,
+   "url": "https://www.thedawghousebolton.co.uk/"
+  },
+  {
+   "region": "North West",
+   "name": "All Inclusive Pooches",
+   "where": "Manchester",
+   "full": 35.0,
+   "url": "https://www.allinclusivepooches.com/"
+  },
+  {
+   "region": "North West",
+   "name": "Daycare4Dogs",
+   "where": "Manchester",
+   "full": 30.0,
+   "url": "https://daycare4dogs.co.uk/services/",
+   "half": 20.0
+  },
+  {
+   "region": "North West",
+   "name": "K9 Cabin",
+   "where": "Manchester",
+   "full": 27.5,
+   "url": "https://www.k9cabin.co.uk/prices/",
+   "half": 18.5
+  },
+  {
+   "region": "North West",
+   "name": "Olivia’s Doggy Daycare",
+   "where": "Macclesfield",
+   "full": 26.0,
+   "url": "https://www.oliviasdoggydaycare.co.uk/pricing-plan/",
+   "half": 21.0,
+   "two": 40.0
+  },
+  {
+   "region": "North West",
+   "name": "Nico’s Doggy Daycare",
+   "where": "Lancashire",
+   "full": 30.0,
+   "url": "https://nicosdoggydaycare.co.uk/pages/faq",
+   "half": 20.0
+  },
+  {
+   "region": "North West",
+   "name": "Lindsey’s Doggy Daycare",
+   "where": "Blackpool",
+   "full": 30.0,
+   "url": "https://lindseysdoggydaycare.co.uk/"
+  },
+  {
+   "region": "North West",
+   "name": "Gee’s Doggie Daycare",
+   "where": "Blackpool",
+   "full": 25.0,
+   "url": "https://www.geesdoggiedaycare.co.uk/",
+   "from": true
+  },
+  {
+   "region": "North West",
+   "name": "Paws & Play Daycare",
+   "where": "South Ribble",
+   "full": 29.5,
+   "url": "https://www.pawsandplaydaycare.co.uk/",
+   "half": 19.5
+  },
+  {
+   "region": "North West",
+   "name": "Glencoe Kennels",
+   "where": "Hyndburn, Lancashire",
+   "full": 25.0,
+   "url": "https://glencoekennelsandcattery.com/services-2"
+  },
+  {
+   "region": "North West",
+   "name": "The Bark Park",
+   "where": "Whalley",
+   "full": 30.0,
+   "url": "https://www.thebarkpark.co.uk/prices",
+   "from": true,
+   "note": "£34 for a large dog"
+  },
+  {
+   "region": "North West",
+   "name": "Barkalounge",
+   "where": "Lancashire",
+   "full": 27.5,
+   "url": "https://www.barkalounge.co.uk/prices",
+   "half": 15.95,
+   "two": 49.5
+  },
+  {
+   "region": "North West",
+   "name": "Poochie Paradise",
+   "where": "Mellor, Ribble Valley",
+   "full": 30.0,
+   "url": "https://www.poochieparadise.co.uk/",
+   "two": 50.0,
+   "collection": true
+  },
+  {
+   "region": "North West",
+   "name": "petwise",
+   "where": "Moreton, Wirral",
+   "full": 35.0,
+   "url": "https://www.petwise.uk.com/prices",
+   "half": 27.0,
+   "two": 56.0
+  },
+  {
+   "region": "North West",
+   "name": "Happy Hounds Wirral",
+   "where": "Wirral",
+   "full": 30.0,
+   "url": "https://www.happyhoundswirral.co.uk/dog-day-care",
+   "half": 18.0
+  },
+  {
+   "region": "North West",
+   "name": "Furry Tails Dog World",
+   "where": "Wallasey",
+   "full": 35.0,
+   "url": "https://www.furrytailsdogworld.co.uk/doggy-daycare",
+   "half": 26.0,
+   "note": "£33 if you book the month before"
+  },
+  {
+   "region": "North West",
+   "name": "Tails In The City",
+   "where": "Liverpool",
+   "full": 30.0,
+   "url": "https://tailsinthecityliverpool.co.uk/pricing",
+   "half": 24.5
+  },
+  {
+   "region": "North West",
+   "name": "Woof Wonderland",
+   "where": "Liverpool",
+   "full": 28.0,
+   "url": "https://woofwonderland.co.uk/content/127/page/doggy-day-care-prices",
+   "half": 22.0
+  },
+  {
+   "region": "North West",
+   "name": "Faye’s Doggy Boutique",
+   "where": "Liverpool",
+   "full": 32.0,
+   "url": "https://www.fayesdoggyboutique.co.uk/service/day-care/",
+   "half": 24.0
+  },
+  {
+   "region": "North West",
+   "name": "Precious Paws",
+   "where": "Liverpool",
+   "full": 36.5,
+   "url": "https://preciouspawsliverpool.uk/price-list/",
+   "half": 28.5,
+   "two": 65.0,
+   "note": "£34.50 on a regular contract"
+  },
+  {
+   "region": "North West",
+   "name": "The Pawfect Retreat",
+   "where": "Sefton",
+   "full": 28.0,
+   "url": "https://thepawfectretreat.co.uk/rates/"
+  },
+  {
+   "region": "North East",
+   "name": "Greencroft Dog Day Care",
+   "where": "Stanley, County Durham",
+   "full": 27.0,
+   "url": "https://greencroftdogdaycare.co.uk/",
+   "half": 17.0
+  },
+  {
+   "region": "North East",
+   "name": "Happy Houndzzz",
+   "where": "County Durham",
+   "full": 25.0,
+   "url": "https://www.happyhoundzzz.co.uk/pricing",
+   "half": 15.0,
+   "two": 45.0
+  },
+  {
+   "region": "North East",
+   "name": "Day Care 4 Paws",
+   "where": "Consett",
+   "full": 25.0,
+   "url": "https://www.daycare4paws.co.uk/",
+   "half": 15.0,
+   "two": 35.0
+  },
+  {
+   "region": "North East",
+   "name": "The Barkary",
+   "where": "Evenwood, County Durham",
+   "full": 24.0,
+   "url": "https://thebarkary.co.uk/doggy-daycare/",
+   "half": 14.0,
+   "two": 36.0
+  },
+  {
+   "region": "North East",
+   "name": "The Doggy Day Care Centre",
+   "where": "Morpeth and four more",
+   "full": 27.5,
+   "url": "https://thedoggydaycarecentre.com/day-care/",
+   "half": 20.5,
+   "note": "£25.50 at three days a week"
+  },
+  {
+   "region": "North East",
+   "name": "Micky’s Dog House",
+   "where": "North Tyneside",
+   "full": 30.0,
+   "url": "https://www.mickysdoghouse.co.uk/pricing"
+  },
+  {
+   "region": "North East",
+   "name": "Small Paws Pets Services",
+   "where": "Wallsend",
+   "full": 24.0,
+   "url": "https://www.smallpawspetservices.com/services",
+   "from": true
+  },
+  {
+   "region": "Yorkshire and the Humber",
+   "name": "SimplyK9",
+   "where": "Brough, East Yorkshire",
+   "full": 29.0,
+   "url": "https://www.simply-k9.co.uk/day-care",
+   "half": 19.0,
+   "two": 47.0
+  },
+  {
+   "region": "Yorkshire and the Humber",
+   "name": "Leconfield Kennels",
+   "where": "Leconfield, East Yorkshire",
+   "full": 22.0,
+   "url": "https://leconfieldkennelsandcattery.co.uk/prices/",
+   "two": 30.0
+  },
+  {
+   "region": "Yorkshire and the Humber",
+   "name": "Castle Canine Care",
+   "where": "Slingsby, North Yorkshire",
+   "full": 24.0,
+   "url": "https://www.castlecaninecare.com/prices",
+   "two": 43.0
+  },
+  {
+   "region": "Yorkshire and the Humber",
+   "name": "The Doggy Den",
+   "where": "Seamer, near Scarborough",
+   "full": 37.0,
+   "url": "https://www.thedoggyden.co.uk/servicesandbooking",
+   "half": 24.0,
+   "note": "£33 if you book ahead"
+  },
+  {
+   "region": "Yorkshire and the Humber",
+   "name": "Dutch Barn Day Care",
+   "where": "Welburn, near York",
+   "full": 23.0,
+   "url": "https://www.dutchbarndaycarefordogs.com/"
+  },
+  {
+   "region": "Yorkshire and the Humber",
+   "name": "Derrings Kennels",
+   "where": "Raskelf, near York",
+   "full": 29.0,
+   "url": "https://derringskennels.co.uk/pricing-information",
+   "two": 42.0
+  },
+  {
+   "region": "Yorkshire and the Humber",
+   "name": "K9 Paws & Raw",
+   "where": "Richmond, North Yorkshire",
+   "full": 29.5,
+   "url": "https://www.k9pawsraw.com/",
+   "half": 19.5
+  },
+  {
+   "region": "Yorkshire and the Humber",
+   "name": "Jake’s Play & Stay",
+   "where": "Doncaster",
+   "full": 24.0,
+   "url": "https://jakesplayandstay.co.uk/",
+   "two": 40.8,
+   "from": true
+  },
+  {
+   "region": "Yorkshire and the Humber",
+   "name": "Forest Dogs",
+   "where": "Sheffield",
+   "full": 33.5,
+   "url": "https://forest-dogs.co.uk/services.html",
+   "half": 27.5
+  },
+  {
+   "region": "Yorkshire and the Humber",
+   "name": "Longmeadow Pet Hotel",
+   "where": "Thorne, near Doncaster",
+   "full": 25.0,
+   "url": "https://www.longmeadowpethotelthorne.co.uk/prices-openings",
+   "note": "£46 for two days in a week"
+  },
+  {
+   "region": "Yorkshire and the Humber",
+   "name": "Rose Cottage Farm Kennels",
+   "where": "Haxby, York",
+   "full": 15.0,
+   "url": "https://rosecottagefarmkennels.co.uk/service/boarding-kennels/",
+   "slug": "rose-cottage-farm-kennels-and-cattery"
+  },
+  {
+   "region": "Yorkshire and the Humber",
+   "name": "Mowgli’s Mutts",
+   "where": "Leeds",
+   "full": 24.5,
+   "url": "https://mowglismutts.co.uk/",
+   "half": 16.5,
+   "two": 45.0
+  },
+  {
+   "region": "East Midlands",
+   "name": "Treetops Dog Den",
+   "where": "Horsley, Derbyshire",
+   "full": 23.0,
+   "url": "https://treetopsdogden.co.uk/pricing"
+  },
+  {
+   "region": "East Midlands",
+   "name": "Barker’s Retreat",
+   "where": "Derby",
+   "full": 36.0,
+   "url": "https://barkersretreat.co.uk/pricing",
+   "half": 23.5
+  },
+  {
+   "region": "East Midlands",
+   "name": "Doggy Daycare Derby",
+   "where": "Derby",
+   "full": 26.0,
+   "url": "https://doggydaycarederby.com/",
+   "half": 17.0
+  },
+  {
+   "region": "East Midlands",
+   "name": "The Dog House",
+   "where": "Gilmorton, Leicestershire",
+   "full": 22.5,
+   "url": "https://www.thedoghousegilmorton.co.uk/day-care",
+   "half": 14.0
+  },
+  {
+   "region": "East Midlands",
+   "name": "The Dog Club",
+   "where": "Lubenham, near Market Harborough",
+   "full": 30.0,
+   "url": "https://www.thedogclub.co/daycare"
+  },
+  {
+   "region": "East Midlands",
+   "name": "Dog Nanny",
+   "where": "Leicester",
+   "full": 26.0,
+   "url": "https://dognannyleicester.com/"
+  },
+  {
+   "region": "East Midlands",
+   "name": "Wags Dog Care",
+   "where": "Bagworth, Leicestershire",
+   "full": 25.0,
+   "url": "https://wagsdogscare.co.uk/"
+  },
+  {
+   "region": "East Midlands",
+   "name": "Doggy Daycare at the Willows",
+   "where": "Elmesthorpe, Leicestershire",
+   "full": 26.0,
+   "url": "https://doggydaycareatthewillows.co.uk/faq/",
+   "two": 47.0
+  },
+  {
+   "region": "East Midlands",
+   "name": "Station Cottage",
+   "where": "Scopwick, Lincolnshire",
+   "full": 19.0,
+   "url": "https://www.stationcottage.biz/"
+  },
+  {
+   "region": "East Midlands",
+   "name": "A Groom With A View",
+   "where": "Skellingthorpe, Lincoln",
+   "full": 33.0,
+   "url": "https://www.agroomwithaview.co.uk/dog-day-care/",
+   "half": 24.0,
+   "note": "for up to eight hours"
+  },
+  {
+   "region": "East Midlands",
+   "name": "Happy Hounds",
+   "where": "Towcester",
+   "full": 23.0,
+   "url": "https://happyhoundstowcester.co.uk/",
+   "half": 15.0,
+   "two": 40.0
+  },
+  {
+   "region": "East Midlands",
+   "name": "FairlyDunn",
+   "where": "Nottingham",
+   "full": 27.0,
+   "url": "https://www.fairlydunn.co.uk/prices",
+   "note": "2027 price"
+  },
+  {
+   "region": "East Midlands",
+   "name": "Cuddles A Plenty",
+   "where": "Nottingham",
+   "full": 40.0,
+   "url": "https://www.cuddlesaplenty.co.uk/services",
+   "half": 25.0
+  },
+  {
+   "region": "East Midlands",
+   "name": "Rex Pet Hotel",
+   "where": "Cuckney, Nottinghamshire",
+   "full": 18.0,
+   "url": "https://rex-pet-hotel.co.uk/prices/"
+  },
+  {
+   "region": "West Midlands",
+   "name": "The Wags Club",
+   "where": "Hereford",
+   "full": 25.0,
+   "url": "https://www.thewagsclub.co.uk/price-list",
+   "half": 18.0
+  },
+  {
+   "region": "West Midlands",
+   "name": "Home From Home",
+   "where": "Hereford",
+   "full": 33.0,
+   "url": "https://www.homefromhomedoggydaycare.com/",
+   "half": 28.0
+  },
+  {
+   "region": "West Midlands",
+   "name": "Home2Home4Dogs",
+   "where": "Stoke-on-Trent",
+   "full": 27.5,
+   "url": "https://www.home2home4dogs.co.uk/"
+  },
+  {
+   "region": "West Midlands",
+   "name": "Lola’s House",
+   "where": "Burton-on-Trent",
+   "full": 46.0,
+   "url": "https://lolashouse.co.uk/",
+   "note": "for up to eight hours"
+  },
+  {
+   "region": "West Midlands",
+   "name": "Pawsies",
+   "where": "Coventry",
+   "full": 47.0,
+   "url": "https://www.pawsies.uk/pricing/",
+   "from": true
+  },
+  {
+   "region": "West Midlands",
+   "name": "PawesomeK9",
+   "where": "Arley, Warwickshire",
+   "full": 30.0,
+   "url": "https://www.pawesomek9.com/price-list"
+  },
+  {
+   "region": "West Midlands",
+   "name": "Ranworth Lodge Kennels",
+   "where": "Loggerheads, Staffordshire",
+   "full": 29.0,
+   "url": "https://ranworthlodgekennels.co.uk/prices",
+   "two": 42.0,
+   "slug": "ranworth-lodge-kennels"
+  },
+  {
+   "region": "East of England",
+   "name": "Countryside Canines",
+   "where": "Swaffham Prior, near Cambridge",
+   "full": 30.0,
+   "url": "https://countrysidecanines.org/pricing",
+   "half": 18.0
+  },
+  {
+   "region": "East of England",
+   "name": "Happy Pups",
+   "where": "Manea, Cambridgeshire",
+   "full": 24.0,
+   "url": "https://www.happypupsmanea.co.uk/prices-and-opening-hours"
+  },
+  {
+   "region": "East of England",
+   "name": "Bark Lane Daycare",
+   "where": "Epping",
+   "full": 45.0,
+   "url": "https://barklanedaycare.co.uk/pricing.html",
+   "collection": true
+  },
+  {
+   "region": "East of England",
+   "name": "Dogs Play Centre",
+   "where": "Colchester",
+   "full": 34.0,
+   "url": "https://dogsplaycentre.com/",
+   "half": 24.0,
+   "two": 54.0
+  },
+  {
+   "region": "East of England",
+   "name": "Brucey’s Buddies",
+   "where": "Braintree",
+   "full": 32.0,
+   "url": "https://www.bruceysbuddies.co.uk/prices-1",
+   "note": "2027 price. £42 on a Saturday"
+  },
+  {
+   "region": "East of England",
+   "name": "Aldenham Doggy Day Care",
+   "where": "Elstree",
+   "full": 40.0,
+   "url": "https://aldenhamdoggydaycare.com/pricing/",
+   "note": "on a monthly plan of four days"
+  },
+  {
+   "region": "East of England",
+   "name": "The Hound and the Cat",
+   "where": "Borehamwood",
+   "full": 20.0,
+   "url": "https://thehoundandthecat.co.uk/doggy-day-care"
+  },
+  {
+   "region": "East of England",
+   "name": "The Dog House Daycare",
+   "where": "Clare, Suffolk",
+   "full": 30.0,
+   "url": "https://www.thedoghousedaycare.co.uk/prices",
+   "half": 18.0,
+   "two": 54.0
+  },
+  {
+   "region": "East of England",
+   "name": "Happy Hounds Daycare",
+   "where": "Leighton Buzzard",
+   "full": 35.0,
+   "url": "https://www.happyhoundsdaycare.co.uk/services-2",
+   "from": true
+  },
+  {
+   "region": "London",
+   "name": "DogDaddies",
+   "where": "Notting Hill",
+   "full": 53.0,
+   "url": "https://www.dogdaddies.com/pages/services",
+   "collection": true,
+   "note": "£48 if you use it six times a month"
+  },
+  {
+   "region": "London",
+   "name": "King’s Dog Daycare",
+   "where": "Chelsea and Fulham",
+   "full": 86.0,
+   "url": "https://kings.london/dog-daycare-fulham",
+   "half": 56.0
+  },
+  {
+   "region": "London",
+   "name": "Waggingtons",
+   "where": "Mill Hill",
+   "full": 50.0,
+   "url": "https://www.waggingtons.co.uk/dog-puppy-daycare",
+   "half": 40.0
+  },
+  {
+   "region": "London",
+   "name": "Top Dogs North London",
+   "where": "Wood Green",
+   "full": 42.0,
+   "url": "https://www.topdogs.london/doggie-day-care/",
+   "two": 66.0,
+   "note": "£180 for five days"
+  },
+  {
+   "region": "London",
+   "name": "Zoe’s Doggie Daycare",
+   "where": "Selsdon, Croydon",
+   "full": 35.0,
+   "url": "https://zoesdoggiedaycare.co.uk/services-and-rates",
+   "from": true
+  },
+  {
+   "region": "London",
+   "name": "Great and Small Dog Care",
+   "where": "Islington",
+   "full": 49.0,
+   "url": "https://greatandsmalldogcare.com/rates/"
+  },
+  {
+   "region": "London",
+   "name": "Luna’s Doggie Den",
+   "where": "South Croydon",
+   "full": 45.0,
+   "url": "https://www.lunasdoggieden.com/pricing",
+   "from": true,
+   "note": "includes the pick-up in the morning"
+  },
+  {
+   "region": "London",
+   "name": "LondonWoof",
+   "where": "Chiswick",
+   "full": 45.0,
+   "url": "https://www.londonwoof.com/services",
+   "note": "£40 on Mondays and Fridays"
+  },
+  {
+   "region": "London",
+   "name": "Crazy Tails",
+   "where": "Harefield",
+   "full": 60.0,
+   "url": "https://crazytails.co.uk/prices",
+   "note": "£45 if your dog goes every week"
+  },
+  {
+   "region": "London",
+   "name": "Mr Darcy’s Doggy Day Care",
+   "where": "Twickenham",
+   "full": 48.0,
+   "url": "https://mrdarcysdoggydaycare.co.uk/",
+   "from": true,
+   "note": "£40 plus VAT"
+  },
+  {
+   "region": "London",
+   "name": "Dog Stories",
+   "where": "south-west London, centre near Staines",
+   "full": 70.0,
+   "url": "https://www.dogstories.co.uk/services-5",
+   "collection": true,
+   "note": "£65 for two or three days a week",
+   "slug": "dog-stories-ltd"
+  },
+  {
+   "region": "South East",
+   "name": "Pooches Retreat",
+   "where": "Buckinghamshire",
+   "full": 33.0,
+   "url": "http://www.poochesretreat.co.uk/pricing",
+   "half": 25.0
+  },
+  {
+   "region": "South East",
+   "name": "Southfield Farm",
+   "where": "Buckinghamshire",
+   "full": 35.0,
+   "url": "https://southfield.farm/daycare",
+   "from": true
+  },
+  {
+   "region": "South East",
+   "name": "Bexhill Dog Care",
+   "where": "Bexhill-on-Sea",
+   "full": 30.0,
+   "url": "https://www.bexhilldogcare.co.uk/prices/",
+   "half": 20.0
+  },
+  {
+   "region": "South East",
+   "name": "CJ Happy Hounds",
+   "where": "Church Crookham, Hampshire",
+   "full": 35.0,
+   "url": "https://www.cjhappyhounds.com/",
+   "half": 28.0,
+   "collection": true
+  },
+  {
+   "region": "South East",
+   "name": "Patch’s Day Care",
+   "where": "Hampshire",
+   "full": 27.0,
+   "url": "https://patchsdaycare.com/pricing",
+   "two": 38.0
+  },
+  {
+   "region": "South East",
+   "name": "WillyBobs Dogs",
+   "where": "Medstead, Hampshire",
+   "full": 35.5,
+   "url": "https://www.willybobsdogs.co.uk/Services.php",
+   "half": 29.5,
+   "two": 48.5,
+   "note": "£41.50 with collection"
+  },
+  {
+   "region": "South East",
+   "name": "My Doggy Daycare",
+   "where": "Four Marks, Hampshire",
+   "full": 36.0,
+   "url": "https://www.mydoggydaycare.co.uk/",
+   "note": "£42 with collection"
+  },
+  {
+   "region": "South East",
+   "name": "Country Pooch",
+   "where": "Romsey",
+   "full": 44.0,
+   "url": "https://www.countrypooch.net/services",
+   "half": 33.0,
+   "note": "£40 for members"
+  },
+  {
+   "region": "South East",
+   "name": "Just-Like-Home",
+   "where": "Fareham",
+   "full": 35.0,
+   "url": "https://www.justlike-home-dog-boarding.co.uk/prices"
+  },
+  {
+   "region": "South East",
+   "name": "Copied Hall Kennels",
+   "where": "Copythorne, New Forest",
+   "full": 28.0,
+   "url": "https://www.copiedhallkennels.com/prices.php"
+  },
+  {
+   "region": "South East",
+   "name": "ScenterBarks",
+   "where": "near Winchester",
+   "full": 56.0,
+   "url": "https://www.scenterbarks.co.uk/dog-daycare-and-dog-walking-membership-and-pricing/",
+   "half": 44.0,
+   "note": "from £37 for members",
+   "slug": "scenterbarks"
+  },
+  {
+   "region": "South East",
+   "name": "The Wright Zone",
+   "where": "Ventnor, Isle of Wight",
+   "full": 32.0,
+   "url": "https://www.thewrightzone.co.uk/services/",
+   "half": 21.0
+  },
+  {
+   "region": "South East",
+   "name": "Dominy’s Dog Boarding",
+   "where": "Hawley, near Dartford",
+   "full": 25.0,
+   "url": "https://www.dominysdogboarding.co.uk/"
+  },
+  {
+   "region": "South East",
+   "name": "The Pawfect Pad",
+   "where": "West Malling",
+   "full": 40.0,
+   "url": "https://www.thepawfectpad.co.uk/",
+   "two": 70.0
+  },
+  {
+   "region": "South East",
+   "name": "The Mucky Hound",
+   "where": "Sevenoaks Weald",
+   "full": 47.0,
+   "url": "https://www.themuckyhound.co.uk/services-4",
+   "two": 87.0,
+   "note": "£52 with collection"
+  },
+  {
+   "region": "South East",
+   "name": "Handy Pet Services",
+   "where": "Sturry, near Canterbury",
+   "full": 20.0,
+   "url": "https://handypetservices.com/services-and-prices",
+   "half": 15.0
+  },
+  {
+   "region": "South East",
+   "name": "Bed & Biscuits",
+   "where": "Crockenhill, Kent",
+   "full": 30.0,
+   "url": "https://www.bedandbiscuitsboarding.co.uk/fees",
+   "slug": "bed-and-biscuits"
+  },
+  {
+   "region": "South East",
+   "name": "Pawfect Day",
+   "where": "Stockbury, near Maidstone",
+   "full": 30.0,
+   "url": "https://www.pawfectday.co.uk/price-list",
+   "half": 25.0,
+   "two": 55.0
+  },
+  {
+   "region": "South East",
+   "name": "K9 Kindergarten",
+   "where": "Blean, near Canterbury",
+   "full": 50.0,
+   "url": "https://k9-kindergarten.co.uk/prices1/price-list/",
+   "half": 38.0,
+   "two": 75.0,
+   "note": "£44 a day if you buy five"
+  },
+  {
+   "region": "South East",
+   "name": "Pugs and Kisses",
+   "where": "Curbridge, near Witney",
+   "full": 20.0,
+   "url": "https://www.pugsandkissesdd.com/"
+  },
+  {
+   "region": "South East",
+   "name": "Honeybottom Kennels",
+   "where": "Steventon, Oxfordshire",
+   "full": 20.0,
+   "url": "https://honeybottomkennels.co.uk/day-care-price-list/",
+   "note": "£95 a week"
+  },
+  {
+   "region": "South East",
+   "name": "Woof Terrace",
+   "where": "West Sussex",
+   "full": 30.0,
+   "url": "https://www.woofterrace.co.uk/",
+   "half": 25.0,
+   "note": "for up to 12 hours"
+  },
+  {
+   "region": "South East",
+   "name": "Bruce’s",
+   "where": "Tunbridge Wells",
+   "full": 47.0,
+   "url": "https://brucesdoggydaycare.co.uk/tunbridge-wells/",
+   "from": true,
+   "note": "£36 at four or five days a week. A £12 bus is extra"
+  },
+  {
+   "region": "South East",
+   "name": "Duncan’s Dog Co",
+   "where": "Cobham, Surrey",
+   "full": 65.0,
+   "url": "https://www.duncansdogco.com/daycare/",
+   "collection": true,
+   "note": "£55 at three days a week"
+  },
+  {
+   "region": "South East",
+   "name": "Poochy Pals",
+   "where": "Woodham, Surrey",
+   "full": 36.0,
+   "url": "https://www.poochypals.co.uk/doggy-day-care",
+   "half": 24.0,
+   "slug": "poochy-pals"
+  },
+  {
+   "region": "South East",
+   "name": "Macadoodle",
+   "where": "Staines, Surrey",
+   "full": 35.0,
+   "url": "https://www.macadoodledoggiedaycare.co.uk/service-page/day-care",
+   "from": true,
+   "slug": "macadoodle-doggie-day-care"
+  },
+  {
+   "region": "South East",
+   "name": "Brighton Barkers",
+   "where": "Brighton and Hove",
+   "full": 45.0,
+   "url": "https://www.brightonbarkers.com/dog-walker-dog-walking-and-doggy-day-care-in-brighton-and-hove/dog-walker-prices-brighton-barkers/",
+   "collection": true,
+   "slug": "brighton-barkers"
+  },
+  {
+   "region": "South West",
+   "name": "Pooches of Poole",
+   "where": "Poole",
+   "full": 25.0,
+   "url": "https://poochesofpoole.com/prices-%26-services",
+   "half": 20.0,
+   "two": 45.0
+  },
+  {
+   "region": "South West",
+   "name": "Just Paws",
+   "where": "Arlingham, Gloucestershire",
+   "full": 30.0,
+   "url": "https://justpaws.co.uk/price-list/"
+  },
+  {
+   "region": "South West",
+   "name": "The Retreat",
+   "where": "Fairford, Gloucestershire",
+   "full": 25.0,
+   "url": "https://www.theretreatboardingkennels.co.uk/prices",
+   "two": 35.0
+  },
+  {
+   "region": "South West",
+   "name": "The Dog Walker",
+   "where": "Cheltenham",
+   "full": 41.0,
+   "url": "https://thedogwalkeruk.co.uk/price-list/",
+   "collection": true
+  },
+  {
+   "region": "South West",
+   "name": "BJ’s Pet Resort",
+   "where": "Churchdown, near Gloucester",
+   "full": 31.0,
+   "url": "https://bjpetresort.co.uk/doggy-daycare-in-gloucestershire/",
+   "two": 47.0,
+   "from": true
+  },
+  {
+   "region": "South West",
+   "name": "Puppy Playcation",
+   "where": "Weston-super-Mare",
+   "full": 33.0,
+   "url": "https://www.puppyplaycation.co.uk/doggy-day-care",
+   "half": 18.0
+  },
+  {
+   "region": "South West",
+   "name": "Happy Hounds Bath",
+   "where": "Doynton, near Bath",
+   "full": 34.0,
+   "url": "https://www.happyhoundsbath.com/"
+  },
+  {
+   "region": "South West",
+   "name": "Merrymeet Kennels",
+   "where": "Somerset",
+   "full": 25.0,
+   "url": "https://www.merrymeetkennels.co.uk/"
+  },
+  {
+   "region": "South West",
+   "name": "Paradise Luxury Dog Retreat",
+   "where": "North Petherton, Somerset",
+   "full": 25.0,
+   "url": "https://paradisedogretreat.uk/daycare-centre/"
+  },
+  {
+   "region": "South West",
+   "name": "Bark ’N Stay",
+   "where": "Swindon",
+   "full": 40.0,
+   "url": "https://www.barknstay.co.uk/doggy-daycare",
+   "from": true
+  },
+  {
+   "region": "South West",
+   "name": "Hydegate Pet Resort",
+   "where": "Uley, near Dursley",
+   "full": 27.0,
+   "url": "https://www.hydegatepetresort.co.uk/kennel-prices-booking/",
+   "slug": "hydegate-pet-resort-ltd"
+  }
+ ]
+}

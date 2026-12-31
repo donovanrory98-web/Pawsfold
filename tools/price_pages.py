@@ -13,6 +13,7 @@ B = {}  # slug -> business from build.py
 G = "https://www.gov.uk/government/publications/animal-activities-licensing-guidance-for-local-authorities/"
 CATG = G + "cat-boarding-licensing-statutory-guidance-for-local-authorities"; DOGG = G + "dog-kennel-boarding-licensing-statutory-guidance-for-local-authorities"
 SP = json.load(open(os.path.join(ROOT, "data", "small_pets.json"), encoding="utf-8"))  # rabbits and guinea pigs
+DC = json.load(open(os.path.join(ROOT, "data", "day_care.json"), encoding="utf-8")); CARE = {p["slug"]: p for p in DC["places"] if p.get("slug")}  # dog day care
 def setup(places, councils): B.update({p["slug"]: p for p in places}); B["_c"] = councils
 def rows(k): return sorted(((s, v[k], v) for s, v in PR.items() if k in v), key=lambda x: (x[1]["one"], B[x[0]]["name"]))
 def low(x): return x[:1].lower() + x[1:] if x.startswith(('From ', 'Up ')) else x
@@ -104,6 +105,7 @@ def kennel():
         '<h2>How to pay less</h2><ul>'
         f'<li>Let two dogs from the same home share. The second adds £10 a day at {link("brookfield-place-kennels")} and at Penny Paws. At {link("three-oaks-boarding-kennels")} it adds £38.</li>'
         '<li>Collect early where the last day is free.</li><li>Avoid bank holidays, which are double at several of these.</li></ul>'
+        '<p>Only away for the day? See <a href="dog-day-care-prices.html">what dog day care costs</a>.</p>'
         '<h2>Before you book</h2><p>Kennel cough is the vaccine that catches people out: four of these kennels won\'t take a dog without it. <a href="vaccinations-for-kennels-and-catteries.html">Which vaccinations your dog needs</a>. Then see <a href="questions-to-ask-before-booking-kennels.html">what to ask on a visit</a> and <a href="../dog-kennels-sussex.html">every licensed kennel we\'ve checked</a>.</p>'
         f'<p class="note">The legal minimums come from Defra\'s <a href="{DOGG}" rel="noopener">guidance on boarding dogs in kennels</a>, updated 1 June 2026. Run one of these kennels, and has a price changed? Email rory@pawsfold.co.uk and we\'ll correct it.</p></div>')
 
@@ -169,7 +171,7 @@ def home_block():
     c, d = rng("cat"), rng("dog")
     return (f'<section class="wrap block split" id="boarding-prices"><div><h2>What does boarding cost?</h2><p>About {near(c[1])} a day for a cat and {near(d[1])} a day for a dog. Those are the middle prices at {word(c[3])} licensed catteries and {word(d[3])} licensed kennels whose price lists we\'ve read.</p>'
             f'<p>Catteries run from {gbp(c[0])} to {gbp(c[2])} a day, and kennels from {gbp(d[0])} to {gbp(d[2])}.</p></div>'
-            '<div><h3>Compare before you ring</h3><ul class="guide-list"><li><a href="guides/cattery-prices.html">Cattery prices, side by side</a></li><li><a href="guides/kennel-prices.html">Kennel prices, side by side</a></li><li><a href="guides/vaccinations-for-kennels-and-catteries.html">Which vaccinations your pet needs</a></li><li><a href="guides/long-stay-cat-boarding.html">Boarding a cat for a month or more</a></li></ul></div></section>')
+            '<div><h3>Compare before you ring</h3><ul class="guide-list"><li><a href="guides/cattery-prices.html">Cattery prices, side by side</a></li><li><a href="guides/kennel-prices.html">Kennel prices, side by side</a></li><li><a href="guides/dog-day-care-prices.html">Dog day care prices, by region</a></li><li><a href="guides/vaccinations-for-kennels-and-catteries.html">Which vaccinations your pet needs</a></li><li><a href="guides/long-stay-cat-boarding.html">Boarding a cat for a month or more</a></li></ul></div></section>')
 
 def area_block(area, slugs):
     c = [s for s in slugs if "cat" in PR.get(s, {})]; d = [s for s in slugs if "dog" in PR.get(s, {})]
@@ -180,14 +182,17 @@ def area_block(area, slugs):
     if c: out += f'<h3>Cats</h3><ul>{"".join(li(s, "cat") for s in sorted(c, key=lambda s: PR[s]["cat"]["one"]))}</ul>'
     return out + (f'<p class="note">From their own websites, read on {CHECKED if not any("read" in PR[s] for s in c + d) else "31 December 2026, or 13 December for Hammerpond and Acorn"}. Across all the price lists we\'ve read, the middle price is {near(rng("cat")[1])} for a cat and {near(rng("dog")[1])} for a dog: <a href="guides/cattery-prices.html">cattery prices</a> and <a href="guides/kennel-prices.html">kennel prices</a>.</p></section>')
 
+def care_txt(d): return ("from " if d.get("from") else "") + gbp(d["full"]) + " a day" + (f", or {gbp(d['half'])} for a half day" if "half" in d else "") + (", collection included" if d.get("collection") else "") + (f". {cap(d['note'])}" if d.get("note") else "")
 def biz_block(slug):
-    v = PR.get(slug)
-    if not v: return ""
+    v = PR.get(slug); d = CARE.get(slug)
+    if not v and not d: return ""
+    if not v: return (f'<section class="says"><h2>Day care prices</h2><ul><li>One dog: {e(care_txt(d))}</li></ul><p class="src">From <a href="{e(d["url"])}" rel="noopener">its own website</a>, read on {DC["checked"]}. See <a href="../guides/dog-day-care-prices.html">{len(DC["places"])} day cares compared</a>, where the middle price is {gbp(st.median(p["full"] for p in DC["places"]))}.</p></section>')
     li = []
     for k, w in (("dog", "dog"), ("cat", "cat")):
         if k in v:
             q = v[k]; mid = rng(k)[1]; li.append(f"One {w}: {one_txt(q)}" + ("" if re.search("night|day", one_txt(q)) else " a day"))
             if two_txt(q): li.append(f"Two {w}s sharing: {two_txt(q)}")
+    if d: li.append(f"Day care for one dog: {care_txt(d)}")
     if v.get("days") == "both": li.append("The first and last days are both charged")
     elif v.get("days") in ("free", "half"): li.append(cap(v["days_txt"]))
     elif v.get("days") == "night": li.append("Charged by the night")
@@ -202,6 +207,61 @@ def biz_block(slug):
     note = " " + e(v["note"]) if v.get("note") else ""
     return (f'<section class="says"><h2>{"Prices and rules" if pr else "Vaccination rules"}</h2><ul>' + "".join(f"<li>{e(x)}</li>" for x in li)
             + f'</ul><p class="src">From its own website, read on {v.get("read", CHECKED)}.{note} {see}.</p></section>')
+
+
+# ---------- dog day care ----------
+def daycare():
+    P = DC["places"]; n = len(P); F = sorted(p["full"] for p in P); q = st.quantiles(F, n=4); mid = st.median(F); by = {p["name"]: p for p in P}
+    H = [p for p in P if "half" in p]; T = [p for p in P if "two" in p]; C = [p for p in P if p.get("collection")]; LON = st.median(p["full"] for p in P if p["region"] == "London")
+    assert mid == 30 and (F[0], F[-1]) == (15, 86) and round(st.median(p["half"] for p in H), 1) == 20.5 and st.median(p["two"] - p["full"] for p in T) == 20, "the words below quote these: check them"
+    x = lambda k, t=None: f'<a href="{e(by[k]["url"])}" rel="noopener">{e(t or k)}</a>'
+    R = {}; [R.setdefault(p["region"], []).append(p) for p in P]; order = sorted(R, key=lambda r: (st.median(p["full"] for p in R[r]), r))
+    reg = "".join(f'<tr><th scope="row"><a href="#{re.sub("[^a-z]+", "-", r.lower())}">{e(r)}</a></th><td><b>{gbp(st.median(p["full"] for p in R[r]))}</b></td><td>{gbp(min(p["full"] for p in R[r]))} to {gbp(max(p["full"] for p in R[r]))}</td><td>{len(R[r])}</td></tr>' for r in order)
+    month = lambda pr, d: gbp(round(pr * d * 52 / 12)); cols = ((26, "£26 a day"), (30, "£30 a day"), (35, "£35 a day"), (LON, f"{gbp(LON)}, London"))
+    mon = "".join(f'<tr><th scope="row">{t}</th>' + "".join(f'<td data-l="{l}">{month(pr, d)}</td>' for pr, l in cols) + '</tr>' for t, d in (("1 day a week", 1), ("2 days", 2), ("3 days", 3), ("5 days", 5)))
+    dash = "&ndash;"
+    def cell(p, k):
+        if k not in p: return f'<td data-l="{"Half day" if k == "half" else "Two dogs"}" class="none">{dash}</td>'
+        if k != "full": return f'<td data-l="{"Half day" if k == "half" else "Two dogs"}">{gbp(p[k])}</td>'
+        extra = ([("with collection")] if p.get("collection") else []) + ([p["note"]] if p.get("note") else [])
+        return f'<td data-l="Full day"><div><a href="{e(p["url"])}" rel="noopener">{"From " if p.get("from") else ""}{gbp(p["full"])}</a>' + (f'<small>{e(cap(". ".join(extra)))}</small>' if extra else "") + '</div></td>'
+    def tab(r):
+        L = sorted(R[r], key=lambda p: (p["full"], p["name"]))
+        return (f'<details class="region" id="{re.sub("[^a-z]+", "-", r.lower())}"><summary><h3>{e(r)}</h3> <span>{len(L)} day cares, {gbp(L[0]["full"])} to {gbp(L[-1]["full"])}</span></summary><div class="table-wrap stack"><table class="stars-table"><thead><tr><th scope="col">Where</th><th scope="col">Full day</th><th scope="col">Half day</th><th scope="col">Two dogs</th></tr></thead><tbody>'
+                + "".join(f'<tr><th scope="row">{link(p["slug"]) if p.get("slug") else e(p["name"])}<small>{e(cap(p["where"]))}</small></th>{cell(p, "full")}{cell(p, "half")}{cell(p, "two")}</tr>' for p in L) + '</tbody></table></div></details>')
+    return (f'<div class="wrap prose">{crumbs("Dog day care prices")}<h1>How much does dog day care cost?</h1>'
+        f'<p class="lede">About {gbp(mid)} a day for one dog. That\'s the middle price at {n} day cares in England whose price lists we read on {DC["checked"]}. Half of them charge between {near(q[0])} and {near(q[2])}. In London the middle is {gbp(LON)}. A half day is about £20 in most places.</p>'
+        '<h2>What it costs near you</h2><div class="table-wrap tight"><table class="stars-table"><thead><tr><th scope="col">Region</th><th scope="col">Middle price</th><th scope="col">Range</th><th scope="col">We read</th></tr></thead>'
+        f'<tbody>{reg}</tbody></table></div>'
+        f'<p>The cheapest of all is £15 at {link("rose-cottage-farm-kennels-and-cattery")} near York. The dearest is £86 at {x("King’s Dog Daycare", "King’s")} in Chelsea and Fulham, which only takes small dogs.</p>'
+        '<p class="note">Genera, which makes booking software for day cares, <a href="https://www.generasoftware.com/research/dog-daycare-prices" rel="noopener">read 238 licensed ones</a> in October 2026 and got £32.50. It didn\'t name them. Ours comes out lower because it includes people who look after a few dogs at home.</p>'
+        '<h2>What it adds up to in a month</h2><div class="table-wrap tight"><table class="stars-table"><thead><tr><th scope="col">Your dog goes</th>' + "".join(f'<th scope="col">{l}</th>' for _, l in cols) + f'</tr></thead><tbody>{mon}</tbody></table></div>'
+        '<p class="note">Fifty-two weeks divided by twelve, before any discount for regular days.</p>'
+        '<h2>Is a half day worth it?</h2>'
+        f'<p>Only if you\'re out for a morning. A half day costs about two-thirds of a full one, so two of them cost more than one full day. {len(H)} of these places do one. It\'s usually up to five hours, but {x("Happy Dogs Daycare")} means four and {x("Tails In The City")} means six.</p>'
+        '<h2>What does a second dog cost?</h2>'
+        f'<p>About £20 more, which is roughly 30% off. At {x("Leconfield Kennels", "Leconfield")} it\'s only £8. At {x("The Mucky Hound")} it\'s £40.</p>'
+        '<h2>Does the price include collection?</h2>'
+        f'<p>Usually not. {cap(word(len(C)))} of these do include it, and their middle price is {gbp(st.median(p["full"] for p in C))}. Others charge on top. {x("PawPrints Doggy Day Care", "PawPrints")} in Manchester is £5 one way or £7 both ways, {x("The Doggy Day Care Centre")} in Northumberland starts at £4 a journey, and {x("Bruce’s")} is £12 a day.</p>'
+        '<h2>How to pay less</h2><ul>'
+        f'<li><b>Pick regular days.</b> {x("Bruce’s")} in Tunbridge Wells drops from £47 to £36 if your dog goes four or five days a week.</li>'
+        f'<li><b>Buy a block.</b> {x("Doggy Daycare Trafford Park")} charges £35 a day or £140 for Monday to Friday, which is £28 a day.</li>'
+        f'<li><b>Ring a boarding kennel.</b> Some of the lowest prices here are kennels that take dogs for the day: {link("rose-cottage-farm-kennels-and-cattery")} at £15, {x("Rex Pet Hotel")} at £18, {x("Honeybottom Kennels")} at £20 and {x("Leconfield Kennels", "Leconfield")} at £22.</li>'
+        f'<li><b>Book ahead.</b> {x("The Doggy Den")} near Scarborough takes £4 off.</li></ul>'
+        f'<h2>All {n} prices, by region</h2><p>Each price links to the page we read it on.</p>' + "".join(tab(r) for r in sorted(R)) +
+        f'<p class="note">Read on {DC["checked"]}. One dog, one day, at the price you\'d pay without a block booking. "From" means it goes up with the size of the dog, the days or the distance. A dash means the website doesn\'t give that price. We haven\'t checked every licence, but the ones with a page on Pawsfold are on their council\'s register.</p>'
+        '<h2>What should you get for the money?</h2><p>Dog day care needs a council licence in England. The rules councils work to say:</p><ul>'
+        '<li>No more than ten dogs for each member of staff.</li><li>At least six square metres for each dog, counting indoors and out.</li><li>A warm place to rest, and somewhere to get away from the other dogs.</li><li>At least one walk a day if there\'s no open space to run in.</li>'
+        '<li>Proof of <a href="vaccinations-for-kennels-and-catteries.html">vaccinations</a> before your dog starts. Kennel cough is up to them.</li></ul>'
+        '<p>They also have to show the licence number on their website. If you can\'t find one, ask. Four or five stars means they do more than the minimum. <a href="kennel-and-cattery-star-ratings.html">What the stars mean</a>.</p>'
+        '<h2>What to ask before the first day</h2><ul>'
+        f'<li><b>How long is a full day?</b> {x("A Groom With A View")} in Lincoln charges £33 for up to eight hours and £40 for ten. {x("Woof Terrace")} gives you twelve for £30.</li>'
+        f'<li><b>Is there a trial, and what does it cost?</b> {x("Dogs Play Centre")} charges £9 and {x("The Bark Yard")} £15 for two hours. {x("The Doggy Day Care Centre")} charges £35 a day for the first two days.</li>'
+        f'<li><b>What if I\'m late?</b> {x("The Dawg House")} adds £8 for every 15 minutes, and {x("The Dog Club")} £10 for every 30.</li>'
+        f'<li><b>What if I cancel?</b> {x("Planet Paws")} charges £17 if you give less than a day\'s notice.</li>'
+        f'<li><b>Does my dog have to be neutered?</b> {x("Mowgli’s Mutts")} takes un-neutered males up to a year old.</li></ul>'
+        '<h2>Away overnight?</h2><p>A day care licence doesn\'t cover nights, so check it has one for boarding too. Kennels cost <a href="kennel-prices.html">about ' + near(rng("dog")[1]) + ' a day</a>, and here\'s <a href="kennels-or-home-boarding.html">how kennels and home boarding compare</a>.</p>'
+        f'<p class="note">The legal minimums come from Defra\'s <a href="{G}dog-day-care-licensing-statutory-guidance-for-local-authorities" rel="noopener">guidance on dog day care</a>, updated 1 June 2026. Run one of these day cares, or want to be added? Email rory@pawsfold.co.uk.</p></div>')
 
 
 # ---------- rabbits and guinea pigs ----------

@@ -2496,6 +2496,58 @@
     "Long and short stays"
    ],
    "says_checked": "31 December 2026"
+  },
+  "poochy-pals": {
+   "website": "https://www.poochypals.co.uk/",
+   "says": [
+    "Dog day care on a private seven-acre smallholding between Woking and Weybridge",
+    "Open Monday to Friday, 8am to 5:30pm, all year except bank holidays",
+    "A fenced field to play in, shelters outside, and a den heated by a log fire for resting",
+    "You drop off and collect, with parking on site",
+    "Trained in canine first aid"
+   ],
+   "says_checked": "31 December 2026"
+  },
+  "dog-stories-ltd": {
+   "website": "https://www.dogstories.co.uk/",
+   "says": [
+    "Dog day care and training, Monday to Friday, at a centre near Staines",
+    "Collects from homes and offices in south-west London and parts of Surrey, and brings the dog home",
+    "The bus has climate control, and each dog travels in its own compartment",
+    "Dogs that come for day care can board for £25 a night on top"
+   ],
+   "says_checked": "31 December 2026"
+  },
+  "bed-and-biscuits": {
+   "website": "https://www.bedandbiscuitsboarding.co.uk/",
+   "says": [
+    "Boarding and day care for dogs in the Kent countryside near Eynsford, close to Junction 3 of the M25",
+    "Each boarder has its own suite with underfloor heating",
+    "Fields to run in, with paddling pools, sand pits and agility equipment",
+    "A puppy school, for learning to mix with other dogs",
+    "No collection service: it says a long van ride isn’t good for a dog"
+   ],
+   "says_checked": "31 December 2026"
+  },
+  "scenterbarks": {
+   "website": "https://www.scenterbarks.co.uk/",
+   "says": [
+    "Dog day care, dog walking and puppy visits, with a day care centre at Otterbourne, between Winchester and Eastleigh",
+    "Separate areas, with time to play, learn, socialise and nap",
+    "Collects and brings back by “school bus” for £1.15 a mile",
+    "You can join as a member or book a day when you need it",
+    "Trained in pet first aid"
+   ],
+   "says_checked": "31 December 2026"
+  },
+  "macadoodle-doggie-day-care": {
+   "website": "https://www.macadoodledoggiedaycare.co.uk/",
+   "says": [
+    "One-to-one care, boarding for dogs and cats, and house sitting",
+    "Pets stay in a family home with two Labradors and a cat",
+    "Trained in dog first aid, and insured"
+   ],
+   "says_checked": "31 December 2026"
   }
  }
 }

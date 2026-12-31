@@ -341,6 +341,15 @@
   },
   "warren-house-cattery": {
    "vac_cat": "cat flu, panleukopenia and herpesvirus"
+  },
+  "bed-and-biscuits": {
+   "dog": {
+    "one": 49,
+    "two": 78
+   },
+   "days": "both",
+   "min": "five or seven days in busy periods and school holidays",
+   "peak": "double on public holidays over Christmas"
   }
  }
 }

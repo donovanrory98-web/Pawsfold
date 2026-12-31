@@ -10,22 +10,42 @@ month became 3,404 in eleven months, and about 70% of them land on two pages, on
 - Fuller: guides index, list-your-business, about, homepage prices.
 - guides/rabbit-and-guinea-pig-boarding: nine places' prices (data/small_pets.json), vaccine rules, floor plans to one scale, and the licence gap. Built by small() in tools/price_pages.py. Add a place: one line in the JSON.
 
+- guides/dog-day-care-prices: 134 named day cares in England, by region, for a full day, a half day and two dogs (data/day_care.json, built by daycare() in tools/price_pages.py). Nobody else names them:
+  the biggest study, by Genera, read 238 and named none, and the directory sites give a guess like "£20 to £40". Add one: a line in the JSON. The figures in the words are checked by an assert, so the
+  build stops if they no longer match. Re-read it in June.
+- Titles on the kennel and cattery pages now carry the price or the stars: "Acorn Cattery, West Chiltington: £18 a Day, Hours & Licence". People find those pages at places 4 to 12 by name, and nobody clicked.
+- Five more places have their own facts: Poochy Pals, Dog Stories, Bed and Biscuits, Scenterbarks and Macadoodle.
+
 ## Every week: name five more places
-The register has 267 businesses; 45 have facts from their own website. Each week read five more (ops/WEB.md, the sandbox, never WebFetch), check the postcode is in the right council, and add
+The register has 267 businesses; 51 have facts from their own website. Each week read five more (ops/WEB.md, the sandbox, never WebFetch), check the postcode is in the right council, and add
 website, says (3 to 5 facts), says_checked, and prices to the two data files. Their page opens to Google by itself. Aim: 120 by the end of June.
 
 ## Next guides, in this order (one a week)
 | # | Article | Why (what people type) | Read |
 |---|---|---|---|
-| 1 | Dog day care prices | "dog day care cost per day" | the day care businesses on the registers |
-| 2 | Dog home boarding prices and rules | "home boarding dogs cost", "licence" | Defra's home boarding guidance, home boarders' price pages |
-| 3 | Kennels near Gatwick, Heathrow and Stansted | "kennels near heathrow airport" | Ashview, Willows, Hickstead and others on the registers |
-| 4 | Can kennels give insulin or medication? | "cattery that gives insulin injections" | places already read: Copdock, Coxford Down, Clay Hill, Alpine |
-| 5 | First time in kennels: how to prepare a dog, and trial days | "first time in kennels" | Dogs Trust, RSPCA, kennels' own advice |
-| 6 | Dog shows in 2027, by month | "dog shows 2027" | data/events.json, The Kennel Club, organisers |
-| 7 | Kennels that take puppies: the age limits | "how old does a puppy have to be for kennels" | kennels' own rules, Defra |
-| 8 | Raw feeding, own food and special diets in kennels | "kennels raw food" | kennels' own rules |
-| 9 | Christmas kennels: who is open, minimum stays and double rates (live by 1 September) | "kennels open christmas day" | data/prices.json, re-read in August |
+| 1 | Dog home boarding prices and rules | "home boarding dogs cost", "licence" | Defra's home boarding guidance, home boarders' price pages |
+| 2 | Kennels near Gatwick, Heathrow and Stansted | "kennels near heathrow airport" | Ashview, Willows, Hickstead and others on the registers |
+| 3 | Can kennels give insulin or medication? | "cattery that gives insulin injections" | places already read: Copdock, Coxford Down, Clay Hill, Alpine |
+| 4 | First time in kennels: how to prepare a dog, and trial days | "first time in kennels" | Dogs Trust, RSPCA, kennels' own advice |
+| 5 | Dog shows in 2027, by month | "dog shows 2027" | data/events.json, The Kennel Club, organisers |
+| 6 | Kennels that take puppies: the age limits | "how old does a puppy have to be for kennels" | kennels' own rules, Defra |
+| 7 | Raw feeding, own food and special diets in kennels | "kennels raw food" | kennels' own rules |
+| 8 | Christmas kennels: who is open, minimum stays and double rates (live by 1 September) | "kennels open christmas day" | data/prices.json, re-read in August |
+
+## What a page has to have (set on 31 December 2026)
+We read the pages that come up first for five searches: English Bacchus, dog day care prices, Christmas wedding venues in Sussex, smoke control areas and heat pump tariffs.
+They run from 285 words to 2,742, so length isn't what puts them there. The shortest one is a government page that gives its answer in the first 58 words.
+What beats them is what they leave out: prices that are missing, years old or behind a paywall, sets of city pages that all say the same thing, and tariff pages with three different dates on them.
+1. The answer, with a number in it, in the first two sentences.
+2. A table of facts we read ourselves that day. Each row links to where it came from, and the page says the date.
+3. One thing nobody else has: a price compared across the whole register, a sum worked out for two people, a mistake on the official page, a closure date.
+4. Help choosing. "Under £20", "with a dog", "for a big family". Say which one we'd pick and why.
+5. Real names and real numbers, and what we couldn't find out.
+6. A title that says exactly what's on the page, with the number or the place in it. Up to 62 characters, and no two pages the same.
+7. A description in whole sentences, 110 to 160 characters. It should answer the question too.
+8. Links to it from three pages that already get seen, and a line in this file.
+9. A date to read the sources again.
+Leave it out if we can't meet number 2 or number 3. A page that only says what the others say won't be clicked.
 
 ## How to write one
 1. Read at least ten first-hand sources that day. Put every price and rule in data/prices.json with the day you read it.

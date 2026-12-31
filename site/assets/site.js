@@ -24,3 +24,8 @@ document.querySelectorAll('.reg-tools').forEach(function (tools) {
   if (s) s.addEventListener('change', function () { area = s.value; apply(); });
   apply();
 });
+
+/* a link to a region opens its price list */
+(function(){function o(){var d=location.hash&&document.getElementById(location.hash.slice(1));if(d&&d.tagName==="DETAILS"&&!d.open){d.open=true;d.scrollIntoView()}}
+addEventListener("hashchange",o);o();
+document.addEventListener("click",function(v){var a=v.target.closest&&v.target.closest('a[href^="#"]');if(a&&a.getAttribute("href")===location.hash)setTimeout(o,0)})})();
