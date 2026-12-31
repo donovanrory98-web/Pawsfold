@@ -2087,6 +2087,415 @@
     "A family pen for up to four cats, and a separate isolation pen",
     "Space for a maximum of 40 cats"
    ]
+  },
+  "church-farm-boarding-kennels-and-cattery": {
+   "website": "https://www.churchfarmboardingkennels.co.uk/",
+   "says": [
+    "Heated kennels, and a cattery that is heated and air conditioned",
+    "Eight exercise runs and grass paddocks",
+    "A vet on call 24 hours a day",
+    "Drop-off and collection Monday to Friday, 9am to 12pm and 2pm to 4pm; weekends and bank holidays by arrangement",
+    "£50 deposit, taken off the final bill"
+   ],
+   "says_checked": "31 December 2026"
+  },
+  "rose-cottage-farm-kennels-and-cattery": {
+   "website": "https://rosecottagefarmkennels.co.uk/",
+   "says": [
+    "In Haxby, three miles from the centre of York",
+    "New owners since 2021, who have put new heating in the kennels and the cattery",
+    "Food, beds and bedding included in the price",
+    "Drop-off and collection 9:30am to 10:30am or 4pm to 5pm",
+    "Two-day minimum for overnight stays"
+   ],
+   "says_checked": "31 December 2026"
+  },
+  "cherries-cattery": {
+   "website": "https://www.cherriescattery.com/",
+   "says": [
+    "Indoor pens, or indoor pens with an outside area",
+    "Gives medication and follows special diets",
+    "You can watch your cat on a webcam for an extra charge",
+    "Takes bookings of any length; ring first for more than a month",
+    "Cats must be vaccinated and up to date with flea and worm treatment"
+   ],
+   "says_checked": "31 December 2026"
+  },
+  "brook-farm-cattery": {
+   "website": "https://www.brookfarmcattery.co.uk/",
+   "says": [
+    "Family-run, in Hindley Green",
+    "Indoor rooms, or outdoor rooms with a secure veranda",
+    "Heating or fans, beds, toys and food supplied, or bring your own",
+    "Drop-off and collection 10am to 12pm every day",
+    "£20 deposit",
+    "Cats must be neutered, vaccinated and treated for fleas and worms"
+   ],
+   "says_checked": "31 December 2026"
+  },
+  "lindcoly-kennels-and-cattery": {
+   "website": "https://lindcolykennelsandcattery.com/",
+   "says": [
+    "A family business with more than 40 years' experience",
+    "Dogs walked in the countryside twice a day",
+    "Heated, family-size cat chalets with covered runs",
+    "Money off for bringing your own food, for two pets sharing, and for stays of 28 days or more",
+    "Grooming and microchipping on site"
+   ],
+   "says_checked": "31 December 2026"
+  },
+  "clay-hill-cattery": {
+   "website": "https://clayhillcattery.co.uk/",
+   "says": [
+    "A family-run indoor cattery, five miles from Stowmarket and from Hadleigh",
+    "Open Monday to Friday 10am to 6pm and Saturday 10am to 4pm; closed on Sundays and bank holidays",
+    "Takes cats that need insulin, at £18 a day in 2027",
+    "10% or more off stays of 30 days and over",
+    "£40 deposit for new customers"
+   ],
+   "says_checked": "31 December 2026"
+  },
+  "cress-green-cattery": {
+   "website": "https://www.cressgreencattery.co.uk/",
+   "says": [
+    "21 heated chalets, each with a raised bed, a cat flap and a play area",
+    "Two larger family chalets for up to four cats",
+    "A vet on call 24 hours a day",
+    "Three-day minimum; you pay when you collect"
+   ],
+   "says_checked": "31 December 2026"
+  },
+  "moss-hall-farm-cattery": {
+   "website": "https://www.mosshallfarmcattery.co.uk/",
+   "says": [
+    "Collects and delivers cats, £10 each way",
+    "Open mornings and late afternoons on weekdays and mornings at weekends; closed on Wednesdays and bank holidays",
+    "£1 a day extra for a cat on medication",
+    "Will clip nails, £10",
+    "Cats need a certificate for flu and enteritis vaccines"
+   ],
+   "says_checked": "31 December 2026"
+  },
+  "the-alpine-hotel-for-cats": {
+   "website": "https://www.alpinehotelforcats.co.uk/",
+   "says": [
+    "In Ashurst Wood, near East Grinstead, open since 1990",
+    "Heated chalets, and family houses for up to six cats from one home",
+    "Suites with extra play space for long stays",
+    "Takes rabbits and guinea pigs too",
+    "Cash or cheque only"
+   ],
+   "says_checked": "31 December 2026"
+  },
+  "bishops-waltham-cattery": {
+   "website": "https://www.bishopswalthamcattery.com/",
+   "says": [
+    "Family-run, just outside Bishops Waltham, with views over the Meon Valley",
+    "Money off stays of more than 30 days, paid monthly in advance",
+    "£35 minimum charge for a short stay",
+    "Cash, cheque or bank transfer; no cards"
+   ],
+   "says_checked": "31 December 2026"
+  },
+  "hocus-pocus-cat-hotel": {
+   "website": "https://www.hocuspocuscathotel.com/",
+   "says": [
+    "A small family-run cat hotel in Cavendish",
+    "Every suite is double size, with an insulated, heated bedroom and a six-foot run",
+    "Viewings on Saturdays from 10am to 12pm, by appointment",
+    "Three-day minimum",
+    "Send a copy of the vaccination card with your booking form"
+   ],
+   "says_checked": "31 December 2026"
+  },
+  "old-school-cattery": {
+   "website": "https://www.oldschoolcattery.co.uk/",
+   "says": [
+    "In Whepstead, a few miles from Bury St Edmunds",
+    "Double-size pens, centrally heated and double glazed",
+    "Open Monday to Saturday 9:30am to 11:30am and 4:30pm to 6:30pm, and Sunday 9:30am to 11:30am",
+    "£40 deposit",
+    "Doesn't take un-neutered males over five months or un-neutered females over six"
+   ],
+   "says_checked": "31 December 2026"
+  },
+  "the-poynings-cat-boarding-hotel": {
+   "website": "https://catsholiday.co.uk/",
+   "says": [
+    "A small family-run cattery just outside Brighton",
+    "Every run is heated; food, litter and toys are included",
+    "Gives tablets, liquids and drops at no extra charge, but not injections",
+    "Open daily from 9am to 11am for drop-off and collection",
+    "Prefers a photo of the vaccination card by email before you arrive"
+   ],
+   "says_checked": "31 December 2026"
+  },
+  "longcroft-boarding-kennels-and-cattery": {
+   "website": "https://www.longcroftboardingkennels.co.uk/",
+   "says": [
+    "Family-run for more than 25 years",
+    "Dogs are exercised one at a time in enclosed paddocks, at least three times a day",
+    "Food included, or 50p a day off if you bring your own",
+    "Visit without an appointment during opening hours",
+    "Doesn't take XL Bullies"
+   ],
+   "says_checked": "31 December 2026"
+  },
+  "nursery-cottage-cattery": {
+   "website": "https://www.nurserycottagecattery.co.uk/",
+   "says": [
+    "Open Monday to Saturday 9am to 11am and 4:30pm to 6pm; closed on Sundays",
+    "One, two or three cats from the same home can share"
+   ],
+   "says_checked": "31 December 2026"
+  },
+  "appletree-cattery": {
+   "website": "https://appletreecattery.co.uk/",
+   "says": [
+    "Open since 1986",
+    "Food and VAT included in the price",
+    "No charge for the last day if you collect before 12 noon",
+    "Bring the vaccination card on every visit"
+   ],
+   "says_checked": "31 December 2026"
+  },
+  "bryony-cottage-cattery": {
+   "website": "https://www.bryonycottagecattery.co.uk/",
+   "says": [
+    "Insulated, full-height chalets with thermostat-controlled heaters",
+    "Open Monday to Friday 8am to 10am and 5pm to 7pm, and weekends 9am to 11am",
+    "Three-day minimum, or six days at Christmas and Easter",
+    "A quarter of the bill to book",
+    "Vaccinations must be finished at least two weeks before the stay"
+   ],
+   "says_checked": "31 December 2026"
+  },
+  "hydegate-pet-resort-ltd": {
+   "website": "https://www.hydegatepetresort.co.uk/",
+   "says": [
+    "Boarding pets since 1987",
+    "Climate-controlled cat pods, each with an indoor bedroom and an outdoor run",
+    "Grooming and training on site",
+    "Check in and collect between 8:30am and 4pm"
+   ],
+   "says_checked": "31 December 2026"
+  },
+  "three-oaks-boarding-kennels": {
+   "website": "https://threeoaksboardingkennels.co.uk/",
+   "says": [
+    "Family-run since 1998, on the Botley Road in Bishops Waltham",
+    "Drop-off 3pm to 5pm and collection 9am to 11am, seven days a week",
+    "Kennels heated in winter and air conditioned in summer, with a speaker in each",
+    "Beds, bedding and bowls supplied",
+    "Collects and delivers at £3 a mile"
+   ],
+   "says_checked": "31 December 2026"
+  },
+  "ashview-cattery": {
+   "website": "https://ashviewcattery.co.uk/",
+   "says": [
+    "10 to 15 minutes from Heathrow Airport",
+    "Interconnecting chalets for three or four cats",
+    "Collects and delivers within three miles, from £10",
+    "Cats need flu and enteritis vaccines within the last 12 months, and preferably leukaemia"
+   ],
+   "says_checked": "31 December 2026"
+  },
+  "coxford-down-cattery": {
+   "website": "https://www.coxforddowncattery.co.uk/",
+   "says": [
+    "Heated suites on two floors that look out over the gardens",
+    "Food, bedding, toys and treats included",
+    "Open daily 9am to 10:30am and 4:30pm to 6pm; no arrivals or collections on 24, 25 or 26 December",
+    "Used to diabetic cats and insulin injections",
+    "Money off stays of more than four weeks"
+   ],
+   "says_checked": "31 December 2026"
+  },
+  "peacehaven-boarding-kennels": {
+   "website": "https://peacehavenboardingkennels.com/",
+   "says": [
+    "Heated, insulated kennels, each with its own run",
+    "Day stays from £15",
+    "Money off your sixth stay",
+    "Drop off between 8am and 10am, and collect between 8am and 10am"
+   ],
+   "says_checked": "31 December 2026"
+  },
+  "hest-bank-kennels": {
+   "website": "https://www.hestbankkennels.co.uk/",
+   "says": [
+    "More than 50 years in business",
+    "Climate-controlled heating and ventilation",
+    "Medication given at no extra charge",
+    "Also boards birds, reptiles, rabbits and guinea pigs",
+    "Extra ten-minute exercise sessions, £4"
+   ],
+   "says_checked": "31 December 2026"
+  },
+  "brookfield-place-kennels": {
+   "website": "https://www.brookfieldplacekennels.co.uk/",
+   "says": [
+    "12 kennels, each with a heated 2m by 2m room and a larger open section",
+    "20 acres of private land to walk in, and a secure one-acre field off the lead",
+    "Two-day minimum at weekends",
+    "A dog groomer on site"
+   ],
+   "says_checked": "31 December 2026"
+  },
+  "harvest-kennels": {
+   "website": "https://www.harvestkennels.co.uk/",
+   "says": [
+    "Underfloor heating in every kennel, kept at 18°C day and night",
+    "Drop-off and collection between 7:30am and 7pm, by arrangement",
+    "Bowls, toys and vet bedding supplied",
+    "Offers a meeting with you and your dog before the stay"
+   ],
+   "says_checked": "31 December 2026"
+  },
+  "penny-paws-kennels": {
+   "website": "https://www.pennypawskennels.co.uk/",
+   "says": [
+    "Nine kennels, family-run at the foot of the South Downs",
+    "Two walks a day across the family's farm",
+    "A heat lamp in each kennel in winter",
+    "You bring the food and the bed"
+   ],
+   "says_checked": "31 December 2026",
+   "stated_stars": 5
+  },
+  "ranworth-lodge-kennels": {
+   "website": "https://ranworthlodgekennels.co.uk/",
+   "says": [
+    "28 rooms, with 24-hour CCTV and fire detection",
+    "Secure fields, and an agility paddock for energetic dogs",
+    "Four-night minimum charge in the main school holidays",
+    "No charge for the last day if you collect before 10:30am"
+   ],
+   "says_checked": "31 December 2026"
+  },
+  "harfields-pet-retreat": {
+   "website": "https://www.harfieldspetretreat.co.uk/",
+   "says": [
+    "22 heated, air-conditioned suites for small and medium dogs, up to 50cm at the shoulder",
+    "Four outdoor sessions a day",
+    "Drop-off 9am to 11am and collection 3pm to 5pm",
+    "You bring your dog's usual food",
+    "24-hour vet cover"
+   ],
+   "says_checked": "31 December 2026"
+  },
+  "otford-boarding-kennels": {
+   "website": "https://www.otfordboardingkennels.co.uk/",
+   "says": [
+    "Open every day except Christmas Day, 9am to 4pm",
+    "Vet fees insured up to £1,500",
+    "A vet on call 24 hours, with the surgery two miles away",
+    "Prices include VAT"
+   ],
+   "says_checked": "31 December 2026"
+  },
+  "boundary-kennels": {
+   "website": "https://www.boundarykennels.co.uk/",
+   "says": [
+    "Takes working dogs, older dogs and dogs with conditions such as diabetes, after an assessment",
+    "A heat mat in every kennel, and an outside run by day",
+    "Open every day of the year, 9am to 5pm",
+    "Vaccinations at least 14 days before the stay"
+   ],
+   "says_checked": "31 December 2026"
+  },
+  "pine-farm-kennels": {
+   "website": "https://www.pinefarmkennels.com/",
+   "says": [
+    "Family-run, between Mildenhall and Lakenheath",
+    "Underfloor heating or radiators in every kennel, and an indoor heated cattery",
+    "Drop-off and collection 9:30am to 10:30am or 4pm to 5pm; closed on bank holidays",
+    "Vaccinations at least two weeks before the stay"
+   ],
+   "says_checked": "31 December 2026"
+  },
+  "eardley-hall-kennels": {
+   "website": "https://www.eardleyhallkennels.com/",
+   "says": [
+    "Family-run since 1982",
+    "Gives medication for £2 a night",
+    "Vaccination certificate from the last 12 months needed"
+   ],
+   "says_checked": "31 December 2026"
+  },
+  "copdock-kennels-and-cattery": {
+   "website": "https://www.copdockkennels.co.uk/",
+   "says": [
+    "Indoor cattery with 15 pens, some double",
+    "Medication and insulin injections at no extra charge",
+    "Welcomes visits during opening hours",
+    "Suggests a taster day for puppies, kittens and older pets who haven't stayed anywhere before"
+   ],
+   "says_checked": "31 December 2026"
+  },
+  "the-willows-cattery": {
+   "website": "https://www.willowscattery.co.uk/",
+   "says": [
+    "Family-run since 1989, just off the A23 ten miles north of Brighton",
+    "Individually heated units, spaced so cats can see each other but not touch",
+    "Two meals a day for adult cats, with special diets catered for",
+    "Arrivals and departures by appointment",
+    "Doesn't take un-neutered males over seven months"
+   ],
+   "says_checked": "31 December 2026",
+   "stated_stars": 5
+  },
+  "hickstead-lodge-cattery": {
+   "website": "https://www.hicksteadlodgecattery.co.uk/",
+   "says": [
+    "Built in 2016 in woodland just off the A23, on the way to Gatwick",
+    "Run by a couple, one with 20 years in vet practices, boarding and rescue",
+    "Open 10am to 12pm daily, and 4pm to 5:30pm Monday to Friday; no drop-offs or collections on bank holidays",
+    "Closed from 19 December 2026 to 14 January 2027 and from 22 May to 6 June 2027"
+   ],
+   "says_checked": "31 December 2026",
+   "stated_stars": 5
+  },
+  "quarhouse-cattery-and-dog-services": {
+   "website": "https://www.quarhousecattery.co.uk/",
+   "says": [
+    "Family-run since 2011, high above Brimscombe near Stroud",
+    "Boards cats in the cattery, and dogs at home",
+    "Doggy day creche five days a week",
+    "Visits by appointment"
+   ],
+   "says_checked": "31 December 2026"
+  },
+  "penny-lane-cattery": {
+   "website": "https://www.pennylanecattery.com/",
+   "says": [
+    "Open since 2010, in Swalecliffe near Whitstable",
+    "Open seven days a week, with no extra charge for bank holidays or Christmas",
+    "Takes cats with medical and dietary needs, but not diabetes",
+    "Long and short stays"
+   ],
+   "says_checked": "31 December 2026"
+  },
+  "warren-house-cattery": {
+   "website": "https://www.warrenhousecattery.co.uk/",
+   "says": [
+    "Boarding cats for more than 50 years, and the family lives on site",
+    "Open Monday to Saturday 9am to 11am and 4:30pm to 6:30pm, and 9am to 11am on Sundays and bank holidays",
+    "The vaccination card stays with the cat during its stay"
+   ],
+   "says_checked": "31 December 2026"
+  },
+  "park-farm-cattery": {
+   "website": "https://parkfarmcattery.co.uk/",
+   "says": [
+    "In the countryside just outside Burton upon Trent, open all year",
+    "Indoor pens with central heating and heated beds you can have set for your cat",
+    "Come and look round Monday to Saturday, 9:30am to 10:30am",
+    "Special rates for more than one pet",
+    "Long and short stays"
+   ],
+   "says_checked": "31 December 2026"
   }
  }
 }

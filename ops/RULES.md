@@ -14,6 +14,7 @@ Every agent that changes this site follows these. They override any older instru
 8. Council register pages and the star-ratings-by-council page are built from data/register.json. When you re-check a council's register, update the places and that council's "checked" date, then rebuild.
 9. REGISTERS (22 Dec 2026): 20 council areas now. When adding a council, set "scope": "kc" if only kennels, catteries and commercial day care are listed (home boarders left out), and add only licences that haven't expired. Never list "private boarder" rows or a person's own name. The area page, home directory and ratings table build themselves.
 10. ONE ADDRESS PER PAGE: tools/clean_urls.py runs last on deploy. In emails use the address without .html.
+11. GUIDES AND PRICES (Rory, 31 Dec 2026: go down the article route). Read ops/ARTICLES.md before writing a guide: it has the queue, how to write one and how to check what works. Prices, minimum stays, deposits, busy dates and vaccination rules live in data/prices.json; what a business says about itself lives in data/register.json "enrich" with "says_checked". Change them there only: the guides, council pages, business pages and homepage all read from them. Before adding a business's website, check that its postcode is in the council that licenses it: many kennels share a name.
 
 These apply to every agent working on Pawsfold (https://www.pawsfold.co.uk). Rory wrote or approved each one.
 

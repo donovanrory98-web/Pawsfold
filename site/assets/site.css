@@ -406,3 +406,7 @@ h1{font-size:clamp(2.4rem,5.4vw,4.2rem);line-height:1.04}
 .prose .tmap{max-width:none}
 @media(min-width:900px){.prose .tmap{width:min(1120px,calc(100vw - 48px));margin-left:50%;transform:translateX(-50%)}}
 /* map pictures end */
+
+.stars-table th small{display:block;font:400 .86rem/1.35 var(--body,inherit);color:var(--ink2);margin-top:2px}.prose .stars-table td b{color:var(--ink)}
+.guide-list li{padding:10px 0}.guide-list li p{margin:4px 0 0;color:var(--ink2)}
+@media(max-width:640px){.stack{overflow:visible}.stack thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}.stack table,.stack tbody,.stack tr,.stack th,.stack td{display:block}.stack .stars-table{background:none;border:0;border-radius:0}.stack tr{background:var(--card);border:1px solid var(--line);border-radius:8px;margin:0 0 12px;padding:12px 14px}.stack tbody th{padding:0 0 6px;border:0}.stack .stars-table td{display:grid;grid-template-columns:8.2rem minmax(0,1fr);gap:10px;padding:6px 0;border:0;border-top:1px solid var(--line)}.stack td::before{content:attr(data-l);color:var(--ink2);font-size:.9rem;font-weight:700}.stack td.none{display:none!important}}

@@ -1,8 +1,10 @@
 """Pawsfold: build the static site from data/register.json. Safe to re-run; rewrites site/*.html.
 Rules: only businesses on a council's licence register; never a home address; facts only from
 the council register or the business itself; every listing dated."""
-import html, json, os, re
+import datetime, html, json, os, re, sys
 from collections import Counter
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import price_pages as PP
 
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..")
 SITE = os.path.join(ROOT, "site")
@@ -18,6 +20,7 @@ for name, kind, council, place, stars in D["places"]:
     P.append(dict(name=name, kind=kind, council=council, place=place, stars=stars, slug=slug))
 EN = D.get("enrich", {})
 for p in P: p.update(EN.get(p["slug"], {}))
+PP.setup(P, C)
 UNS = {"cat": ("1493548578639-b0c241186eb0", "Erik-Jan Leusink", "A cat dozing on a blanket"),
        "cat2": ("1546618389-edc7251944b1", "Alexander McFeron", "A black cat on a knitted blanket"),
        "dog": ("1590590024926-6eece48bf24e", "Dan (danmakesgames)", "A springer spaniel in a field"),
@@ -55,7 +58,11 @@ DRIFT_SVG = ('<div class="drift" aria-hidden="true"><svg viewBox="0 0 1440 70" p
              '<path class="d-snow" d="M0 38 C120 14 240 16 360 30 S600 52 720 34 960 8 1080 24 1320 50 1440 30 V70 H0Z"/>'
              '<path class="d-ground" d="M0 52 C160 36 300 40 420 48 S660 62 800 50 1040 32 1180 44 1380 62 1440 52 V70 H0Z"/></svg></div>')
 INDEXED = []
+def fit(t, brand=" | Pawsfold"):
+    """Search results cut titles at about 60 characters, so the brand goes on only when it fits."""
+    t = t.replace(brand, ""); return t + brand if len(t + brand) <= 62 else t
 def page(path, title, desc, body, ld=None, h1_crumbs=None, index=True):
+    title = fit(title)
     if index and path not in INDEXED: INDEXED.append(path)
     up = "../" * path.count("/")
     XMAS_CLASS = ""
@@ -93,9 +100,9 @@ def page(path, title, desc, body, ld=None, h1_crumbs=None, index=True):
 {DRIFT}<footer class="foot"><div class="wrap foot-in">
 <div><a class="logo" href="{up or './'}">Pawsfold</a><p>An independent UK guide to licensed kennels, catteries, puppy yoga and dog events, built from council licence registers. Every business here is on its council's licence register, and every entry carries the date we checked it.</p></div>
 <div><h2>Find</h2><ul><li><a href="{up}catteries-sussex.html">Licensed catteries</a></li><li><a href="{up}dog-kennels-sussex.html">Licensed dog kennels</a></li><li><a href="{up}kennel-cattery-star-ratings-by-council.html">Star ratings by council</a></li>{"".join(f'<li><a href="{up}{AREA_PAGE[k]}">{e(C[k]["area"])}</a></li>' for k in AREA_PAGE)}</ul></div>
-<div><h2>Guides</h2><ul><li><a href="{up}guides/kennel-and-cattery-star-ratings.html">What the star ratings mean</a></li><li><a href="{up}guides/questions-to-ask-before-booking-kennels.html">Questions to ask before you book</a></li><li><a href="{up}guides/kennels-or-home-boarding.html">Kennels or home boarding?</a></li><li><a href="{up}whats-on.html">Dog events in the UK</a></li><li><a href="{up}puppy-yoga.html">Puppy yoga in the UK</a></li><li><a href="{up}puppy-therapy-for-workplaces.html">Puppy therapy for workplaces</a></li></ul></div>
+<div><h2>Guides</h2><ul><li><a href="{up}guides/kennel-prices.html">Kennel prices</a></li><li><a href="{up}guides/cattery-prices.html">Cattery prices</a></li><li><a href="{up}guides/vaccinations-for-kennels-and-catteries.html">Vaccinations before boarding</a></li><li><a href="{up}guides/long-stay-cat-boarding.html">Long stays for cats</a></li><li><a href="{up}guides/kennel-and-cattery-star-ratings.html">What the star ratings mean</a></li><li><a href="{up}guides/questions-to-ask-before-booking-kennels.html">Questions to ask before you book</a></li><li><a href="{up}guides/kennels-or-home-boarding.html">Kennels or home boarding?</a></li><li><a href="{up}whats-on.html">Dog events in the UK</a></li><li><a href="{up}puppy-yoga.html">Puppy yoga in the UK</a></li><li><a href="{up}puppy-therapy-for-workplaces.html">Puppy therapy for workplaces</a></li></ul></div>
 <div><h2>Pawsfold</h2><ul><li><a href="{up}about.html">How we check</a></li><li><a href="{up}list-your-business.html">List your business, free</a></li><li><a href="{up}privacy.html">Privacy notice</a></li><li><a href="{up}terms.html">Terms of use</a></li></ul></div>
-</div><div class="wrap foot-base"><span>© 2026 Pawsfold</span><span>Licence registers checked {CHECKED}</span></div></footer>
+</div><div class="wrap foot-base"><span>© {datetime.date.today().year} Pawsfold</span><span>Licence registers checked {CHECKED}</span></div></footer>
 <script src="{up}assets/site.js" defer></script>
 </body>
 </html>
@@ -223,7 +230,7 @@ home = f"""<section class="hero"><div class="wrap hero-in">
 <h1>Licensed kennels and catteries, checked against the council&rsquo;s own register</h1>
 <p class="lede">Every kennel, cattery and dog boarder here holds a licence from its council. We've checked each one against the council's own register, and we show you the star rating the inspector gave, wherever the council publishes it.</p>
 <p class="hero-jump"><a class="btn primary" href="#register">See all {len(P)} we&rsquo;ve checked</a><a class="textlink" href="guides/questions-to-ask-before-booking-kennels.html">What to ask on a visit</a></p>
-<p class="season"><span>{"Away over Christmas or New Year? The nicest places fill up first, so book a visit soon." if XMAS else "Booking for Easter or the summer holidays? The best places fill first, so visit early."}</span></p>
+<p class="season"><span>{"Away over Christmas or New Year? The nicest places fill up first, so book a visit soon." if datetime.date.today().month in (10, 11) or (datetime.date.today().month == 12 and datetime.date.today().day < 21) else "Booking for Easter or the summer holidays? The best places fill first, so visit early."}</span></p>
 </div>
 <div class="hero-art"><!--pic:slot--></div>
 </div></section>
@@ -236,7 +243,7 @@ home = f"""<section class="hero"><div class="wrap hero-in">
 <p class="note">Checked against each council's register on {CHECKED}. Horsham and Mid Sussex don't publish star ratings, so for those we show a rating only when the business tells us its own.</p>
 </section>
 
-<section class="wrap block" id="boarding-prices"><h2>How much does pet boarding cost in Sussex?</h2><p>Two published price examples from businesses already in our register. These are not county averages or guaranteed quotes.</p><ul><li>Hammerpond Kennels &amp; Cattery, Plummers Plain: £32.95 per day for one dog, £20.95 for one cat. <a href="https://hammerpondkennels.co.uk/prices/">Published rates and booking terms</a>.</li><li>Acorn Cattery, West Chiltington: £18 per day for one cat from 1 December 2026, according to the business information already in our guide.</li></ul><p>Ask about minimum stays, peak dates, food, medication and deposits; check current prices and availability directly before booking.</p></section>
+{PP.home_block()}
 <section class="wrap block split"><div><h2>What the stars mean</h2>
 <p>An inspector visits before the council grants a licence. The rating comes from two things: how well the place meets the welfare standards, and its track record. Four or five stars means it goes beyond the minimum.</p>
 <p>A newer business often starts lower simply because it has no track record yet, so a three-star newcomer can be a lovely place. Ask them.</p>
@@ -279,8 +286,10 @@ def which(items, where):
     if low: li.append(f"<li><b>Rated one or two stars:</b> {len(low)} here. Two stars can simply mean a new business. One star means the inspector found minor failings, so ask what they were and what has changed.</li>")
     if not any(p["stars"] for p in items): li.append("<li><b>Ask for the rating.</b> The council doesn't put star ratings on its public list, but every licence has one printed on it, and the licence has to be on display. Anyone proud of theirs will show you.</li>")
     out = f'<section class="block" id="which"><h2>Which should you choose{where}?</h2><ul class="ticks plain">{"".join(li)}</ul>'
-    if said:
-        out += "<h3>What we know about each one</h3>" + "".join(f'<p><b><a href="kennels/{p["slug"]}.html">{e(p["name"])}</a></b> ({KIND[p["kind"]].lower()}{", " + e(p["place"]) if p["place"] else ""}). {" ".join(e(x).rstrip(".") + "." for x in p["says"])}</p>' for p in sorted(said, key=lambda p: p["name"])) + f'<p class="note">From each business\'s own website, checked {CHECKED}.</p>'
+    if said and len(items) > 60:
+        out += '<p>We\'ve read what ' + str(len(said)) + ' of these say on their own websites: their pages show opening hours, prices and rules. Compare <a class="textlink" href="guides/' + ('cattery' if sum(p['kind'] == 'cats' for p in items) > sum(p['kind'] == 'dogs' for p in items) else 'kennel') + '-prices.html">prices side by side</a>.</p>'
+    elif said:
+        out += "<h3>What we know about each one</h3>" + "".join(f'<p><b><a href="kennels/{p["slug"]}.html">{e(p["name"])}</a></b> ({KIND[p["kind"]].lower()}{", " + e(p["place"]) if p["place"] else ""}). {" ".join(e(x).rstrip(".") + "." for x in p["says"])}</p>' for p in sorted(said, key=lambda p: p["name"])) + '<p class="note">From each business\'s own website, read in December 2026.</p>'
     return out + '<p>Not sure whether kennels suit your dog at all? Read <a class="textlink" href="guides/kennels-or-home-boarding.html">kennels or home boarding: which is right?</a></p></section>'
 def star_dist(items):
     return Counter(p["stars"] for p in items if p["stars"])
@@ -311,7 +320,7 @@ for k, path in AREA_PAGE.items():
             else "The council's register doesn't publish star ratings yet, so ask each business to show you its licence.")
     list_page(path, f"Kennels & Catteries in {a}: {len(items)} Licensed | Pawsfold",
               f"{len(items)} kennels, catteries and dog boarders in {a}, checked against {C[k]['name']}'s licence register on {CK(k)}.",
-              f"Kennels and catteries in {a}", f"{len(items)} licensed businesses on {e(C[k]['name'])}'s register, checked {CK(k)}. {note}", items, a, extra=area_stats(k, items), after=which(items, f" in {e(a)}"))
+              f"Kennels and catteries in {a}", f"{len(items)} licensed businesses on {e(C[k]['name'])}'s register, checked {CK(k)}. {note}", items, a, extra=area_stats(k, items), after=PP.area_block(a, [p["slug"] for p in items]) + which(items, f" in {e(a)}"))
 
 # ---------- star ratings by council (the registers, compared) ----------
 _rows = []; _pub = []; _all_rated = Counter()
@@ -335,7 +344,7 @@ _sr = (f'<div class="wrap"><nav class="crumbs" aria-label="Breadcrumb"><ol><li><
        f'<section class="block split"><div><h2>What the stars mean</h2><p>The rating comes from two things: how well the place meets the welfare standards, and its track record. Five stars means higher standards and a low-risk history, and earns the longest licence, three years.</p><p>A newer business often starts lower simply because it has no track record yet, so ask. <a class="textlink" href="guides/kennel-and-cattery-star-ratings.html">How star ratings work</a></p></div><div>{STARS_TABLE}</div></section>'
        '<aside class="aside"><h2>Use these figures</h2><p>You\'re welcome to use this table, with a link to this page. If you\'re a council and we\'ve misread your register, email rory@pawsfold.co.uk and we\'ll correct it the same day.</p></aside></div>')
 write("kennel-cattery-star-ratings-by-council.html", page("kennel-cattery-star-ratings-by-council.html", "Kennel & Cattery Star Ratings by Council | Pawsfold",
-      f"What council licence registers show about kennels and catteries: {len(P)} licensed businesses in {len(AREA_PAGE)} areas, which councils publish star ratings, and how many hold five stars.",
+      f"What council registers show about {len(P)} licensed kennels and catteries in {len(AREA_PAGE)} areas: who publishes star ratings, and how many hold five stars.",
       _sr, [{"@context": "https://schema.org", "@type": "Dataset", "name": "Kennel and cattery licence star ratings by council",
              "description": "Licensed animal boarding businesses and their published star ratings on council licence registers, counted by Pawsfold.",
              "url": BASE + "/kennel-cattery-star-ratings-by-council.html", "creator": {"@type": "Organization", "name": "Pawsfold"},
@@ -418,24 +427,44 @@ G2 = (f'<div class="wrap prose"><nav class="crumbs" aria-label="Breadcrumb"><ol>
       + "<!--photo:dog:wide-->" + "".join(f"<h2>{e(q)}</h2><p>{e(a)}</p><p><b>A good answer:</b> {e(GOOD[q])}</p>" for q, a in MORE_Q) +
       '<h2>Which places can you rule out?</h2><ul><li>No licence on show, or a licence for a different activity from the one you want.</li><li>More animals than the number printed on the licence.</li><li>No interest in your vaccination record.</li><li>You can\'t see where your pet will sleep.</li></ul>'
       f'<p class="note">The rules quoted here come from Defra\'s <a href="{GUIDANCE}" rel="noopener">statutory guidance for councils</a>, read on 22 December 2026.</p>'
+      '<h2>What will it cost?</h2><p>About ' + PP.near(PP.rng("dog")[1]) + ' a day for a dog and ' + PP.near(PP.rng("cat")[1]) + ' for a cat, going by the price lists we\'ve read. See <a href="kennel-prices.html">kennel prices</a> and <a href="cattery-prices.html">cattery prices</a>, and <a href="vaccinations-for-kennels-and-catteries.html">which vaccinations they\'ll ask for</a>.</p>'
       '<h2>When to book</h2><p>The best kennels and catteries fill up early for Easter, the summer holidays and Christmas. If you know your dates, book a visit as soon as you can.</p></div>')
 write("guides/questions-to-ask-before-booking-kennels.html", page("guides/questions-to-ask-before-booking-kennels.html",
       "10 Questions to Ask a Kennel or Cattery Before You Book | Pawsfold",
       "What to ask a kennel or cattery before you book: the licence, a visit, vaccinations, exercise, vets, food and medicine.", G2, [faq_ld(MORE_Q)]))
-write("guides/index.html", page("guides/index.html", "Guides to Kennels & Catteries | Pawsfold", "Pawsfold's guides to choosing a licensed kennel or cattery.",
-      '<div class="wrap prose"><h1>Guides</h1><ul class="guide-list"><li><a href="kennel-and-cattery-star-ratings.html">Kennel and cattery star ratings, explained</a></li><li><a href="questions-to-ask-before-booking-kennels.html">Questions to ask a kennel or cattery before you book</a></li><li><a href="kennels-or-home-boarding.html">Kennels, home boarding or a cattery: which is right?</a></li></ul></div>'))
+_n = PP.word
+for _p, _t, _d, _b, _c, _h in (
+    ("guides/cattery-prices.html", f"Cattery Prices UK: What {PP.rng('cat')[3]} Licensed Catteries Charge", f"Cat boarding costs from {PP.gbp(PP.rng('cat')[0])} to {PP.gbp(PP.rng('cat')[2])} a day. Compare {PP.rng('cat')[3]} licensed catteries' prices for one cat or two, with deposits, minimum stays and Christmas rates.", PP.cattery(), "Cattery prices", "How much does a cattery cost?"),
+    ("guides/kennel-prices.html", f"Dog Kennel Prices UK: {PP.rng('dog')[3]} Licensed Kennels Compared", f"Dog boarding costs from {PP.gbp(PP.rng('dog')[0])} to {PP.gbp(PP.rng('dog')[2])} a day. Compare {PP.rng('dog')[3]} licensed kennels' prices, by the day or the night, for one dog or two, with Christmas rates.", PP.kennel(), "Kennel prices", "How much do dog kennels cost?"),
+    ("guides/vaccinations-for-kennels-and-catteries.html", "Vaccinations for Kennels and Catteries: What You Need", "Which vaccinations dogs and cats need before boarding in England, whether kennel cough is required, and how long before the stay, from licensed kennels.", PP.vaccines(), "Vaccinations", "What vaccinations does your pet need for kennels or a cattery?"),
+    ("guides/long-stay-cat-boarding.html", "Long-Stay Cat Boarding: What a Month Costs, and Discounts", "Can you board a cat for a month or longer? What 30 days cost, the catteries that give a long-stay discount, and what the rules say after three weeks.", PP.longstay(), "Long stays for cats", "Can you board a cat for a month or longer?")):
+    write(_p, page(_p, _t, _d, _b, PP.ld(BASE, _p, _c, _h)))
+GL = [("What it costs", [("kennel-prices.html", "How much do dog kennels cost?", f"{PP.cap(_n(PP.rng('dog')[3]))} licensed kennels compared, by the day and by the night, with Christmas rates."),
+                         ("cattery-prices.html", "How much does a cattery cost?", f"{PP.cap(_n(PP.rng('cat')[3]))} licensed catteries compared, with deposits, minimum stays and extras."),
+                         ("long-stay-cat-boarding.html", "Can you board a cat for a month or longer?", "What 30 days cost, who gives a discount, and the rules after three weeks.")]),
+      ("Before you book", [("vaccinations-for-kennels-and-catteries.html", "What vaccinations does your pet need?", "What the law asks for, and which kennels insist on kennel cough."),
+                           ("questions-to-ask-before-booking-kennels.html", "Questions to ask a kennel or cattery", "Ten questions, and what a good answer sounds like."),
+                           ("kennels-or-home-boarding.html", "Kennels, home boarding or a cattery: which is right?", "What each has to provide, and which pets suit which.")]),
+      ("Licences and stars", [("kennel-and-cattery-star-ratings.html", "Kennel and cattery star ratings, explained", "How an inspector decides, and what a low rating can mean."),
+                              ("../kennel-cattery-star-ratings-by-council.html", "Star ratings, council by council", f"What {len(AREA_PAGE)} councils' registers show, and which of them publish the stars.")])]
+write("guides/index.html", page("guides/index.html", "Kennel and Cattery Guides: Prices, Vaccinations, Licences", "What kennels and catteries cost, which vaccinations your pet needs, long stays, questions to ask before you book, and what the council star ratings mean.",
+      '<div class="wrap prose"><nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="../">Home</a></li><li aria-current="page">Guides</li></ol></nav><h1>Guides to kennels and catteries</h1><p class="lede">Prices and rules from licensed kennels\' and catteries\' own websites, and what the law asks of them. Each guide says where its facts came from and the day we read them.</p>'
+      + "".join(f'<h2>{e(h)}</h2><ul class="guide-list">' + "".join(f'<li><a href="{u}">{e(n)}</a><p>{e(d)}</p></li>' for u, n, d in L) + '</ul>' for h, L in GL) + '</div>'))
 
 # ---------- about, business form, privacy, thanks, 404 ----------
 srcs = "".join(f'<li><a href="{e(c["url"])}" rel="noopener">{e(c["name"])}</a></li>' for c in C.values())
-write("about.html", page("about.html", "How We Check | Pawsfold", "How Pawsfold checks kennels and catteries: council licence registers, dated, with no paid placements.",
+write("about.html", page("about.html", "How We Check | Pawsfold", "How Pawsfold checks kennels and catteries against council licence registers, where the prices come from, and how to correct something.",
       f'<div class="wrap prose"><h1>How we check</h1><p class="lede">Pawsfold only lists businesses that appear on their council\'s register of licensed animal businesses.</p>'
       f'<h2>Where the information comes from</h2><p>Names, what each business is licensed for, and star ratings come from the council\'s published register, on the date shown. Anything else, like opening hours or prices, comes only from the business itself.</p><p>Registers we use:</p><ul>{srcs}</ul>'
+      f'<h2>Prices</h2><p>A price on Pawsfold is one the business publishes on its own website, with the day we read it. So far that\'s {PP.word(PP.rng("cat")[3])} catteries and {PP.word(PP.rng("dog")[3])} kennels. We don\'t estimate, and we leave a gap where a business doesn\'t publish a price. <a href="guides/index.html">The price guides</a>.</p>'
       '<h2>What we never do</h2><ul><li>We never publish anyone\'s home address. Many dog boarders work from home, so we show only the town or council area.</li><li>We never guess a star rating. If the council doesn\'t publish it, we say so.</li><li>No business can pay to change what we say about it.</li></ul>'
-      '<h2>Something wrong?</h2><p>If anything here is out of date, email rory@pawsfold.co.uk and we\'ll correct it.</p>' + '<h2>Photographs</h2><p>Photos of cats and dogs are free Unsplash photos and weren\'t taken at any business we list.</p><ul>' + "".join(f'<li>{e(w)}: {e(who)} on Unsplash</li>' for pid, who, w in UNS.values()) + '</ul></div>'))
+      '<h2>Something wrong?</h2><p>If anything here is out of date, email rory@pawsfold.co.uk and we\'ll correct it.</p></div>'))
 write("list-your-business.html", page("list-your-business.html", "List Your Kennel or Cattery Free | Pawsfold",
-      "Licensed kennels, catteries and dog boarders can add their details to Pawsfold for free.",
+      "Licensed kennels, catteries and dog boarders can add their details to Pawsfold free. What you get, what we check and how to send them.",
       '<div class="wrap prose"><h1>List your kennel or cattery, free</h1><p class="lede">If you hold a council licence for boarding cats or dogs, you\'re welcome on Pawsfold. It costs nothing.</p>'
-      '<form class="form" name="business-listing" method="POST" action="thanks.html" data-netlify="true" netlify-honeypot="company"><input type="hidden" name="form-name" value="business-listing">'
+      '<h2>What you get</h2><ul><li>Your own page, with your licence, star rating, opening hours and what you offer.</li><li>A place on your council area\'s page and in the lists of kennels or catteries.</li><li>Your prices in our <a href="guides/kennel-prices.html">kennel</a> or <a href="guides/cattery-prices.html">cattery</a> price guide, if you publish them.</li><li>A link to your website.</li></ul>'
+      '<h2>What we check</h2><p>We find you on your council\'s licence register before we list you, and put the date on your page. We never show a home address: if you board dogs at home, we show only the town or council area. If you\'re already listed and something is out of date, use the same form.</p>'
+      '<h2>Send us your details</h2><form class="form" name="business-listing" method="POST" action="thanks.html" data-netlify="true" netlify-honeypot="company"><input type="hidden" name="form-name" value="business-listing">'
       '<p class="hp"><label>Leave this empty <input name="company" tabindex="-1" autocomplete="off"></label></p>'
       '<label for="b">Business name</label><input id="b" name="business" required><label for="n">Your name</label><input id="n" name="name" required autocomplete="name">'
       '<label for="em">Email</label><input id="em" name="email" type="email" required autocomplete="email"><label for="w">Website</label><input id="w" name="website" type="url" placeholder="https://">'
@@ -444,12 +473,12 @@ write("list-your-business.html", page("list-your-business.html", "List Your Kenn
 import sys as _sys, os as _os; _sys.path.insert(0, _os.path.dirname(_os.path.abspath(__file__)))
 from legal import privacy_html, terms_html, SITES as _LS
 _L = dict(_LS["pawsfold"])
-write("privacy.html", page("privacy.html", "Privacy Notice | Pawsfold", "How Pawsfold uses personal information, and your rights.",
+write("privacy.html", page("privacy.html", "Privacy Notice | Pawsfold", "What personal information Pawsfold collects, why, how long we keep it, and your rights.",
       '<div class="wrap prose">' + privacy_html(**{**_L, "extra": _L.get("extra_privacy", "")}) + '</div>'))
-write("terms.html", page("terms.html", "Terms of Use | Pawsfold", "The terms for using Pawsfold.",
+write("terms.html", page("terms.html", "Terms of Use | Pawsfold", "The terms for using Pawsfold, including how listings work and what to do if something is wrong.",
       '<div class="wrap prose">' + terms_html(**{**_L, "extra": _L.get("extra_terms", "")}) + '</div>'))
-write("thanks.html", page("thanks.html", "Thank You | Pawsfold", "Thanks for getting in touch.", '<div class="wrap prose"><h1>Thank you</h1><p class="lede">We\'ve got your details and will be in touch soon.</p><p><a class="textlink" href="./">Back to Pawsfold</a></p></div>'))
-write("404.html", page("404.html", "Page Not Found | Pawsfold", "This page doesn't exist.", '<div class="wrap prose"><h1>We can\'t find that page</h1><p><a class="textlink" href="/">Go to the Pawsfold homepage</a></p></div>'))
+write("thanks.html", page("thanks.html", "Thank You | Pawsfold", "Thanks for getting in touch.", '<div class="wrap prose"><h1>Thank you</h1><p class="lede">We\'ve got your details and will be in touch soon.</p><p><a class="textlink" href="./">Back to Pawsfold</a></p></div>', index=False))
+write("404.html", page("404.html", "Page Not Found | Pawsfold", "This page doesn't exist.", '<div class="wrap prose"><h1>We can\'t find that page</h1><p><a class="textlink" href="/">Go to the Pawsfold homepage</a></p><p>Or go straight to <a class="textlink" href="/dog-kennels-sussex.html">licensed kennels</a>, <a class="textlink" href="/catteries-sussex.html">licensed catteries</a> or <a class="textlink" href="/guides/">the guides</a>.</p></div>', index=False))
 
 
 # ---------- one page per business ----------
@@ -466,17 +495,22 @@ for p in P:
     says = ""
     if p.get("says"):
         says = (f'<section class="says"><h2>What {e(p["name"])} says</h2><ul>' + "".join(f"<li>{e(x)}</li>" for x in p["says"]) +
-                f'</ul><p class="src">From its own website, <a href="{e(p["website"])}" rel="noopener">{e(p["website"].split("//")[1].rstrip("/"))}</a>, checked {CHECKED}.</p></section>')
+                f'</ul><p class="src">From its own website, <a href="{e(p["website"])}" rel="noopener">{e(p["website"].split("//")[1].rstrip("/"))}</a>, read on {p.get("says_checked", CHECKED)}.</p></section>')
     else:
         says = f'<p class="note">Run {e(p["name"])}? <a href="../list-your-business.html">Send us your details</a> and we\'ll add them to this page.</p>'
     near = [q for q in P if q["council"] == p["council"] and q["slug"] != p["slug"] and (q["kind"] == p["kind"] or "both" in (q["kind"], p["kind"]))][:6]
     body = (f'<div class="wrap"><nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="../">Home</a></li><li><a href="../{AREA_PAGE[p["council"]]}">{e(a)}</a></li><li aria-current="page">{e(p["name"])}</li></ol></nav>'
-            f'<div class="biz"><div class="biz-main"><span class="kind kind-{p["kind"]}">{KIND[p["kind"]]}</span><h1>{e(p["name"])}</h1><p class="lede">{e(where)}</p>{says}'
+            f'<div class="biz"><div class="biz-main"><span class="kind kind-{p["kind"]}">{KIND[p["kind"]]}</span><h1>{e(p["name"])}</h1><p class="lede">{e(where)}</p>{says}{PP.biz_block(p["slug"])}'
             f'<p class="note" style="margin-top:1.4rem">Before you book any kennel or cattery: ask to see the licence and look round first. <a href="../guides/questions-to-ask-before-booking-kennels.html">The questions to ask</a>.</p></div>'
             f'<aside class="licence lic-side"><p class="licence-head">Council licence</p><dl><div><dt>Licensed by</dt><dd>{e(c["name"])}</dd></div><div><dt>Activity</dt><dd>{acts}</dd></div>{lic_rating}<div><dt>Checked</dt><dd>{CK(p["council"])}, on the <a href="{e(c["url"])}" rel="noopener">council\'s register</a></dd></div></dl></aside></div>'
             + (f'<section class="block"><h2>Other licensed options in {e(a)}</h2>' + listing(near, "../", False) + '</section>' if near else "") + '</div>')
-    write(f"kennels/{p['slug']}.html", page(f"kennels/{p['slug']}.html", next(t for t in ([f"{p['name']}, {p['place'] or a}: Licence & Star Rating | Pawsfold"] if (p['place'] or a).split(",")[0] not in p['name'] else []) + [f"{p['name']}: Licence & Star Rating | Pawsfold", f"{p['name']}, {(p['place'] or a).split(',')[0]} | Pawsfold", f"{p['name']} | Pawsfold"] if len(t) <= 65),
-          f"{p['name']} in {where}: council licence for {acts.lower()}, star rating, what it offers and what to ask before you book. Checked {CK(p['council'])}.", body,
+    _v = PP.PR.get(p["slug"], {}); _pl = (p["place"] or a).split(",")[0]; _nm = p["name"]
+    _pr = " and ".join(f'{PP.low(PP.one_txt(_v[q])).split(",")[0].split(" (")[0]} for a {w}' for q, w in (("dog", "dog"), ("cat", "cat")) if q in _v)
+    _ti = [f"{_nm}, {_pl}: Prices and Licence", f"{_nm}: Prices, Licence and Stars", f"{_nm}: Prices and Licence", f"{_nm}: Prices", _nm] if _pr else [f"{_nm}, {_pl}: Licence & Star Rating", f"{_nm}: Licence & Star Rating", f"{_nm}: Council Licence", _nm]
+    if _pl in _nm: _ti = _ti[1:]
+    _de = ([f"{_nm}, {where}: {_pr}. Opening hours, deposits, vaccination rules and its council licence, from its own website.", f"{_nm}: {_pr}. Opening hours, deposits, rules and its council licence, from its own website.", f"{_nm}: prices, opening hours, rules and council licence, from its own website and the council's register."] if _pr else
+           [f"{_nm} in {where}: council licence for {acts.lower()}, star rating, what it offers and what to ask before you book.", f"{_nm}: council licence for {acts.lower()}, star rating and what to ask before you book.", f"{_nm}: council licence, star rating and what to ask."])
+    write(f"kennels/{p['slug']}.html", page(f"kennels/{p['slug']}.html", next(q for q in _ti if len(q) <= 62 or q == _nm), next((q for q in _de if len(q) <= 160), _de[-1]), body,
           [{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
              {"@type": "ListItem", "position": 1, "name": "Pawsfold", "item": BASE + "/"},
              {"@type": "ListItem", "position": 2, "name": a, "item": BASE + "/" + AREA_PAGE[p["council"]]},
@@ -563,7 +597,7 @@ pyb = (f'<div class="wrap prose"><nav class="crumbs" aria-label="Breadcrumb"><ol
        '<h1>Puppy yoga in the UK</h1><p class="lede">Gentle yoga with puppies wandering between the mats. We list only providers that are licensed, or say on their own website that they are, and we put the puppies\' welfare first: here is what to check before you book.</p>'
        + ('<h2>Puppy yoga by city</h2><ul class="guide-list">' + "".join(f'<li><a href="puppy-yoga/{c}.html">Puppy yoga in {e(CITIES[c])}</a></li>' for c in live_cities) + '</ul>' if live_cities else "")
        + (f'<h2>Providers we\'ve checked</h2><div class="cards">' + "".join(prov(a) for a in pys) + '</div>' if pys else "")
-       + '<p>We\'re checking providers in ' + ", ".join(e(CITIES[c]) for c in CITIES if c not in live_cities) + ' and add each one once we\'ve found its licence. Run puppy yoga? <a href="list-your-business.html">Tell us which council licenses you</a> and we\'ll list you free.</p>'
+       + '<p>Run puppy yoga? <a href="list-your-business.html">Tell us which council licenses you</a> and we\'ll list you free, once we\'ve found your licence.</p>'
        + (f'<h2>Upcoming puppy yoga sessions</h2><div class="register"><ol class="reg-list">' + "".join(ev_row(x) for x in py_ev) + '</ol></div>' if py_ev else "")
        + '<h2>Is puppy yoga ethical? What to ask before you book</h2>' + "".join(f"<h3>{e(q)}</h3><p>{e(t)}</p>" for q, t in PY_Q)
        + '<h2>Bringing puppies to your workplace</h2><p>Some licensed providers run sessions at offices as a wellbeing event. See <a href="puppy-therapy-for-workplaces.html">puppy therapy for workplaces</a>.</p>'
@@ -578,7 +612,7 @@ WK_Q = [("What happens at a workplace puppy session?", "A provider brings a smal
 wkb = (f'<div class="wrap prose"><nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="./">Home</a></li><li aria-current="page">Puppy therapy for workplaces</li></ol></nav>'
        '<h1>Puppy therapy and puppy yoga for workplaces</h1><p class="lede">A puppy session is one of the easiest wellbeing events to run in an office anywhere in the UK: staff book a short slot, step away from their desks and come back smiling. Here is how it works, what to check, and providers who come to you.</p>'
        + (f'<h2>Providers who come to your workplace</h2><div class="cards">' + "".join(prov(a) for a in work) + '</div>' if work else
-          '<h2>Providers who come to your workplace</h2><p>We\'re confirming providers\' licences now and adding each one as soon as it\'s checked.</p>')
+          '<h2>Providers who come to your workplace</h2><p>Tell us your town below and we\'ll reply with licensed providers who cover it.</p>')
        + '<h2>Planning a session for your team?</h2><p>Tell us your town, rough date and team size, and we\'ll reply with licensed providers who cover your area.</p>'
        '<form class="form" name="workplace-enquiry" method="POST" action="thanks.html" data-netlify="true" netlify-honeypot="company"><input type="hidden" name="form-name" value="workplace-enquiry">'
        '<p class="hp"><label>Leave this empty <input name="company" tabindex="-1" autocomplete="off"></label></p>'

@@ -1,0 +1,346 @@
+{
+ "_note": "What licensed kennels and catteries charge a day, and their rules, read on each one's own website. Used by tools/price_pages.py for the price, vaccination and long-stay guides, council pages and business pages. one/two = one pet / two sharing. Leave a field out if they don't publish it. Never estimate.",
+ "checked": "31 December 2026",
+ "places": {
+  "church-farm-boarding-kennels-and-cattery": {
+   "cat": {
+    "one": 10
+   },
+   "dog": {
+    "one": 17,
+    "txt": "£17, depending on size and breed"
+   },
+   "days": "both",
+   "kc": "optional",
+   "vac_dog": "distemper, leptospirosis and parvovirus",
+   "vac_cat": "feline enteritis, leukaemia and cat flu"
+  },
+  "rose-cottage-farm-kennels-and-cattery": {
+   "cat": {
+    "one": 11,
+    "txt": "£11 from 1 January 2027"
+   },
+   "dog": {
+    "one": 16,
+    "txt": "£16 from 1 January 2027"
+   },
+   "min": "two days"
+  },
+  "cherries-cattery": {
+   "cat": {
+    "one": 10,
+    "two": 13.5,
+    "txt": "£10 indoors, £12 with an outside area",
+    "txt2": "£13.50 indoors, £15.50 with an outside area"
+   },
+   "note": "Its price list is dated October 2024."
+  },
+  "brook-farm-cattery": {
+   "cat": {
+    "one": 12,
+    "two": 18,
+    "txt": "£12 indoors, £15 with a veranda"
+   },
+   "dep": "£20"
+  },
+  "lindcoly-kennels-and-cattery": {
+   "cat": {
+    "one": 12.5
+   },
+   "dog": {
+    "one": 22,
+    "max": 27,
+    "txt": "£22 to £27 by size"
+   },
+   "days": "half",
+   "days_txt": "half the daily rate on the last day if you collect before midday",
+   "peak": "heating and bank holidays cost extra",
+   "long": "a discount for 28 days or more"
+  },
+  "clay-hill-cattery": {
+   "cat": {
+    "one": 15,
+    "two": 22
+   },
+   "min": "a £50 minimum charge for one cat in 2026",
+   "long": "10% or more off for 30 days and over",
+   "dep": "£40 for new customers"
+  },
+  "cress-green-cattery": {
+   "cat": {
+    "one": 15.5,
+    "two": 26,
+    "txt": "£15.50 in 2027, plus £1 a day for heating from October to April"
+   },
+   "min": "three days"
+  },
+  "winterpick-cattery": {
+   "cat": {
+    "one": 15,
+    "two": 21
+   },
+   "days": "free",
+   "days_txt": "the last day is free if you collect before 10am"
+  },
+  "moss-hall-farm-cattery": {
+   "cat": {
+    "one": 18,
+    "two": 26.4,
+    "txt": "£18 (£15 plus VAT)",
+    "txt2": "£26.40 (£22 plus VAT)"
+   },
+   "days": "both",
+   "vac_cat": "cat flu and feline enteritis"
+  },
+  "the-alpine-hotel-for-cats": {
+   "cat": {
+    "one": 16,
+    "two": 25
+   },
+   "days": "both",
+   "peak": "bank holidays are double; Christmas and New Year have a £25 surcharge",
+   "min": "three days",
+   "long": "special suites for long stays"
+  },
+  "bishops-waltham-cattery": {
+   "cat": {
+    "one": 17,
+    "two": 26
+   },
+   "min": "a £35 minimum charge",
+   "long": "a discount over 30 days, paid monthly in advance"
+  },
+  "hocus-pocus-cat-hotel": {
+   "cat": {
+    "one": 17,
+    "two": 23,
+    "txt": "£17 from January 2027"
+   },
+   "days": "both",
+   "peak": "Christmas Day, Boxing Day and New Year's Day are double",
+   "min": "three days",
+   "dep": "three days' stay"
+  },
+  "old-school-cattery": {
+   "cat": {
+    "one": 17,
+    "two": 22
+   },
+   "days": "both",
+   "dep": "£40"
+  },
+  "the-poynings-cat-boarding-hotel": {
+   "cat": {
+    "one": 17,
+    "two": 25
+   },
+   "vac_cat": "feline enteritis and cat flu"
+  },
+  "longcroft-boarding-kennels-and-cattery": {
+   "cat": {
+    "one": 18,
+    "two": 32
+   },
+   "dog": {
+    "one": 23,
+    "max": 25,
+    "txt": "£23 to £25 by size"
+   },
+   "days": "free",
+   "days_txt": "the last day is free if you leave before noon",
+   "peak": "prices go up at Christmas and New Year",
+   "dep": "£40 for each week booked",
+   "kc": "required",
+   "kc_txt": "at least ten days before; titre tests aren't accepted"
+  },
+  "nursery-cottage-cattery": {
+   "cat": {
+    "one": 19.2,
+    "two": 28.8
+   }
+  },
+  "appletree-cattery": {
+   "cat": {
+    "one": 20,
+    "two": 28
+   },
+   "days": "free",
+   "days_txt": "the last day is free if you collect before 12 noon"
+  },
+  "bryony-cottage-cattery": {
+   "cat": {
+    "one": 20,
+    "two": 27
+   },
+   "min": "three days, or six at Christmas and Easter",
+   "dep": "25% of the bill",
+   "vac_cat": "feline enteritis and cat flu, finished two weeks before"
+  },
+  "nutwood-cattery": {
+   "cat": {
+    "one": 20.4,
+    "two": 31.2,
+    "txt": "£20.40 including VAT",
+    "txt2": "£31.20 including VAT"
+   },
+   "days": "both",
+   "min": "seven days' charge at Christmas and five at Easter",
+   "long": "monthly bills for long stays",
+   "dep": "50% of the bill",
+   "vac_cat": "feline enteritis and cat flu"
+  },
+  "hydegate-pet-resort-ltd": {
+   "cat": {
+    "one": 21,
+    "frm": true
+   },
+   "dog": {
+    "one": 40,
+    "frm": true
+   },
+   "days": "both"
+  },
+  "three-oaks-boarding-kennels": {
+   "cat": {
+    "one": 21,
+    "two": 33
+   },
+   "dog": {
+    "one": 48,
+    "two": 86
+   },
+   "kc": "recommended",
+   "kc_txt": "at least two weeks before if you have it"
+  },
+  "ashview-cattery": {
+   "cat": {
+    "one": 22,
+    "two": 32
+   },
+   "vac_cat": "cat flu and enteritis within 12 months, and preferably leukaemia"
+  },
+  "coxford-down-cattery": {
+   "cat": {
+    "one": 22,
+    "two": 30,
+    "txt": "£22, rising to £24 on 1 April 2027",
+    "txt2": "£30, rising to £36 on 1 April 2027"
+   },
+   "days": "both",
+   "long": "a discount over four weeks, billed monthly",
+   "vac_cat": "cat flu and feline enteritis"
+  },
+  "peacehaven-boarding-kennels": {
+   "dog": {
+    "one": 20
+   },
+   "days": "both",
+   "peak": "£30 a day on bank holidays",
+   "kc": "required",
+   "vac_dog": "parvovirus, distemper, hepatitis and leptospirosis"
+  },
+  "hest-bank-kennels": {
+   "dog": {
+    "one": 21,
+    "max": 26,
+    "txt": "£21 to £26 by size"
+   }
+  },
+  "brookfield-place-kennels": {
+   "dog": {
+    "one": 23,
+    "two": 33
+   },
+   "days": "both",
+   "peak": "bank holidays are double",
+   "min": "two days at weekends"
+  },
+  "harvest-kennels": {
+   "dog": {
+    "one": 30,
+    "two": 45
+   },
+   "days": "both",
+   "peak": "double on bank holidays, Easter Sunday, 20 to 27 December, New Year's Eve and New Year's Day; triple on Christmas Day"
+  },
+  "penny-paws-kennels": {
+   "dog": {
+    "one": 35,
+    "two": 45,
+    "txt": "£35 a night",
+    "txt2": "£45 a night"
+   },
+   "days": "night"
+  },
+  "ranworth-lodge-kennels": {
+   "dog": {
+    "one": 36,
+    "two": 57
+   },
+   "days": "free",
+   "days_txt": "the last day is free if you collect before 10:30am",
+   "peak": "£30 extra a room on Christmas Day, Boxing Day and New Year's Day",
+   "min": "four nights in the main school holidays",
+   "kc": "required",
+   "kc_txt": "at least one week before"
+  },
+  "harfields-pet-retreat": {
+   "dog": {
+    "one": 48,
+    "two": 78,
+    "txt": "£48 a night",
+    "txt2": "£78 a night"
+   },
+   "days": "night",
+   "peak": "double on 24, 25, 26 and 31 December and 1 January",
+   "kc": "required",
+   "kc_txt": "at least ten days before if it's a first dose or a top-up",
+   "vac_dog": "distemper, hepatitis, parvovirus and leptospirosis"
+  },
+  "otford-boarding-kennels": {
+   "dog": {
+    "one": 48,
+    "two": 66,
+    "txt": "£48 including VAT",
+    "txt2": "£66 including VAT"
+   },
+   "days": "both"
+  },
+  "hammerpond-kennels-and-cattery": {
+   "cat": {
+    "one": 20.95
+   },
+   "dog": {
+    "one": 32.95
+   },
+   "read": "13 December 2026"
+  },
+  "acorn-cattery": {
+   "cat": {
+    "one": 18,
+    "two": 27
+   },
+   "read": "13 December 2026"
+  },
+  "boundary-kennels": {
+   "kc": "recommended",
+   "vac_dog": "distemper, hepatitis, parvovirus, leptospirosis and parainfluenza, at least 14 days before"
+  },
+  "eardley-hall-kennels": {
+   "kc": "recommended",
+   "kc_txt": "at least three weeks before"
+  },
+  "copdock-kennels-and-cattery": {
+   "kc": "optional"
+  },
+  "the-willows-cattery": {
+   "vac_cat": "cat flu and feline enteritis"
+  },
+  "penny-lane-cattery": {
+   "peak": "no extra charge on bank holidays or at Christmas"
+  },
+  "warren-house-cattery": {
+   "vac_cat": "cat flu, panleukopenia and herpesvirus"
+  }
+ }
+}
