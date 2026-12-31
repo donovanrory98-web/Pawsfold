@@ -41,7 +41,7 @@ Send one at a time, never more than 10 in a burst. If a send fails, Gmail shows 
 2. Put it on their page yourself, the same run, because the scout that used to is off. Do every file in data/confirmed/ that isn't in done/ (step 1 of ops/SCOUT.md says how; the "paused" line at the top is about its other work). Build, read the page, push once. If they aren't on the site yet, add them only once you've seen their licence or their council's register. Never prices, never a street address. On Monday 4 January clear what's already waiting there.
 3. Then the second email: the page is right, have a look, and could they add a link. Once per business. Skip the link if they already have one: check with leadcheck `text`.
 4. Keep their words. Add a row at the bottom of the tracker's "Answers" tab: Site | Who (the business, never the person) | Kind | What we asked | What they said, word for word | Date | Their page | leave Used in blank. The articles are written from it. Only what was meant for customers.
-5. When Rory puts an article up that quotes them, tell them: "You're in it: [link]. Share it if you like it."
+5. If a row's Used in column shows the address of a live page, one of our articles has quoted them. Whoever has their thread tells them, once: "You're in it: [link]. Share it if you like it." Then write "told YYYY-MM-DD" after the address.
 
 ## 7. In your report
 SENT (reminders, first emails, councils), REPLIES, PAGES UPDATED, LINK ASKED FOR, LINKS WON, ANSWERS KEPT, and "Answer rate, last two weeks: n of m". Then the usual sections in ops/DESK.md.
