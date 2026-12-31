@@ -197,6 +197,69 @@ def card(title, sub, src, crop):
     a.text(102, 624, "pawsfold.co.uk", 28, B, "#fff"); return a
 
 
+def rabbit(a, x, y, k=1.0, kind="agouti"):
+    """Head, ears and shoulders of a rabbit. x, y is the bridge of the nose."""
+    coat, muz, inner = {"agouti": ("#A78A6B", "#F2E8DA", "#E9B7AC"), "grey": ("#8C989C", "#EDF1F1", "#E9B7AC")}[kind]; a.open(transform=f"translate({x} {y}) scale({k})")
+    a.path("M-36 30C-56 72 -62 120 -62 170H62C62 120 56 72 36 30Z", coat); a.path("M-18 48C-30 84 -30 124 -26 170H26C30 124 30 84 18 48Z", muz)
+    def e(): a.path("M-8 -34C-34 -58 -46 -112 -30 -128C-12 -138 -2 -86 0 -42Z", coat); a.path("M-13 -46C-28 -66 -36 -104 -27 -114C-16 -118 -9 -82 -8 -50Z", inner)
+    mirror(a, e); a.path("M-46 -4C-46 -52 46 -52 46 -4C46 30 26 48 0 48C-26 48 -46 30 -46 -4Z", coat)
+    for q in (-1, 1): a.ellipse(q * 11, 24, 16, 14, muz); a.ellipse(q * 27, -6, 10, 11, muz)
+    eyes(a, 27, -6, 7.6); a.rect(-5, 34, 10, 12, "#fff", INK2, 1.2, r=2); a.path("M-7 12H7Q5 20 0 21Q-5 20 -7 12Z", "#D97C73"); a.path("M0 21V28M0 28Q-6 35 -14 31M0 28Q6 35 14 31", None, INK, 2.2)
+    def w(): a.path("M-24 22L-60 15M-24 26L-61 29M-24 30L-56 42", None, INK2, 1.5, opacity=".7")
+    mirror(a, w); a.close()
+
+
+def guinea(a, x, y, k=1.0):
+    """Head and shoulders of a guinea pig."""
+    a.open(transform=f"translate({x} {y}) scale({k})"); a.path("M-50 10C-78 40 -84 90 -84 170H84C84 90 78 40 50 10Z", "#C8843F"); a.path("M20 20C60 30 84 90 84 170H18C10 110 8 60 20 20Z", "#2B3336")
+    def e(): a.path("M-34 -34C-66 -46 -74 -14 -58 -2C-48 4 -38 -10 -34 -34Z", "#8A5226"); a.path("M-40 -28C-58 -34 -62 -14 -54 -8C-48 -6 -42 -16 -40 -28Z", "#E9B7AC")
+    mirror(a, e); a.path("M-54 4C-54 -52 54 -52 54 4C54 40 30 56 0 56C-30 56 -54 40 -54 4Z", "#C8843F"); a.path("M8 -37C42 -36 54 -18 54 4C54 32 40 48 22 53C26 24 24 -10 8 -37Z", "#2B3336")
+    a.path("M-9 -38C-3 -20 -3 0 -16 18C-26 32 -22 52 0 56C22 52 26 32 16 18C3 0 3 -20 9 -38Z", "#FFFFFF"); a.circle(31, -8, 10, "#4B565A"); eyes(a, 31, -8, 7); a.path("M-8 22H8Q6 31 0 32Q-6 31 -8 22Z", "#D97C73"); a.path("M0 32V38M0 38Q-6 44 -13 40M0 38Q6 44 13 40", None, INK, 2.2)
+    def w(): a.path("M-22 32L-54 28M-22 36L-55 41", None, INK2, 1.5, opacity=".7")
+    mirror(a, w); a.close()
+
+
+def hutch():
+    """A wooden hutch with a rabbit and a guinea pig looking out."""
+    a = Art(620, 690, PAPER); g = 612; a.rect(0, g, 620, 78, "#C9D8D4"); a.rect(0, g, 620, 6, DEEP); [a.path(f"M{i + (i % 3) * 7} {g + 34 + (i % 4) * 7}h16", None, "#A9BFB9", 4) for i in range(0, 620, 58)]
+    for x in (96, 494): a.rect(x, 520, 30, 92, "#7A4F2C")
+    a.rect(70, 214, 480, 330, "#C08A56"); [a.line([(70, y), (550, y)], "#A87443", 2.4) for y in range(248, 540, 34)]; a.poly([(34, 220), (78, 128), (542, 128), (586, 220)], INK2); a.rect(30, 212, 560, 16, DEEP); a.line([(56, 176), (564, 176)], INK, 2, opacity=".5")
+    for i, (x, w, f) in enumerate(((96, 210, lambda: rabbit(a, 201, 406, .98)), (330, 194, lambda: guinea(a, 427, 416, .92)))):
+        a.rect(x, 252, w, 250, "#4A3423"); a.clip(f"h{i}", f"M{x} 252H{x + w}V502H{x}Z"); a.open(clip_path=f"url(#h{i})"); f(); [a.path(f"M{x + j * 13} 502q{(-1) ** j * 9} -{18 + (j * 7) % 13} {(-1) ** j * 3} -{30 + (j * 5) % 15}", None, GOLD if j % 2 else "#C9952B", 4) for j in range(1, w // 13 + 1)]; a.close()
+        a.rect(x, 252, w, 250, None, "#8A5A32", 10)
+    a.rect(524, 300, 24, 74, "#CFE3E8", INK, 2.4, r=6); a.line([(536, 374), (536, 392)], INK, 4); a.rect(84, 514, 452, 16, "#8A5A32"); return a
+
+
+ROOMS = [("Maggie's Kitties", "Cage", 1.18, .58, "£18 a day", 1), ("The Warren", "Indoor hutch", 2.44, .61, "£19 a night", 1), ("Maggie's Kitties", "Enclosure 2", 2.55, 1.0, "£25 a day", 2), ("The Warren", "Cottage", 2.44, 1.83, "From £25 a night", 2), ("The Warren", "Penthouse", 3.05, 2.44, "From £29 a night", 2)]
+
+
+def bun(a, x, y, m, turn=0, col="#A78A6B"):
+    """A rabbit from above, 40cm long at m pixels to the metre."""
+    k = .4 * m / 100; a.open(transform=f"translate({n(x)} {n(y)}) rotate({turn}) scale({k:.3f})"); a.circle(-46, 0, 10, "#fff"); a.ellipse(-8, 0, 38, 25, col); a.ellipse(34, 0, 20, 16, col); a.ellipse(16, -9, 20, 6, "#8A6F53"); a.ellipse(16, 9, 20, 6, "#8A6F53"); a.close()
+
+
+def rooms(phone=False):
+    """How big the pens are, all to one scale, next to the guidance for two rabbits at home."""
+    size = lambda w, d: f"{w:.1f}m by {d:.1f}m".replace(".0m", "m")
+    def pen(a, x, y, w, d, m, home=False, k=2):
+        W, H = w * m, d * m
+        if home: a.rect(x, y, W, H, SOFT, TEAL, 4, r=4, stroke_dasharray="14 9")
+        else: a.rect(x, y, W, H, GOLDS, INK, 4, r=4); [a.path(f"M{n(x + W * (.08 + .13 * i))} {n(y + H * (.2 + (i * 37 % 60) / 100))}l{m * .07:.1f} -{m * .05:.1f}", None, "#D9B451", 3) for i in range(7)]
+        a.open(); bun(a, x + W * (.3 if k > 1 else .5), y + H * (.5 if d < .8 else .36), m, 0 if d < .8 else -18)
+        if k > 1: bun(a, x + W * .72, y + H * .66, m, 24, "#8C989C")
+        a.close()
+    L = [("Guidance at home", "For two rabbits", 3.0, 1.8, "Scottish Government", 2)] + ROOMS
+    if not phone:
+        a = Art(1600, 520); m = 78; base = 260
+        for i, (who, what, w, d, pr, k) in enumerate(L):
+            cx = 146 + i * 262; pen(a, cx - w * m / 2, base - d * m, w, d, m, not i, k); y = base + 48; a.text(cx, y, who, 29, D, TEAL, "middle"); a.text(cx, y + 40, what, 25, B, INK, "middle"); a.text(cx, y + 76, size(w, d), 25, M, INK2, "middle"); a.text(cx, y + 120, pr, 25 if i else 23, B if i else M, INK if i else INK2, "middle")
+        a.line([(20, 480), (20 + m, 480)], INK, 4); [a.line([(x, 472), (x, 488)], INK, 4) for x in (20, 20 + m)]; a.text(34 + m, 489, "1 metre", 24, M, INK2); return a
+    m = 112; hs = [max(q[3] * m, 150) + 46 for q in L]; a = Art(900, int(sum(hs)) + 70); y = 20
+    for i, ((who, what, w, d, pr, k), h) in enumerate(zip(L, hs)):
+        pen(a, 16, y, w, d, m, not i, k); a.text(400, y + 34, who, 40, D, TEAL); a.text(400, y + 78, what, 33, B, INK); a.text(400, y + 118, size(w, d), 32, M, INK2); a.text(400, y + 158, pr, 33, B if i else M, INK if i else INK2); y += h
+    a.line([(18, y + 14), (18 + m, y + 14)], INK, 4); [a.line([(x, y + 4), (x, y + 24)], INK, 4) for x in (18, 18 + m)]; a.text(34 + m, y + 25, "1 metre", 32, M, INK2); return a
+
+
 two = lambda *c: block([dict((k[1], k) for k in CAST + [("dog", "golden", 4)])[x] for x in c], W=620)
 DOGS, CATS, BOTH, PUPS = (lambda: two("beagle", "spaniel")), (lambda: two("tabby", "ginger")), (lambda: two("beagle", "tabby")), (lambda: two("golden", "westie"))
 Z = (20, 60, 580)
@@ -207,6 +270,7 @@ PAGES = {   # page: (file name, drawing, share words, share drawing and close-up
     "/kennel-cattery-star-ratings-by-council": ("kennel-star-ratings-tally", tally, ("Star ratings,|council by|council", "What 20 registers show", (lambda: two("lab", "tabby")), Z), "", "Each small door is one licensed business whose council publishes its rating."),
     "/guides/kennel-prices": ("dog-kennel-prices", None, ("What do dog|kennels cost?", "Licensed kennels' own|prices, side by side", DOGS, Z)), "/guides/cattery-prices": ("cattery-prices", None, ("What does a|cattery cost?", "Licensed catteries' own|prices, side by side", CATS, Z)),
     "/guides/vaccinations-for-kennels-and-catteries": ("vaccinations-for-kennels", None, ("Vaccinations|for kennels|and catteries", "What the law asks for,|and what kennels add", BOTH, Z)), "/guides/long-stay-cat-boarding": ("long-stay-cat-boarding", None, ("Boarding a cat|for a month|or longer", "What it costs, and who|gives a discount", (lambda: two("tabby", "ginger")), Z)),
+    "/guides/rabbit-and-guinea-pig-boarding": ("rabbit-and-guinea-pig-boarding", rooms, ("Rabbit and|guinea pig|boarding", "What it costs, and how|much room they get", hutch, Z), "Floor plans to one scale. Scottish Government guidance for two rabbits at home, 3m by 1.8m. Maggie's Kitties cage, 1.2m by 0.6m, £18 a day. The Warren's indoor hutch, 2.4m by 0.6m, £19 a night. Maggie's Kitties enclosure 2, 2.5m by 1m, £25 a day. The Warren's Cottage, 2.4m by 1.8m, from £25 a night. The Warren's Penthouse, 3m by 2.4m, from £29 a night", "Five pens at two places, drawn to one scale from the sizes on their websites. The rabbits are 40cm long."),
     "/guides/questions-to-ask-before-booking-kennels": ("questions-to-ask-a-kennel", None, ("Questions to ask|before you book", "For kennels|and catteries", (lambda: two("spaniel", "westie")), Z)), "/guides/": ("pet-boarding-guides", None, ("Pet boarding|guides", "Star ratings, costs|and what to ask", (lambda: two("westie", "tabby")), Z)),
     "/about": ("about-pawsfold", None, ("How we check", "Every listing comes from|a council register", (lambda: two("lab", "ginger")), Z)), "/list-your-business": ("list-your-kennel-or-cattery", None, ("Run a kennel|or cattery?", "Add your details", (lambda: two("beagle", "ginger")), Z)), "/privacy": ("privacy", None, ("Privacy|notice", "", BOTH, Z)),
     "/whats-on": ("dog-events-uk", None, ("Dog events|in the UK", "Shows, walks and|days out", (lambda: two("spaniel", "golden")), Z)), "/puppy-yoga": ("puppy-yoga-uk", None, ("Puppy yoga|in the UK", "Where it runs, and what|to ask first", PUPS, Z)), "/puppy-therapy-for-workplaces": ("puppy-therapy-for-workplaces", None, ("Puppies in the|workplace", "Who comes to you, and|how to plan it", (lambda: two("golden", "beagle")), Z)),

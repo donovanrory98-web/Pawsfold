@@ -35,7 +35,7 @@ def page(u, t):
     alt = m.get("alt") or f"{H}. Drawing of dogs and cats looking over kennel doors"
     if m.get("desk"):
         f = S.figure(u, m, alt, esc(m["cap"]), "lede" in t, links=False, credit="").replace(" <small></small>", "")
-        i = after(t, r'<div class="area-facts">', "div") if "area-facts" in t else after(t, r'<p class="lede">', "p")
+        i = t.find("<!--pic:here-->") + 15 if "<!--pic:here-->" in t else after(t, r'<div class="area-facts">', "div") if "area-facts" in t else after(t, r'<p class="lede">', "p")
         if i > 0: t = t[:i] + f + t[i:]
     return S.head(u, t, "/" + m["share"], alt)
 

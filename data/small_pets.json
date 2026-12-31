@@ -1,0 +1,13 @@
+{"_note": "Who boards rabbits and guinea pigs, and what they charge a day (or a night, where days is night). Read on each one's own website. r1/r2 = one rabbit, two sharing; g1/g2 = one guinea pig, two sharing. r2 and g2 are for the pair, not each. slug = its page on Pawsfold, if it has one. Used by small() in tools/price_pages.py. Leave a field out if they don't publish it. Never estimate.",
+ "checked": "31 December 2026",
+ "places": [
+  {"name": "The Alpine Hotel for Cats", "slug": "the-alpine-hotel-for-cats", "where": "Ashurst Wood, West Sussex", "url": "https://www.alpinehotelforcats.co.uk/price-list.html", "r1": 7.5, "r2": 8.5, "g1": 4, "g2": 5, "days": "both"},
+  {"name": "Binkies & Squeeks", "where": "Norwich", "url": "https://www.binkiesandsqueeks.com/general-5", "r1": 7, "r2": 10.5, "g1": 6.5, "g2": 9.5, "vac": "Required"},
+  {"name": "Newgate Kennels", "where": "Wilmslow, Cheshire", "url": "https://www.newgatekennels.co.uk/small-animal-boarding/", "r1": 8.5, "r2": 15, "g1": 6.5, "g2": 11, "vac": "Required", "days": "free", "note": "prices from 1 January 2027"},
+  {"name": "Ewloe Boarding Kennels", "where": "Ewloe, Flintshire", "url": "https://ewloeboardingkennels.co.uk/rabbit-retreat", "r1": 10, "r2": 14, "g1": 10, "g2": 14, "vac": "Recommended", "days": "both"},
+  {"name": "Braeside Cattery & Kennels", "where": "Avonbridge, near Falkirk", "url": "http://www.braesidecattery.co.uk/tariffs", "r1": 10, "r2": 15, "g1": 10, "g2": 15, "days": "both"},
+  {"name": "Binky's", "where": "Otford, Kent", "url": "https://binkysboarding.co.uk/binkys-prices/", "r1": 12, "r2": 15.5, "g1": 8.5, "g2": 11, "vac": "Required"},
+  {"name": "Hug a Bunny Hotel", "where": "Camberley, Surrey", "url": "https://www.hugabunnyhotel.com/pricing", "r1": 13, "r2": 13, "g1": 13, "g2": 13, "vac": "Required"},
+  {"name": "Maggie's Kitties", "where": "Colindale, London", "url": "https://maggieskitties.co.uk/", "r1": 15, "r2": 20, "g1": 15, "g2": 15, "frm": true},
+  {"name": "The Warren", "where": "Pocklington, near York", "url": "https://thewarrenrabbitandguineapighotel.com/", "r1": 19, "r2": 19, "g1": 12, "g2": 17, "vac": "Required", "days": "night", "frm": true}
+ ]}

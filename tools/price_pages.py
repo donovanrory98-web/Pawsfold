@@ -12,6 +12,7 @@ cap = lambda s: s[:1].upper() + s[1:]
 B = {}  # slug -> business from build.py
 G = "https://www.gov.uk/government/publications/animal-activities-licensing-guidance-for-local-authorities/"
 CATG = G + "cat-boarding-licensing-statutory-guidance-for-local-authorities"; DOGG = G + "dog-kennel-boarding-licensing-statutory-guidance-for-local-authorities"
+SP = json.load(open(os.path.join(ROOT, "data", "small_pets.json"), encoding="utf-8"))  # rabbits and guinea pigs
 def setup(places, councils): B.update({p["slug"]: p for p in places}); B["_c"] = councils
 def rows(k): return sorted(((s, v[k], v) for s, v in PR.items() if k in v), key=lambda x: (x[1]["one"], B[x[0]]["name"]))
 def low(x): return x[:1].lower() + x[1:] if x.startswith(('From ', 'Up ')) else x
@@ -201,3 +202,41 @@ def biz_block(slug):
     note = " " + e(v["note"]) if v.get("note") else ""
     return (f'<section class="says"><h2>{"Prices and rules" if pr else "Vaccination rules"}</h2><ul>' + "".join(f"<li>{e(x)}</li>" for x in li)
             + f'</ul><p class="src">From its own website, read on {v.get("read", CHECKED)}.{note} {see}.</p></section>')
+
+
+# ---------- rabbits and guinea pigs ----------
+def small():
+    P = sorted(SP["places"], key=lambda p: (p["r2"], p["r1"])); n = len(P); mid = lambda k: st.median(p[k] for p in P); by = {p["name"]: p for p in P}
+    ext = lambda p, t=None: f'<a href="../kennels/{p["slug"]}.html">{e(t or p["name"])}</a>' if p.get("slug") else f'<a href="{e(p["url"])}" rel="noopener">{e(t or p["name"])}</a>'
+    A, W, N, BQ, EW, BR, BY, HB, MK = (by[x] for x in ("The Alpine Hotel for Cats", "The Warren", "Newgate Kennels", "Binkies & Squeeks", "Ewloe Boarding Kennels", "Braeside Cattery & Kennels", "Binky's", "Hug a Bunny Hotel", "Maggie's Kitties"))
+    c = lambda p, k: ("From " if p.get("frm") else "") + gbp(p[k])
+    t = "".join(f'<tr><th scope="row">{ext(p)}<small>{e(p["where"])}</small></th><td data-l="One rabbit">{c(p, "r1")}</td><td data-l="Two rabbits">{c(p, "r2")}</td><td data-l="One guinea pig">{c(p, "g1")}</td><td data-l="Two guinea pigs">{c(p, "g2")}</td><td data-l="Rabbit vaccines"{"" if p.get("vac") else " class=" + chr(34) + "none" + chr(34)}>{p.get("vac") or "&ndash;"}</td></tr>' for p in P)
+    req = [ext(p) for p in sorted(P, key=lambda p: p["name"].replace("The ", "")) if p.get("vac") == "Required"]; lst = lambda a: ", ".join(a[:-1]) + " and " + a[-1]
+    return (f'<div class="wrap prose">{crumbs("Rabbits and guinea pigs")}<h1>Rabbit and guinea pig boarding: who takes them and what it costs</h1>'
+        f'<p class="lede">About {near(mid("r1"))} a day for one rabbit, or {near(mid("r2"))} for two sharing. A pair of guinea pigs is about {near(mid("g2"))}. Those are the middle prices at {word(n)} places we\'ve read, from Falkirk to West Sussex.</p>'
+        f'<h2>{cap(word(n))} places and their prices</h2><div class="table-wrap stack"><table class="stars-table"><thead><tr><th scope="col">Where</th><th scope="col">One rabbit, a day</th><th scope="col">Two sharing</th><th scope="col">One guinea pig</th><th scope="col">Two sharing</th><th scope="col">Rabbit vaccines</th></tr></thead><tbody>{t}</tbody></table></div>'
+        f'<p class="note">Read on each one\'s own website on {SP["checked"]}. The Warren charges by the night. Newgate\'s are its prices from 1 January 2027. "From" means it depends on the size of the pen. A dash means the website doesn\'t say.</p>'
+        f'<p>{link("hest-bank-kennels")} near Lancaster takes rabbits, guinea pigs and most other small pets too. It gives prices when you ask.</p>'
+        '<h2>What a week costs</h2><p>Two rabbits, seven nights, Saturday to Saturday:</p><ul>'
+        f'<li><b>{gbp(8 * A["r2"])}</b> at {ext(A)}, which charges for the first day and the last.</li><li><b>{gbp(7 * N["r2"])}</b> at {ext(N)}, if you collect by 2pm.</li><li><b>{gbp(8 * EW["r2"])}</b> at {ext(EW)} and <b>{gbp(8 * BR["r2"])}</b> at {ext(BR)}, for eight days.</li><li><b>From {gbp(7 * W["r2"])}</b> at {ext(W)}, for seven nights.</li></ul>'
+        f'<p>{ext(BY)} takes 10% off a stay of seven days or more.</p>'
+        '<h2>How much room will they have?</h2><!--pic:here-->'
+        '<p>For two average rabbits at home, the Scottish Government\'s guidance is at least 3m by 1.8m and 90cm high, counting the shelter and the run together. A boarder doesn\'t have to meet that, and most hutches are far smaller. So ask how long they\'re let out each day. '
+        f'{ext(BQ)} gives them supervised exercise daily and {ext(HB)} has outdoor runs. At {ext(W)}, the £25 Resort has its own run, open day and night.</p>'
+        '<h2>Which vaccinations do rabbits need?</h2>'
+        f'<p>Three diseases matter: myxomatosis, and two kinds of rabbit haemorrhagic disease, RHD1 and RHD2. One yearly vaccine can cover all three, and a rabbit can have it from five weeks old. {lst(req)} won\'t take a rabbit that isn\'t up to date. {ext(EW)} and {link("hest-bank-kennels")} recommend it.</p>'
+        '<p>Take the vaccination card with you. See the vet a month before you go, since some rabbits need two vaccines given two weeks apart. None of these places lists a vaccine for guinea pigs.</p>'
+        '<h2>Do rabbit boarders need a licence?</h2>'
+        f'<p>Not in England. The licensing law covers boarding for cats and dogs, so a place that only takes rabbits or guinea pigs doesn\'t have to be inspected. Some hold a licence because they board cats or dogs as well: {ext(A)} is licensed by Mid Sussex, for example. That makes your own questions more important.</p>'
+        '<h2>What to ask before you book</h2><ul>'
+        f'<li><b>Can I see where they\'ll stay?</b> {ext(EW)} lets you look round without an appointment. {ext(W)} and {ext(MK)} don\'t let visitors in, so ask those for a video.</li>'
+        f'<li><b>Where are the dogs and cats?</b> Rabbits and guinea pigs are prey animals. {ext(BQ)} won\'t take ferrets for that reason, and {ext(A)} doesn\'t board dogs.</li>'
+        '<li><b>Can my pair stay together?</b> They should. The Scottish Government says it\'s always better not to separate a bonded pair, and sharing is cheaper too.</li>'
+        f'<li><b>Who pays the vet?</b> {ext(N)} includes insurance in the price. {ext(MK)} doesn\'t for rabbits and guinea pigs.</li>'
+        f'<li><b>Will you give medicine?</b> {ext(BR)}, {ext(BQ)} and {link("hest-bank-kennels")} do it free. {ext(W)} looks after pets recovering from an operation.</li></ul>'
+        '<h2>Bank holidays and Christmas</h2><ul>'
+        f'<li>{ext(A)}: double on bank holidays, and £25 extra at Christmas and New Year.</li><li>{ext(N)}: one extra day\'s charge for each public holiday.</li><li>{ext(EW)}: £10 extra if there\'s a bank holiday in the stay. You can\'t drop off or collect that day.</li><li>{ext(BY)}: no drop-offs on Sundays or bank holidays.</li></ul>'
+        '<h2>What to pack</h2><ul>'
+        f'<li>Their usual dry food. {ext(BQ)} asks you to bring enough for the whole stay, because a sudden change can upset a rabbit. Some others include food, so ask which brand.</li><li>The vaccination card, for rabbits.</li><li>Something that smells of home, like a bed or a hide.</li><li>Your vet\'s number, and any medicine with written instructions.</li></ul>'
+        '<p>Taking a dog or cat as well? See <a href="kennel-prices.html">what kennels cost</a> and <a href="cattery-prices.html">what catteries cost</a>.</p>'
+        '<p class="note">The licence rule is Schedule 1 of the <a href="https://www.legislation.gov.uk/uksi/2018/486/schedule/1" rel="noopener">2018 animal licensing regulations</a>. The space and pairs guidance is the Scottish Government\'s <a href="https://www.gov.scot/publications/pet-rabbit-welfare-guidance/pages/4/" rel="noopener">pet rabbit welfare guidance</a>. The vaccines are from the <a href="https://www.rspca.org.uk/adviceandwelfare/pets/rabbits/health/vaccinations" rel="noopener">RSPCA</a>, and your vet can say what suits your rabbit. Board rabbits or guinea pigs yourself? Email rory@pawsfold.co.uk and we\'ll add you.</p></div>')
