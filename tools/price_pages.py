@@ -168,10 +168,18 @@ def longstay():
         '<p><a href="kennels-or-home-boarding.html">Kennels, home boarding or a cattery: which is right?</a> And <a href="../catteries-sussex.html">every licensed cattery we\'ve checked</a>.</p></div>')
 
 def home_block():
-    c, d = rng("cat"), rng("dog")
-    return (f'<section class="wrap block split" id="boarding-prices"><div><h2>What does boarding cost?</h2><p>About {near(c[1])} a day for a cat and {near(d[1])} a day for a dog. Those are the middle prices at {word(c[3])} licensed catteries and {word(d[3])} licensed kennels whose price lists we\'ve read.</p>'
-            f'<p>Catteries run from {gbp(c[0])} to {gbp(c[2])} a day, and kennels from {gbp(d[0])} to {gbp(d[2])}.</p></div>'
-            '<div><h3>Compare before you ring</h3><ul class="guide-list"><li><a href="guides/cattery-prices.html">Cattery prices, side by side</a></li><li><a href="guides/kennel-prices.html">Kennel prices, side by side</a></li><li><a href="guides/dog-day-care-prices.html">Dog day care prices, by region</a></li><li><a href="guides/vaccinations-for-kennels-and-catteries.html">Which vaccinations your pet needs</a></li><li><a href="guides/long-stay-cat-boarding.html">Boarding a cat for a month or more</a></li></ul></div></section>')
+    """What everything costs, side by side, each with a photograph. The figures work themselves out from the data files."""
+    import puppy_yoga as PY
+    c, d = rng("cat"), rng("dog"); F = sorted(p["full"] for p in DC["places"]); R = sorted(p["r1"] for p in SP["places"]); y = PY.home_line()
+    def tile(k, name, v, per, rest, url, n=""):
+        return (f'<a class="bd{n}" href="{url}"><span class="lk-print"><!--lk:{k}:card--></span><span class="bd-k">{name}</span><span class="bd-v">{v}</span><span class="bd-p">{per}</span><span class="bd-s">{rest}</span></a>')
+    return ('<section class="wrap block" id="boarding-prices"><h2>What it costs</h2><p>The middle price for each, from price lists we\'ve read ourselves. Tap one to see who charges what.</p><div class="bds">'
+            + tile("kennel", "Dog kennels", near(d[1]), "a day for one dog", f"{gbp(d[0])} to {gbp(d[2])} at {word(d[3])} licensed kennels", "guides/kennel-prices.html")
+            + tile("twocats", "Catteries", near(c[1]), "a day for one cat", f"{gbp(c[0])} to {gbp(c[2])} at {word(c[3])} licensed catteries", "guides/cattery-prices.html")
+            + tile("running", "Dog day care", near(st.median(F)), "for a full day", f"{gbp(F[0])} to {gbp(F[-1])} at {len(F)} day cares", "guides/dog-day-care-prices.html")
+            + tile("rabbit", "Rabbits", near(st.median(R)), "a day for one rabbit", f"{gbp(R[0])} to {gbp(R[-1])} at {word(len(R))} places", "guides/rabbit-and-guinea-pig-boarding.html")
+            + tile("fivegold", "Puppy yoga", near(y[1]), "for about an hour", f"{gbp(y[0])} to {gbp(y[2])} at {word(len(PY.P))} providers", "puppy-yoga.html", " bd-wide")
+            + "</div></section>")
 
 def area_block(area, slugs):
     c = [s for s in slugs if "cat" in PR.get(s, {})]; d = [s for s in slugs if "dog" in PR.get(s, {})]

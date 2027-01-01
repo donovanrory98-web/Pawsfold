@@ -4,7 +4,7 @@ Usage: from legal import privacy_html, terms_html
   terms_html(site, domain, email, what, checks, extra="")
 Returns inner HTML (h1 + sections). Plain English, UK GDPR / PECR aware. Updated 14 Dec 2026.
 """
-UPDATED = "14 December 2026"
+UPDATED = "1 January 2027"
 
 def privacy_html(site, domain, email, what, sources, forms, extra="", **_):
     return f"""<h1>Privacy notice</h1>
@@ -82,6 +82,7 @@ SITES = {
    what="a free, independent guide to licensed kennels, catteries, puppy yoga providers and dog events in the UK",
    sources="councils' public animal activity licence registers, the businesses' own websites, information businesses send us themselves, and Companies House",
    forms="If you send the List your business form or the workplace enquiry form, we receive what you type: names, email, organisation, website, town, dates and message.",
+   extra_privacy="<h2>The newsletter</h2><p>If you sign up, we keep your email address and the page you signed up on, and use them only to send you the Pawsfold email. Lawful basis: your consent. Every email has a link to leave, or you can email us, and when you leave we delete your address.</p><h2>Photographs</h2><p>If one of our own copies of a photograph is missing, your browser loads it from Unsplash's servers instead. Unsplash then sees the same basic request information any website does.</p>",
    checks="Licence details show whether we confirmed them on the council's public register or whether the business states them on its own website; star ratings are the council's.",
    extra_terms="<h2>Animal welfare</h2><p>Always ask to see a business's current animal activity licence before you book, and visit in person if you can. A licence or star rating shows a council inspection at a point in time; it is not our assessment of the business.</p>"),
  "sweep-and-stove": dict(site="Sweep &amp; Stove", domain="sweepandstove.co.uk", email="rory@sweepandstove.co.uk",

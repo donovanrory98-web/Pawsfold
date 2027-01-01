@@ -52,7 +52,7 @@ Leave it out if we can't meet number 2 or number 3. A page that only says what t
 2. Answer the question in the first two sentences. Then the table, then what changes the answer, then what to do next.
 3. Say something only we can say: a price compared across 25 catteries, stars against price, days counted against nights.
 4. Rules come only from Defra's statutory guidance and name its date.
-5. Build it in tools/price_pages.py or tools/build.py, add it to GL (the guides index) and give it a line in PAGES in tools/drawings.py. Titles up to 62 characters, descriptions 110 to 160.
+5. Build it in tools/price_pages.py or tools/build.py, add it to GL (the guides index) and give it a line in PAGES in tools/drawings.py. Then choose its photograph in data/look.json ("Photographs, paper" in RULES.md). Titles up to 62 characters, descriptions 110 to 160.
 6. No long dashes, no filler. Never invent or guess. Leave out what you can't find.
 7. One push a day at most. Netlify charges for each one.
 

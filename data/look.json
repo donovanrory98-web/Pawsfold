@@ -1,0 +1,216 @@
+{
+ "_note": "What the photographs, articles page and newsletter show. Read tools/look.py for how each part is used. Photographs: free Unsplash licence only, never Unsplash+, never one that could be taken for a business we list.",
+ "site": {
+  "name": "Pawsfold",
+  "base": "https://www.pawsfold.co.uk",
+  "css": "/assets/site.css",
+  "out": "/assets/photos",
+  "ua": "PawsfoldBuild/1.0 (https://www.pawsfold.co.uk; rory@pawsfold.co.uk)",
+  "nav": [
+   "Guides",
+   "Articles"
+  ],
+  "about": "/about",
+  "who": "These are real photographs, free to use under the Unsplash licence. They show the sort of animal we're writing about. None was taken at a kennel, cattery or class we list."
+ },
+ "hero": {
+  "photo": "litter",
+  "section": "<section class=\"hero\">",
+  "wrap": "<div class=\"wrap hero-in\">",
+  "drop": true
+ },
+ "photos": {
+  "litter": {
+   "id": "photo-1525253013412-55c1a69a5738",
+   "page": "long-coated-white-puppy-litter-fliwkBbS7oM",
+   "by": "Jametlene Reskp",
+   "alt": "Seven Australian Shepherd puppies sitting in a row"
+  },
+  "fivegold": {
+   "id": "photo-1546238232-20216dec9f72",
+   "page": "five-yellow-labrador-retriever-puppies-rfL-thiRzDs",
+   "by": "Bharathi Kannan",
+   "alt": "Five golden retriever puppies side by side"
+  },
+  "lap": {
+   "id": "photo-1605405809413-635a61f3d40a",
+   "page": "golden-retriever-puppy-on-persons-lap-Y4SGF6YBmyw",
+   "by": "Josh Hild",
+   "alt": "A golden retriever puppy on somebody's lap"
+  },
+  "window": {
+   "id": "photo-1525253086316-d0c936c814f8",
+   "page": "four-assorted-color-puppies-on-window-VDrErQEF9e4",
+   "by": "Jametlene Reskp",
+   "alt": "Four puppies looking out of a window"
+  },
+  "sleepy": {
+   "id": "photo-1760615303284-64a42fac2e98",
+   "page": "a-golden-retriever-puppy-sleeps-on-a-wooden-floor-iz_C0d3tK1Q",
+   "by": "Florian Schindler",
+   "alt": "A golden retriever puppy asleep on a wooden floor"
+  },
+  "goldengrass": {
+   "id": "photo-1600804340584-c7db2eacf0bf",
+   "page": "light-golden-retriever-puppy-on-green-grass-field-during-daytime-atOlntWcO4k",
+   "by": "PartTime Portraits",
+   "alt": "A golden retriever puppy on the grass"
+  },
+  "yawn": {
+   "id": "photo-1780404955509-83c0b7f68ec6",
+   "page": "an-apricot-poodle-puppy-yawning-with-mouth-wide-open-RI5KFCButG8",
+   "by": "Anna Khromova",
+   "alt": "An apricot poodle puppy in the middle of a yawn"
+  },
+  "wallpups": {
+   "id": "photo-1778688500815-e7bc4d234407",
+   "page": "three-fluffy-white-puppies-peeking-over-a-brick-wall-qfMBl8b3f5k",
+   "by": "Robert Aardenburg",
+   "alt": "Three white puppies peeking over a brick wall"
+  },
+  "goldenlook": {
+   "id": "photo-1591160690555-5debfba289f0",
+   "page": "golden-retriever-puppy-on-focus-photo-9LkqymZFLrE",
+   "by": "Bill Stephan",
+   "alt": "A golden retriever puppy looking at the camera"
+  },
+  "kennel": {
+   "id": "photo-1529472119196-cb724127a98e",
+   "page": "litter-of-dogs-fall-in-line-beside-wall-U6nlG0Y5sfs",
+   "by": "Hannah Lim",
+   "alt": "Dogs lined up side by side along a wall"
+  },
+  "running": {
+   "id": "photo-1548199973-03cce0bbc87b",
+   "page": "two-brown-and-white-dogs-running-dirt-road-during-daytime-T-0EW-SEbsE",
+   "by": "Alvan Nee",
+   "alt": "Two dogs running down a track together"
+  },
+  "grassdog": {
+   "id": "photo-1534361960057-19889db9621e",
+   "page": "shallow-focus-photography-of-white-shih-tzu-puppy-running-on-the-grass-qO-PIF84Vxg",
+   "by": "Joe Caione",
+   "alt": "A small white dog running across the grass"
+  },
+  "sofa": {
+   "id": "photo-1548439739-0cf616cef1cd",
+   "page": "brown-dog-on-sofa-rmvG_oHzCNA",
+   "by": "Jack Brind",
+   "alt": "A brown dog on a sofa"
+  },
+  "hug": {
+   "id": "photo-1522276498395-f4f68f7f8454",
+   "page": "photo-of-man-hugging-tan-dog-ISg37AI2A-s",
+   "by": "Eric Ward",
+   "alt": "A man hugging his dog",
+   "crop": "faces,entropy"
+  },
+  "flower": {
+   "id": "photo-1510771463146-e89e6e86560e",
+   "page": "dog-holding-flower-2s6ORaJY6gI",
+   "by": "Celine Sayuri Tagami",
+   "alt": "A dog holding a flower in its mouth"
+  },
+  "pug": {
+   "id": "photo-1521673461164-de300ebcfb17",
+   "page": "fawn-pug-lying-on-gray-blanket-VYcDFMSkUAA",
+   "by": "sarandy westfall",
+   "alt": "A pug lying on a grey blanket"
+  },
+  "twocats": {
+   "id": "photo-1575950670249-de0b72289e97",
+   "page": "two-brown-and-black-cats-lying-near-window-b8g-ywrrl5Y",
+   "by": "Leighann Blackwood",
+   "alt": "Two cats lying by a window"
+  },
+  "tabby": {
+   "id": "photo-1492674253171-7561dea14008",
+   "page": "brown-tabby-cat-on-window-DHEItlrjOQk",
+   "by": "Chris Barbalis",
+   "alt": "A tabby cat at a window"
+  },
+  "catface": {
+   "id": "photo-1557948206-7478d769f813",
+   "page": "selective-focus-photography-of-cat-lSXQOeWUb9E",
+   "by": "David Peters",
+   "alt": "A cat, close up"
+  },
+  "rabbit": {
+   "id": "photo-1535241749838-299277b6305f",
+   "page": "white-and-brown-rabbit-kKAaCeGf5wY",
+   "by": "Sandy Millar",
+   "alt": "A white and brown rabbit"
+  },
+  "vet": {
+   "id": "photo-1770836037289-e00e5f351d11",
+   "page": "veterinarian-examines-a-dog-on-an-examination-table-I3KxEBS6iOc",
+   "by": "Alexander Mass",
+   "alt": "A vet examining a dog on the table"
+  }
+ },
+ "tops": {
+  "/puppy-yoga": "fivegold",
+  "/puppy-yoga/london": "lap",
+  "/puppy-therapy-for-workplaces": "window",
+  "/catteries-sussex": "catface",
+  "/dog-kennels-sussex": "kennel",
+  "/whats-on": "grassdog",
+  "/about": "hug"
+ },
+ "undraw": [
+  "/guides/kennels-or-home-boarding",
+  "/guides/kennel-and-cattery-star-ratings"
+ ],
+ "articles": {
+  "page": "/guides/",
+  "lead_title": "Start here",
+  "photos": {
+   "/puppy-yoga": "fivegold",
+   "/puppy-yoga/london": "lap",
+   "/puppy-therapy-for-workplaces": "window",
+   "/guides/kennel-prices": "kennel",
+   "/guides/cattery-prices": "twocats",
+   "/guides/dog-day-care-prices": "running",
+   "/guides/long-stay-cat-boarding": "tabby",
+   "/guides/rabbit-and-guinea-pig-boarding": "rabbit",
+   "/guides/vaccinations-for-kennels-and-catteries": "vet",
+   "/guides/questions-to-ask-before-booking-kennels": "hug",
+   "/guides/kennels-or-home-boarding": "sofa",
+   "/guides/kennel-and-cattery-star-ratings": "flower",
+   "/kennel-cattery-star-ratings-by-council": "pug"
+  },
+  "spare": [
+   "goldengrass",
+   "grassdog",
+   "wallpups",
+   "goldenlook",
+   "catface"
+  ],
+  "lead": [
+   "/puppy-yoga",
+   "/guides/kennel-prices",
+   "/guides/cattery-prices"
+  ]
+ },
+ "home": {
+  "title": "Articles",
+  "all": "See them all",
+  "show": [
+   "/puppy-yoga",
+   "/guides/questions-to-ask-before-booking-kennels",
+   "/guides/vaccinations-for-kennels-and-catteries",
+   "/guides/kennels-or-home-boarding",
+   "/guides/long-stay-cat-boarding",
+   "/puppy-therapy-for-workplaces"
+  ],
+  "n": 6,
+  "before": "<section class=\"wrap block\"><div class=\"cta\">"
+ },
+ "news": {
+  "photo": "yawn",
+  "title": "Puppies, prices and the odd good idea",
+  "line": "One email a month: what's changed at kennels and catteries, new puppy yoga dates, and when to book for the holidays.",
+  "button": "Sign me up",
+  "small": "We only use your address for this. Leave whenever you like. <a href=\"/privacy\">Privacy notice</a>"
+ }
+}
